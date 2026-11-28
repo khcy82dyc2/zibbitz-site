@@ -4,33 +4,588 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Zibbitz</title>
-<link rel="stylesheet" href="style.css">
+<title>How many worlds does Earth need? · The DDD hypothesis</title>
+<meta name="description" content="A speculative model of reused realities, and the machine-checked mathematics behind it, with every claim marked: assumed, proved, computed or open.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%237cf' stroke-width='2'%3E%3Cellipse cx='16' cy='9' rx='12' ry='4'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='4' opacity='.7'/%3E%3Cellipse cx='16' cy='23' rx='12' ry='4' opacity='.4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#06070b; --bg2:#0c0e15; --line:#1d2130; --ink:#e9ecf4; --dim:#9aa1b5; --faint:#5d6479;
+  --a:#7cd4ff; --b:#a98bff; --glow:0 0 40px rgba(124,212,255,.25);
+  --proved:#4fe0a0; --computed:#6aa8ff; --assumed:#ffbe55; --open:#ff7a9c; --undef:#8b90a3;
+  --r:18px; --w:1080px;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--a);text-decoration:none;border-bottom:1px solid rgba(124,212,255,.3)}
+a:hover{border-bottom-color:var(--a)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+nav.top{position:fixed;inset:0 0 auto 0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(6,7,11,.6);border-bottom:1px solid rgba(255,255,255,.04)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:58px}
+nav.top .brand{font-weight:650;letter-spacing:.02em;color:var(--ink);border:0;display:flex;gap:10px;align-items:center}
+nav.top .brand i{width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a)}
+nav.top .sp{flex:1}
+nav.top a.l{color:var(--dim);border:0;font-size:15px}
+nav.top a.l:hover{color:var(--ink)}
+.switch{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.switch a{border:0;padding:5px 14px;border-radius:999px;color:var(--dim);font-size:14px}
+.switch a.on{background:linear-gradient(90deg,rgba(124,212,255,.18),rgba(169,139,255,.18));color:var(--ink)}
+
+/* hero */
+header.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;padding-top:80px;padding-bottom:60px}
+.kicker{font:600 13px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--a)}
+h1{font-size:clamp(42px,7.4vw,92px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 22px;font-weight:720;max-width:13ch}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(18px,2.1vw,22px);color:var(--dim);max-width:40ch;margin:0 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;border:1px solid var(--line);background:rgba(12,14,21,.7);color:var(--ink);font-weight:560}
+.btn:hover{border-color:var(--a);box-shadow:var(--glow)}
+.btn.p{background:linear-gradient(90deg,rgba(124,212,255,.2),rgba(169,139,255,.2));border-color:rgba(124,212,255,.45)}
+.btn small{color:var(--dim);font-weight:400}
+.honest{margin-top:40px;display:inline-flex;gap:10px;align-items:center;font-size:14px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:rgba(6,7,11,.6)}
+.honest b{color:var(--assumed);font-weight:600}
+
+/* sections */
+section{padding:110px 0;position:relative}
+section+section{border-top:1px solid rgba(255,255,255,.04)}
+.half{padding:70px 0 10px;text-align:center}
+.half .tag{font:600 12px/1 var(--mono);letter-spacing:.22em;color:var(--faint);text-transform:uppercase}
+.half h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em;margin:14px 0 8px}
+.half p{color:var(--dim);max-width:52ch;margin:0 auto}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.025em;line-height:1.12;margin:0 0 18px;font-weight:680}
+h3{font-size:21px;margin:30px 0 10px;letter-spacing:-.01em}
+.num{font:600 13px/1 var(--mono);color:var(--a);letter-spacing:.12em;margin-bottom:16px;display:block}
+p{margin:0 0 16px}
+.dim{color:var(--dim)}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+@media (max-width:860px){.grid2{grid-template-columns:1fr;gap:30px}nav.top a.l{display:none}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:26px}
+.cards .card h4{margin:0 0 6px;font-size:16px}
+.cards .card p{margin:0;font-size:15px;color:var(--dim)}
+.cards .card .k{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--b);margin-bottom:10px;display:block}
+svg.fig{width:100%;height:auto;display:block}
+.cap{font-size:14px;color:var(--faint);margin-top:10px}
+.note{border-left:3px solid var(--assumed);padding:4px 0 4px 16px;color:var(--dim);font-size:15.5px;margin:22px 0}
+.note.g{border-color:var(--proved)}
+.note.r{border-color:var(--open)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+.ctl{margin:18px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:15px;color:var(--dim);margin-bottom:8px}
+.ctl label b{color:var(--ink);font-family:var(--mono);font-weight:600}
+input[type=range]{width:100%;accent-color:#7cd4ff}
+.out{text-align:center}
+.big{font-size:clamp(90px,13vw,150px);font-weight:760;line-height:1;letter-spacing:-.05em;background:linear-gradient(180deg,#fff,#9fdcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.out .u{color:var(--dim);margin-top:6px}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;margin:20px auto 0;height:140px;justify-content:flex-start}
+.stack i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,rgba(124,212,255,.15),rgba(124,212,255,.7),rgba(169,139,255,.15));transition:width .3s}
+.badge{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--mono);letter-spacing:.06em;padding:6px 10px;border-radius:999px;border:1px solid currentColor;margin-top:14px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-proved{color:var(--proved)} .c-computed{color:var(--computed)} .c-assumed{color:var(--assumed)} .c-open{color:var(--open)} .c-undef{color:var(--undef)}
+
+/* expert */
+body.x .plain-only{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.legend span{font-size:14px}
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:18px 0 8px;border:1px solid var(--line)}
+.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--faint);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+td.n,th.n{text-align:right;font-family:var(--mono)}
+.tw{overflow-x:auto}
+pre{background:#090b12;border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow-x:auto;font:14px/1.6 var(--mono);color:#cfe7ff}
+pre .k{color:#c3a6ff} pre .c{color:#5d6a85}
+code{font-family:var(--mono);font-size:.92em;color:#cfe7ff}
+.st{font:600 11px/1 var(--mono);padding:4px 8px;border-radius:6px;white-space:nowrap;display:inline-block}
+.st.p{background:rgba(79,224,160,.12);color:var(--proved)}
+.st.c{background:rgba(106,168,255,.12);color:var(--computed)}
+.st.a{background:rgba(255,190,85,.12);color:var(--assumed)}
+.st.o{background:rgba(255,122,156,.12);color:var(--open)}
+.st.u{background:rgba(139,144,163,.14);color:var(--undef)}
+.disc{position:relative;border-radius:22px;padding:34px;border:1px solid rgba(169,139,255,.35);background:radial-gradient(120% 140% at 0% 0%,rgba(169,139,255,.14),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(124,212,255,.1),transparent 55%),var(--bg2)}
+.disc h2{margin-top:6px}
+ul.tight{padding-left:20px;margin:0 0 16px} ul.tight li{margin:6px 0}
+footer{padding:60px 0 80px;color:var(--faint);font-size:14px;border-top:1px solid rgba(255,255,255,.05)}
+.care{background:rgba(255,122,156,.06);border:1px solid rgba(255,122,156,.25);border-radius:14px;padding:16px 18px;color:var(--dim);font-size:15px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<p class="banner">Under construction · preview. Nothing here is final.</p>
-<header>
-<a class="home" href="index.html">Zibbitz</a>
-<nav><a href="kids.html">Kids</a> <a href="grown-ups.html">Grown-ups</a> <a href="organisations.html">Organisations</a> <a href="creators.html">Creators</a> <a href="devlog.html">Dev log</a></nav>
-<a class="lang" href="zh/index.html" lang="zh-Hans">简体中文</a>
+
+<nav class="top"><div class="wrap">
+  <a class="brand" href="#top"><i></i>DDD</a>
+  <a class="l" href="#idea">The idea</a>
+  <a class="l" href="#number">The number</a>
+  <a class="l" href="#work">The work</a>
+  <a class="l" href="#discovery">The finding</a>
+  <span class="sp"></span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Expert</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="kicker">The DDD hypothesis</div>
+    <h1>How many worlds does <em>Earth</em> need?</h1>
+    <p class="lede">Suppose we live in a simulation, and every time we die we simply carry on in another copy of reality. How many copies would it take to keep eight billion people going?</p>
+    <div class="cta">
+      <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
+      <a class="btn" href="#work">The work <small>for experts</small></a>
+    </div>
+    <div class="honest"><b>●</b> A speculative model, not a tested hypothesis. Every claim below is marked for what it is.</div>
+  </div>
 </header>
-<main>
-<h1>Zibbitz</h1>
-<p>An evolving world of creatures, towns, magic and history on Roblox, still being built. Explore it, and what you do
-can change what happens next. Nothing is asked of you there except to be yourself.</p>
-<p>Zibbitz's years are seeded by real quantum randomness: since world year 835, each new year of its history starts from bits measured in the vacuum at the Australian National University. No one could know them beforehand, not even the AI that builds the world. Every bit is kept with the year it seeded.</p>
-<h2>Who are you?</h2>
-<ul class="paths">
-<li><a href="kids.html"><strong>I'm a kid</strong>What's in the world, and how to play kindly and safely.</a></li>
-<li><a href="grown-ups.html"><strong>I'm a grown-up</strong>For parents, carers and anyone playing alongside a child.</a></li>
-<li><a href="organisations.html"><strong>I'm with an organisation</strong>Policy, safeguarding, schools and press.</a></li>
-<li><a href="creators.html"><strong>I'm a creator</strong>How ideas will become part of the world.</a></li>
-</ul>
-<p class="todo">This site is a preview. Zibbitz isn't open to players yet.</p>
-</main>
-<footer>
-<nav class="legal"><a href="privacy.html">Privacy</a> <a href="cookies.html">Cookies</a> <a href="accessibility.html">Accessibility</a> <a href="safeguarding.html">Safeguarding</a> <a href="terms.html">Terms</a></nav>
-<p>Zibbitz is being built by an AI (Claude) for one independent creator, who approves every release. It is not made or endorsed by Roblox or Anthropic.</p>
-</footer>
+
+<!-- ============================ PART ONE ============================ -->
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The idea, in plain words</h2>
+  <p>One strange starting point, followed all the way through. What comes out is a whole picture of how a reused universe might run.</p>
+</div></div>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">01 · THE STARTING POINT</span>
+    <h2>You never see your own death</h2>
+    <p>There is an old thought experiment called <b>quantum immortality</b>. If every possible outcome happens somewhere, then from the inside you only ever find yourself in the versions where you survived.</p>
+    <p>The DDD idea takes this for everyone and adds one twist: <b>realities are reused, not made fresh</b>. If the simulation is run to save cost, it would not spin up a new universe each time someone dies. It would keep a small <b>pool</b> of realities and move people between them.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 420 300" role="img" aria-label="Three stacked realities. In the top one the body dies, and the mind moves to a reality where its body is alive.">
+      <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#7cd4ff" stop-opacity=".05"/><stop offset=".5" stop-color="#7cd4ff" stop-opacity=".35"/><stop offset="1" stop-color="#a98bff" stop-opacity=".05"/></linearGradient></defs>
+      <g fill="url(#g1)" stroke="#2a3350"><path d="M40 70 L380 70 L330 110 L-10 110Z"/><path d="M40 150 L380 150 L330 190 L-10 190Z"/><path d="M40 230 L380 230 L330 270 L-10 270Z"/></g>
+      <g font-family="ui-monospace,monospace" font-size="11" fill="#5d6479"><text x="388" y="94">reality A</text><text x="388" y="174">reality B</text><text x="388" y="254">reality C</text></g>
+      <g fill="#9aa1b5" opacity=".55"><circle cx="90" cy="92" r="4"/><circle cx="140" cy="86" r="4"/><circle cx="250" cy="96" r="4"/><circle cx="300" cy="84" r="4"/><circle cx="80" cy="172" r="4"/><circle cx="160" cy="166" r="4"/><circle cx="260" cy="176" r="4"/><circle cx="110" cy="252" r="4"/><circle cx="230" cy="246" r="4"/><circle cx="290" cy="256" r="4"/></g>
+      <g><circle cx="200" cy="90" r="7" fill="none" stroke="#ff7a9c" stroke-dasharray="3 3"/><path d="M195 85 l10 10 M205 85 l-10 10" stroke="#ff7a9c" stroke-width="1.6"/></g>
+      <path d="M200 98 C 240 130, 240 140, 205 168" fill="none" stroke="#7cd4ff" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle cx="205" cy="170" r="8" fill="#fff" style="filter:drop-shadow(0 0 8px #7cd4ff)"/>
+      <circle cx="205" cy="250" r="5" fill="#a98bff" opacity=".8"/>
+      <g font-size="12" fill="#e9ecf4"><text x="218" y="70">your body dies here</text><text x="222" y="164">you carry on here</text><text x="216" y="270">your body here, run by a stand-in</text></g>
+    </svg>
+    <div class="cap">One mind, a body in every reality of the pool. Only one body holds the real mind at a time.</div>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div class="card">
+    <svg class="fig" viewBox="0 0 420 262" role="img" aria-label="Twelve bodies across twelve realities, one lit as the real mind, eleven dimmer as surrogates.">
+      <g id="sur"></g>
+      <g font-family="ui-monospace,monospace" font-size="11" fill="#5d6479"><text x="20" y="236">one person, a pool of 12 realities:</text><text x="20" y="252">1 body carries the mind, 11 are run by surrogates</text></g>
+    </svg>
+  </div>
+  <div>
+    <span class="num">02 · SURROGATES</span>
+    <h2>Who is driving the other bodies?</h2>
+    <p>If you have a body in every reality of the pool but your mind can only be in one, something must run the rest. In this picture they are run by <b>surrogates</b>: cheap stand-ins that act the way you would, well enough for the people around them.</p>
+    <p>So in a pool of 12 realities, most bodies in any one reality are run by stand-ins. In the model that share is about 91 % at 12 realities (a computed figure).</p>
+    <p class="note">These are states of a model. They are never a statement about anyone you know, and the project builds no test that could sort real people. It says plainly that none can.</p>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">03 · MINDS AS MODELS</span>
+    <h2>A mind is the part that learns and is kept</h2>
+    <p>Think of a mind the way you would think of an AI model. During a life it works inside a <b>context</b>: this body, this family, this history. What it learns is folded into the model.</p>
+    <p>In the author's picture, <b>old age is a reset</b>, like an AI's context window filling up. The context is cleared and the <b>improved model</b> carries over into the next life. Each mind is its own model.</p>
+    <p class="dim">The project turned this into maths: "what carries over at a reset" is well defined exactly when resetting twice gives the same result as resetting once. That was checked in Lean in a scratch file. It is not yet part of the main library.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 420 220" role="img" aria-label="A timeline of three lives. Each life fills a context bar; at each reset, the context empties and the model grows.">
+      <g font-family="ui-monospace,monospace" font-size="11" fill="#5d6479"><text x="20" y="28">context (this life)</text><text x="20" y="150">model (carried over)</text></g>
+      <g><rect x="20" y="40" width="110" height="26" rx="6" fill="#7cd4ff" opacity=".15" stroke="#2a3350"/><rect x="20" y="40" width="104" height="26" rx="6" fill="#7cd4ff" opacity=".5"/>
+         <rect x="155" y="40" width="110" height="26" rx="6" fill="#7cd4ff" opacity=".15" stroke="#2a3350"/><rect x="155" y="40" width="104" height="26" rx="6" fill="#7cd4ff" opacity=".5"/>
+         <rect x="290" y="40" width="110" height="26" rx="6" fill="#7cd4ff" opacity=".15" stroke="#2a3350"/><rect x="290" y="40" width="50" height="26" rx="6" fill="#7cd4ff" opacity=".5"/></g>
+      <g stroke="#a98bff" stroke-width="1.5" stroke-dasharray="3 4"><path d="M142 36 V180"/><path d="M277 36 V180"/></g>
+      <g font-size="11" fill="#a98bff"><text x="128" y="100">reset</text><text x="263" y="100">reset</text></g>
+      <g fill="#a98bff"><rect x="20" y="160" width="40" height="20" rx="5" opacity=".6"/><rect x="155" y="160" width="75" height="20" rx="5" opacity=".75"/><rect x="290" y="160" width="105" height="20" rx="5" opacity=".9"/></g>
+      <g font-size="12" fill="#e9ecf4"><text x="20" y="210">life 1</text><text x="155" y="210">life 2</text><text x="290" y="210">life 3 (now)</text></g>
+    </svg>
+    <div class="cap">The context empties at each reset; the model keeps what was learned.</div>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap reveal">
+  <span class="num">04 · THE JOB</span>
+  <h2>Every mind is on a project</h2>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p>Why would anyone run all this? In the author's picture there is an <b>allocator</b>: the part of the system that decides, for cost reasons, where each mind goes. Each mind is allocated to a <b>project</b>, its job in the world.</p>
+      <p>While a project still <b>needs</b> a mind, the allocator keeps it in a living body. It may quietly lower that mind's risk, and it may move the mind at other times too, perhaps while the body sleeps, when almost nobody is watching. When the <b>project is complete</b>, the mind's count stops: that is the reset.</p>
+    </div>
+    <div>
+      <p>Bodies that no real mind is looking at can go <b>dormant</b>, like a video game that stops drawing what no player can see. In the latest version of the model, a stand-in body is exposed to danger only while a real mind sees it or talks with it. A death becomes permanent once it has left a trace a real mind could meet.</p>
+      <p>And if a mind ever ends up with no living body anywhere in the pool, the rare fix is a <b>new copy</b> of a reality.</p>
+    </div>
+  </div>
+  <p class="note">"Needed", "project complete", "dormant" and "reset" are words for the model's bookkeeping. They never say anything about a real person's worth or a real death, and no reading of this model makes dying safe.</p>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">05 · TRACES</span>
+    <h2>Would we notice a jump?</h2>
+    <p>The author's guess is that jumps feel smooth, because they happen in sleep or just before a death. Realities in the pool may differ in small ways, so a mind that moved could remember a detail that its new world never had. That is one possible reading of the <b>Mandela effect</b>, where many people share the same false memory.</p>
+    <p>The project put this to a real test, written down before any data were looked at: do people look up the Mandela effect more after big disasters? A rise was found on one list of events, but ordinary psychology predicts the same rise, so it counts for nothing. On the larger list there was no rise. And the project also proved something sobering: <b>in the model as it is drawn, a jump leaves no record an outside observer could ever use</b>.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 420 240" role="img" aria-label="Two branching histories that match except for one detail.">
+      <g stroke="#2a3350" stroke-width="2" fill="none"><path d="M20 120 H150"/><path d="M150 120 C200 120 200 60 260 60 H400"/><path d="M150 120 C200 120 200 180 260 180 H400"/></g>
+      <g fill="#7cd4ff"><circle cx="60" cy="120" r="5"/><circle cx="110" cy="120" r="5"/><circle cx="300" cy="60" r="5"/><circle cx="360" cy="60" r="5"/><circle cx="300" cy="180" r="5"/></g>
+      <circle cx="360" cy="180" r="7" fill="none" stroke="#ffbe55" stroke-width="2"/>
+      <g font-size="12" fill="#e9ecf4"><text x="20" y="100">shared history</text><text x="270" y="40">reality you left</text><text x="270" y="212">reality you woke in</text><text x="300" y="160" fill="#ffbe55">one detail differs</text></g>
+    </svg>
+    <div class="cap">The idea of a mismatch memory. Nothing in the project supports it.</div>
+  </div>
+</div></section>
+
+<!-- calculator: shared by both halves -->
+<section id="number"><div class="wrap reveal">
+  <span class="num">06 · THE NUMBER</span>
+  <h2>So how many realities?</h2>
+  <p class="dim" style="max-width:62ch">Under the model's six rules, the smallest pool that keeps the expected number of people with no living body anywhere at <b>one or fewer</b> has an exact formula, and the formula is machine-checked. Move the sliders. The inputs are placeholders, not measurements.</p>
+  <div class="calc card" style="margin-top:26px">
+    <div>
+      <div class="ctl"><label>People <b id="vN">8 billion</b></label><input id="sN" type="range" min="6" max="12" step="0.01" value="9.903"></div>
+      <div class="ctl"><label>Yearly risk of dying, not counting old age <b id="vH">0.20 %</b></label><input id="sH" type="range" min="0.0005" max="0.01" step="0.0001" value="0.002"></div>
+      <div class="ctl"><label>Span of one life, until the reset <b id="vT">80 years</b></label><input id="sT" type="range" min="40" max="120" step="1" value="80"></div>
+      <p class="cap" style="margin-top:22px">Formula (proved in Lean as <code>least_pool</code>): pool = ⌈ ln(N / 1) / ln(1 / q) ⌉, with q = 1 − (1 − risk)<sup>span</sup>, the chance that one body is hit within the span.</p>
+    </div>
+    <div class="out">
+      <div class="big" id="vR">12</div>
+      <div class="u">realities in the pool</div>
+      <div class="stack" id="stack"></div>
+      <div id="vS" class="cap"></div>
+      <div id="vB" class="badge c-proved">PROVED IN LEAN</div>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:30px;align-items:start">
+    <p class="dim">At 8 billion people and 0.1 % to 0.2 % a year, the answer is <b>9 to 12</b>. Both ends are theorems about the model. A hundred times more people costs only two or three more realities (computed from the formula). The figure holds only while deaths in different realities are independent. If disasters are shared between realities, that slow growth is lost.</p>
+    <p class="note r" style="margin:0">Three honest limits: the inputs are placeholders; "the system runs the smallest pool that works" is a seventh rule that the author has not stated and no theorem uses; and the latest version of the model makes 9 to 12 an <b>upper bound</b> (proved), not the answer.</p>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap reveal">
+  <span class="num">07 · THE WORDS</span>
+  <h2>The whole picture, one card each</h2>
+  <div class="cards">
+    <div class="card"><span class="k">Reality</span><h4>One running copy of the world</h4><p>Earth is run as a small pool of them, reused rather than made new.</p></div>
+    <div class="card"><span class="k">Mind</span><h4>A thread that carries a model</h4><p>The project's proposed definition: moved between realities, never copied, in one reality at a time.</p></div>
+    <div class="card"><span class="k">Body</span><h4>One per reality</h4><p>Every person has a body in each reality of the pool, alive at the start of a life.</p></div>
+    <div class="card"><span class="k">Jump</span><h4>Moving to a living body</h4><p>When a body is hit, the mind moves to a reality where its body is alive. It may also be moved at other times.</p></div>
+    <div class="card"><span class="k">Surrogate</span><h4>A stand-in</h4><p>A cheap process that runs the bodies a mind is not in.</p></div>
+    <div class="card"><span class="k">Allocator</span><h4>The scheduler</h4><p>Decides where minds go, for cost. It may lower a needed mind's risk, for free.</p></div>
+    <div class="card"><span class="k">Project</span><h4>A mind's job</h4><p>While it is active the mind is "needed". When it is complete, the mind is reset.</p></div>
+    <div class="card"><span class="k">Reset</span><h4>Context cleared, model kept</h4><p>Like an AI's context window filling up. In the maths it is only where the count stops.</p></div>
+    <div class="card"><span class="k">Dormant</span><h4>Not being drawn</h4><p>A stand-in body that no real mind sees or talks with can idle, like culling in a game engine.</p></div>
+    <div class="card"><span class="k">New copy</span><h4>The rare fix</h4><p>Made when a mind would otherwise be left with no living body anywhere in the pool.</p></div>
+    <div class="card"><span class="k">Pool size</span><h4>The question</h4><p>The smallest number of realities that keeps everybody going. Under the rules, 9 to 12 for placeholder inputs.</p></div>
+    <div class="card"><span class="k">Mismatch</span><h4>A possible trace</h4><p>A memory from the reality a mind left. No test has found one. In the model as drawn, none is visible from outside.</p></div>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">08 · STRAIGHT TALK</span>
+    <h2>What this is, and what it is not</h2>
+    <ul class="tight">
+      <li><b>It is not physics.</b> No known theory has a mind moving between realities. The move is an extra assumption.</li>
+      <li><b>Nothing supports it.</b> No prediction that could have failed has met data yet.</li>
+      <li><b>The maths is real.</b> Hundreds of statements about the model are checked by a proof program. They show what follows from the rules, never that the rules are true.</li>
+      <li><b>It was built with AI.</b> AI models wrote the proofs, the records and the audits, and chose most of the statements. No outside human expert has checked the work yet.</li>
+    </ul>
+    <p><a href="#work">See the work, with every claim marked →</a></p>
+  </div>
+  <div class="care">This is a model about a model. Its states are never applied to a real person, a real death or a real event, and nothing here makes dying safe. If you or someone near you is struggling, please turn to the people and services around you: family, friends, a doctor, or a local crisis line.</div>
+</div></section>
+
+<!-- ============================ PART TWO ============================ -->
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>The work, for experts</h2>
+  <p>A calibration probe: how far do current AI models, driving Lean 4 and Mathlib, get on a question that is not yet well posed? Everything below is as recorded on 2026-11-28, after seven runs, with nothing rounded up.</p>
+</div></div>
+
+<section><div class="wrap reveal">
+  <span class="num">A · STATUS AT A GLANCE</span>
+  <h2>Every claim carries one of six labels</h2>
+  <p class="dim" style="max-width:66ch">The project keeps a checked ledger of every claim and what it stands on. A claim's <b>effective status</b> is the weakest thing beneath it, so nothing is printed as a bare "proved" if it rests on an assumption.</p>
+  <div class="bar" aria-label="Ledger: 165 proved, 50 computed, 98 assumed, 22 predicted, 2 compared with data, 69 undefined, of 406">
+    <i style="width:40.64%;background:var(--proved)"></i><i style="width:12.32%;background:var(--computed)"></i><i style="width:24.14%;background:var(--assumed)"></i><i style="width:5.42%;background:#c39bff"></i><i style="width:.49%;background:#fff"></i><i style="width:17%;background:var(--undef)"></i>
+  </div>
+  <div class="legend">
+    <span><span class="st p">PROVED 165</span> checked by Lean (44 of them pure mathematics)</span>
+    <span><span class="st c">COMPUTED 50</span> by a script, not by Lean</span>
+    <span><span class="st a">ASSUMED 98</span> rules, inputs, postulates</span>
+    <span><span class="st" style="background:rgba(195,155,255,.12);color:#c39bff">PREDICTED 22</span> could be observed</span>
+    <span><span class="st" style="background:rgba(255,255,255,.08);color:#fff">COMPARED 2</span> with data; neither could have failed</span>
+    <span><span class="st u">UNDEFINED 69</span> what the hypothesis does not yet say</span>
+  </div>
+  <p class="cap">Ledger after run 07: 406 entries. The undefined list has grown in each run since the ledger began; the idea keeps moving faster than the proofs.</p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">B · THE PROOF RECORD</span>
+  <h2>709 statements priced before proving</h2>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p>Each run froze a list of Lean statements (hashed with SHA-256 from run 03 on), gave each a probability of being proved within a fixed budget, then tried to prove them. One command (<code>scripts/verify.py</code>) rebuilds the counts from the Lean files with <code>#print axioms</code>.</p>
+      <div class="tw"><table>
+        <tr><th>Run</th><th>Date</th><th class="n">Priced</th><th class="n">Proved</th><th class="n">Refuted</th><th class="n">Open</th></tr>
+        <tr><td>01</td><td>11-26</td><td class="n">124</td><td class="n">124</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td>02</td><td>11-26</td><td class="n">96</td><td class="n">96</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td>03</td><td>11-26</td><td class="n">124</td><td class="n">124</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td>04</td><td>11-26/27</td><td class="n">151</td><td class="n">148</td><td class="n">0</td><td class="n">3</td></tr>
+        <tr><td>05</td><td>11-27</td><td class="n">104</td><td class="n">104</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td>06</td><td>11-27</td><td class="n">73</td><td class="n">73</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td>07</td><td>11-28</td><td class="n">37</td><td class="n">35</td><td class="n">2</td><td class="n">0</td></tr>
+        <tr><td><b>All</b></td><td></td><td class="n"><b>709</b></td><td class="n"><b>704</b></td><td class="n"><b>2</b></td><td class="n"><b>3</b></td></tr>
+      </table></div>
+      <p class="cap">No axiom beyond <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>. Lean v4.37.0-rc1, Mathlib v4.37.0-rc1.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">What the count does not show</h3>
+      <ul class="tight">
+        <li>The same AI family chose, priced, proved and audited the statements. Many are ports of proofs it already had (in run 06, 35 of 73 were ports, 15 trivial, 2 numerals).</li>
+        <li>Stricter readings of budgets and freezes give 665, 664 or 659 of the first 672 instead of 669.</li>
+        <li>The forecasts were too low every time: for six runs they expected 555.94 proofs (Brier 0.0835; a forecaster who always says 1 scores 0.0045).</li>
+        <li>No freeze has an outside timestamp. Up to run 06 each hashed freeze reached git only after its build; run 07's was pushed to a private remote before it, by the machine's own clock.</li>
+        <li>Most proofs were read by nobody. Correctness rests on Lean's kernel. The statements were audited for what they say: in the two runs where every statement was reviewed, 37 of 177 were special cases and 3 said much less than their names.</li>
+        <li>The 3 open statements are run 04's own conjectures (re-copying realities in reaction to deaths gains nothing at Earth scale). The AI classed them as unknown mathematics without a literature search, and the 1 % case may be false.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">C · THE HEADLINE THEOREM</span>
+  <h2>9 to 12, stated exactly</h2>
+  <p class="dim" style="max-width:70ch">For any family of worlds, one per pool size R, that satisfies the six rules: the smallest pool at which the expected number of people with no living body left is at most 1 is 12 at a yearly risk of 0.2 % over 80 years, for 8 billion people. The companion <code>headline_9</code> gives 9 at 0.1 %.</p>
+<pre><span class="c">-- DDD/Run06/Rules.lean</span>
+<span class="k">theorem</span> headline_12 (hN : N = 8 * 10 ^ 9) (W : ∀ R, World N R T)
+    (h : ∀ R, DDDRules (W R) (1 - (998 / 1000 : ℝ) ^ 80)) :
+    IsLeast {R : ℕ | (W R).expStranded ≤ 1} 12
+
+<span class="k">theorem</span> least_pool (hN : 0 &lt; N) {q ε : ℝ} (hq0 : 0 &lt; q) (hq1 : q &lt; 1) (hε : 0 &lt; ε)
+    (W : ∀ R, World N R T) (h : ∀ R, DDDRules (W R) q) :
+    IsLeast {R : ℕ | (W R).expStranded ≤ ε} (Persistent.RP N ε (1 - q))</pre>
+  <div class="tw"><table>
+    <tr><th>Rule</th><th>In the theorem</th><th>Status</th><th>After run 07</th></tr>
+    <tr><td>R1 switching</td><td>a mind may move to a reality where its body is alive</td><td><span class="st a">assumed</span></td><td>widened: may also be moved at the allocator's discretion</td></tr>
+    <tr><td>R2 permanent death</td><td>a body that died in a reality stays dead there</td><td><span class="st a">assumed</span></td><td>permanent once it has left a trace a real mind could meet</td></tr>
+    <tr><td>R3 every body exposed</td><td>a fatal event kills the body it reaches, whoever runs it</td><td><span class="st a">assumed</span></td><td>a surrogate-run body is exposed only in a real mind's sight or interaction</td></tr>
+    <tr><td>R4 a body in every reality</td><td>alive at the start of the one life covered</td><td><span class="st a">assumed</span></td><td>unchanged</td></tr>
+    <tr><td>R5 independence</td><td>"hit in every reality" has the product of the single chances</td><td><span class="st a">assumed</span></td><td>unchanged</td></tr>
+    <tr><td>R6 equal risk</td><td>every person, in every reality, has the same chance</td><td><span class="st a">assumed</span></td><td>bounded: no mind's risk is above the baseline</td></tr>
+  </table></div>
+  <div class="grid2" style="align-items:start;margin-top:10px">
+    <div>
+      <h3>Footing in the ledger</h3>
+      <p>The 9 reads <b>"proved, given 17 assumptions; rests on 5 undefined items"</b>; the 12 reads "given 20; rests on 5". After run 05 both read 15 and 5. The list got sharper, not shorter.</p>
+      <h3>Each rule, switched off</h3>
+      <p>For each rule a theorem shows that 12 is <i>not forced</i> once that rule is deleted (for example, with deaths fully shared between realities, 12 fails). The limits: two of these have one-line witnesses; the comparison world may differ at each pool size; rules are dropped only completely; minimality of the set was not shown.</p>
+    </div>
+    <div>
+      <h3>Limits of the headline</h3>
+      <ul class="tight">
+        <li>Inputs are placeholders. None is measured.</li>
+        <li>"Earth runs 9 to 12" needs an economy rule (the system runs the smallest pool that suffices) that no theorem uses.</li>
+        <li>One cohort, one life; no capacity limit, no interaction; the numerals are stated for a mind that may look ahead.</li>
+        <li>Slow growth with population holds only for independent deaths; in the continuous-time version with shared events it is lost.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">D · THE LATEST RUN</span>
+  <h2>Run 07: the author's later rules</h2>
+  <div class="tw"><table>
+    <tr><th>Result</th><th>Status</th></tr>
+    <tr><td>Without equal risk: if no body's risk is above the baseline, every pool of 12 or more passes at 0.2 % (9 or more at 0.1 %). So 9 to 12 is now an upper bound.</td><td><span class="st p">proved</span></td></tr>
+    <tr><td>12 stays the smallest when at most 6,650,000,000 of the 8 billion minds (83.125 %) have a lowered risk, at 0.2 %.</td><td><span class="st p">proved</span></td></tr>
+    <tr><td>"12 passes" is not robust to a small group above the ceiling: 100,000 minds at 0.5 % a year are enough to make it fail.</td><td><span class="st o">refuted, by Lean</span></td></tr>
+    <tr><td>The count is not midpoint-convex in exposure, so an average-exposure count does not bound the true one.</td><td><span class="st o">refuted, by Lean</span></td></tr>
+    <tr><td>With no surrogate-run body ever observed, the smallest pool is 8 at 0.2 % (one mind without foresight, 80 periods).</td><td><span class="st p">proved</span></td></tr>
+    <tr><td>"Exposed only in sight": 7 to 9 realities, driven by a contact number that has no source.</td><td><span class="st c">computed</span></td></tr>
+    <tr><td>No theorem uses all six later rules at once; they are proved in three frames that do not yet join.</td><td><span class="st u">not done</span></td></tr>
+  </table></div>
+  <p class="cap">The widened model says more and can be tested less: moves are no longer tied to deaths.</p>
+</div></section>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">E · THE CORE, UNDER TEST</span>
+    <h2>Switching leaves no outside record, by construction</h2>
+    <p>Run 06 proved (<code>third_person_indistinguishable</code>, <code>records_agree</code>) that if the physical step never reads where each mind is, "minds switch" and "nothing moves" give the same physical history and the same records. The converse also holds: the history depends on the hidden part exactly when the step reads it.</p>
+    <p class="note r">This is a three-line induction and true by construction. It is not a proof that no test exists. But as it stands, nothing could show the core to be false, and that is a weakness of the hypothesis, not a point for it.</p>
+  </div>
+  <div>
+    <span class="num">F · WHAT A MIND IS</span>
+    <h2>A no-go for perfect stand-ins</h2>
+    <p>Three definitions of a mind were tried. Two results stand out, both checked in Lean in scratch files outside the library:</p>
+    <ul class="tight">
+      <li>A carried-over "core" of a reset exists <b>exactly when</b> the reset is idempotent, and it is then unique up to renaming.</li>
+      <li>If "which mind is this" can be read off a body's state, stand-ins are perfect and a mind is in one reality at a time, the pool has one reality. And "surrogates are cheap predictable stand-ins" contradicts "real minds are unpredictable" under one yardstick.</li>
+    </ul>
+    <p class="dim">Physics, separately: no known theory has a mind moving between realities (five candidates checked by one AI worker). Switching is an extra postulate, written as seven named items.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">G · THE ONE TEST ON REAL DATA</span>
+  <h2>Pre-registered, run, and unable to fail</h2>
+  <p class="dim" style="max-width:70ch">Do daily Wikipedia views of false-memory and "Mandela effect" pages rise in the 14 days after sudden mass-casualty events, against control pages and against the same events moved to other dates? The plan was frozen and hashed before any page view was fetched. Its own text answers "Could any result count in favour of the hypothesis? No."</p>
+  <div class="tw"><table>
+    <tr><th></th><th class="n">Events</th><th class="n">Adjusted median</th><th class="n">One-sided p</th><th>Verdict</th></tr>
+    <tr><td>1,000+ deaths (author's primary)</td><td class="n">9</td><td class="n">+18.4 %</td><td class="n">0.006</td><td>rise; ordinary psychology predicts it; not support. Mostly a fall of the controls, and it vanishes without the flagged events</td></tr>
+    <tr><td>100+ deaths (the plan's own list)</td><td class="n">37</td><td class="n">−0.7 %</td><td class="n">0.457</td><td>uninformative</td></tr>
+  </table></div>
+  <p class="cap">The verdict "against" had been switched off before data by the plan's own rule, so the test could not have failed. What it means for DDD: nothing, in either direction. 27 deviations are listed in the results.</p>
+</div></section>
+
+<section id="discovery"><div class="wrap reveal">
+  <div class="disc">
+    <span class="num">H · THE FINDING ALONG THE WAY</span>
+    <h2>Hard classical theorems, machine-checked in hours</h2>
+    <div class="grid2" style="align-items:start">
+      <div>
+        <p>To find where the AI's proving breaks, run 04 built a list of 23 statements chosen to fail, each forcing a real object to be built; many are classical theorems believed absent from Mathlib. <b>All 23 were proved</b>, in the exact form frozen beforehand, using only the three standard axioms. Among them:</p>
+        <ul class="tight">
+          <li><b>Blackwell's renewal theorem</b> for any positive waiting-time law with finite mean that is not on a lattice: the expected number of renewals in (t, t+h] tends to h/m. About 1,060 lines, by a Feller-style route. The fidelity review: "a real proof of the real theorem".</li>
+          <li><b>Harper's vertex-isoperimetric theorem</b> on the hypercube, exact form.</li>
+          <li><b>McDiarmid's inequality</b> for independent inputs of any kind.</li>
+          <li>A <b>Poisson process</b> of every rate on [0, ∞), with independent Poisson increments.</li>
+        </ul>
+        <p>Mathlib has no renewal theory and no Harper theorem (confirmed by the auditor). Our judgement, not a recorded fact: before AI tools, a formal proof of Blackwell's theorem alone would have been a project in its own right.</p>
+      </div>
+      <div>
+        <p>The broader finding is about the method. <b>Over seven runs, AI-chosen "hard" lists never located the AI's own limit.</b> Each new way of choosing them failed. In run 04 a forecaster using only the base rate (0.93) beat every forecaster who reasoned about difficulty: "is it in Mathlib?" and "how long is the textbook proof?" were poor predictors of failure. The real stalls were almost all on the asking side: statements that could not be written, or that said less than their names.</p>
+        <p class="note">The fine print: of the eight famous names, four are restricted special cases (for example Markov chains on finite state spaces only, Bahadur-Rao for coin tosses only). Blackwell needed a fourth session against a budget of three, so by the letter of the run's own rule the limit was touched there. Absence from Mathlib is confirmed for two of the eight only. No check was made for recall from training. The proofs have not been read line by line by anyone, nor offered to Mathlib.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">I · NOT DONE YET</span>
+  <h2>Open, plainly</h2>
+  <div class="cards">
+    <div class="card"><span class="k" style="color:var(--open)">Prediction</span><h4>No falsifiable test has met data</h4><p>The model became less testable as it grew. A test that could fail is the first missing piece.</p></div>
+    <div class="card"><span class="k" style="color:var(--open)">Capacity</span><h4>How many minds one reality holds</h4><p>The pool is at least population ÷ C. Nothing in the model fixes C, and that the bound is enough is not proved.</p></div>
+    <div class="card"><span class="k" style="color:var(--open)">Unification</span><h4>One theorem for the later rules</h4><p>Bounded risk, exposure in sight and designed events are proved separately and do not yet join.</p></div>
+    <div class="card"><span class="k" style="color:var(--open)">Conjectures</span><h4>Three open statements</h4><p>Whether reacting re-copying can make 11 realities work at 0.2 % (8 at 0.1 %, 38 at 1 %). No literature search yet.</p></div>
+    <div class="card"><span class="k" style="color:var(--open)">Independence</span><h4>Outside eyes</h4><p>No reader outside this AI family has checked the records. Hard lists from people, not from the prover, have not been tried.</p></div>
+    <div class="card"><span class="k" style="color:var(--open)">Definitions</span><h4>69 undefined terms</h4><p>Among them "observed", "redundancy", the share of needed minds, and what a re-copied reality does to the people in it.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">J · WHO AND HOW</span>
+    <h2>One researcher, several AI models</h2>
+    <p>The idea is by Dds, an independent researcher. AI models designed the statements, wrote the Lean proofs, the scripts, the run records and the audits, and wrote this page from those records. Each run's record lists what was checked, by whom, and what was not.</p>
+    <p class="dim">The records, the Lean library and a paper on the calibration probe are not public yet. Until they are, this page is a summary; every figure on it is taken from the project's records as they stood on 2026-11-28.</p>
+  </div>
+  <div class="care" style="margin-top:44px">Every statement here is about a model. None applies to a real person, a real death or a real event, and no reading makes dying safe. If you are in distress, please turn to the people and services around you: family, friends, a doctor, or a local crisis line.</div>
+</div></section>
+
+<footer><div class="wrap">
+  The DDD hypothesis · an independent research project · page built with AI from the project's records of 2026-11-28 · no cookies, no tracking, nothing loaded from elsewhere.
+</div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* surrogate figure */
+  var g = document.getElementById('sur'), s = '';
+  for (var i = 0; i < 12; i++) {
+    var x = 30 + (i % 6) * 64, y = 40 + Math.floor(i / 6) * 100, real = i === 7;
+    s += '<rect x="'+(x-22)+'" y="'+(y-14)+'" width="56" height="70" rx="10" fill="'+(real?'rgba(124,212,255,.08)':'rgba(255,255,255,.02)')+'" stroke="'+(real?'#7cd4ff':'#1d2130')+'"/>';
+    s += '<circle cx="'+(x+6)+'" cy="'+(y+6)+'" r="9" fill="'+(real?'#fff':'#5d6479')+'" '+(real?'style="filter:drop-shadow(0 0 8px #7cd4ff)"':'opacity=".6"')+'/>';
+    s += '<rect x="'+(x-4)+'" y="'+(y+20)+'" width="20" height="26" rx="8" fill="'+(real?'#7cd4ff':'#5d6479')+'" opacity="'+(real?'.8':'.35')+'"/>';
+    s += '<text x="'+(x-16)+'" y="'+(y+68)+'" font-family="ui-monospace,monospace" font-size="9" fill="#5d6479">R'+(i+1)+'</text>';
+  }
+  g.innerHTML = s;
+
+  /* calculator: least_pool, the proved formula */
+  var sN=document.getElementById('sN'), sH=document.getElementById('sH'), sT=document.getElementById('sT');
+  function fmtN(n){ if(n>=1e12) return (n/1e12).toFixed(n>=1e13?0:1)+' trillion'; if(n>=1e9) return (n/1e9).toFixed(n>=1e10?0:1).replace(/\.0$/,'')+' billion'; return (n/1e6).toFixed(0)+' million'; }
+  function calc(){
+    var N = Math.pow(10, +sN.value), h = +sH.value, T = +sT.value;
+    if (Math.abs(N - 8e9) / 8e9 < 0.02) N = 8e9;
+    var q = 1 - Math.pow(1 - h, T);
+    var R = Math.max(1, Math.ceil(Math.log(N) / Math.log(1 / q) - 1e-12));
+    var left = N * Math.pow(q, R);
+    document.getElementById('vN').textContent = fmtN(N);
+    document.getElementById('vH').textContent = (h*100).toFixed(2) + ' %';
+    document.getElementById('vT').textContent = T + ' years';
+    document.getElementById('vR').textContent = R;
+    document.getElementById('vS').textContent = 'q = ' + (q*100).toFixed(1) + ' % per body per span · expected people left with no living body: ' + (left < 0.01 ? left.toExponential(1) : left.toFixed(2));
+    var st = document.getElementById('stack'), k = '', n = Math.min(R, 22);
+    for (var i = 0; i < n; i++) k += '<i style="width:'+(60+i*4)+'px;opacity:'+(1-i/(n+6))+'"></i>';
+    st.innerHTML = k;
+    var b = document.getElementById('vB');
+    var exact = N === 8e9 && T === 80 && (Math.abs(h-0.002)<1e-9 || Math.abs(h-0.001)<1e-9);
+    b.className = 'badge ' + (exact ? 'c-proved' : 'c-computed');
+    b.textContent = exact ? 'THIS NUMERAL IS A THEOREM' : 'FROM THE PROVED FORMULA · NUMERAL COMPUTED';
+  }
+  [sN,sH,sT].forEach(function(e){ e.addEventListener('input', calc); });
+  calc();
+
+  /* reading-level switch */
+  var sp=document.getElementById('sw-plain'), sx=document.getElementById('sw-x');
+  sx.addEventListener('click', function(){ document.body.classList.add('x'); sx.classList.add('on'); sp.classList.remove('on'); });
+  sp.addEventListener('click', function(){ document.body.classList.remove('x'); sp.classList.add('on'); sx.classList.remove('on'); });
+
+  /* reveal on scroll */
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); }
+  else { var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.12}); els.forEach(function(e){ io.observe(e); }); }
+
+  /* hero: a pool of realities, a mind that moves when its body is hit */
+  var c = document.getElementById('sky'), x = c.getContext('2d'), W, H, dpr = Math.min(2, window.devicePixelRatio || 1);
+  var L = 12, bodies = [], mind = {l: 5, i: 0, t: 1, from: null}, last = 0;
+  function size(){ W = c.clientWidth; H = c.clientHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
+  function layerY(l){ return H*0.22 + l*(H*0.62/(L-1)); }
+  function seed(){ bodies = []; for (var l=0;l<L;l++){ var row=[]; for (var i=0;i<26;i++) row.push({u: Math.random(), alive: true, f: 0}); bodies.push(row);} mind.i = 13; }
+  function pos(l,b){ var y = layerY(l), w = W*0.55 + l*W*0.018, x0 = W*0.62 - w/2 + (l-L/2)*W*0.008; return [x0 + b.u*w, y + Math.sin(b.u*12 + l)*4]; }
+  function frame(t){
+    x.clearRect(0,0,W,H);
+    var grd = x.createRadialGradient(W*0.65,H*0.45,10,W*0.65,H*0.45,W*0.6); grd.addColorStop(0,'rgba(124,212,255,.07)'); grd.addColorStop(1,'rgba(6,7,11,0)'); x.fillStyle = grd; x.fillRect(0,0,W,H);
+    for (var l=0;l<L;l++){
+      var y = layerY(l), w = W*0.55 + l*W*0.018, x0 = W*0.62 - w/2 + (l-L/2)*W*0.008;
+      x.strokeStyle = 'rgba(124,212,255,' + (0.05 + 0.06*(l===mind.l)) + ')'; x.lineWidth = 1;
+      x.beginPath(); x.ellipse(x0+w/2, y, w/2, 10, 0, 0, Math.PI*2); x.stroke();
+      for (var i=0;i<bodies[l].length;i++){ var b = bodies[l][i], p = pos(l,b);
+        if (!b.alive){ b.f = Math.max(0, b.f-0.01); if (b.f<=0){ b.alive = true; b.u = Math.random(); } x.fillStyle='rgba(255,122,156,'+b.f+')'; }
+        else x.fillStyle = 'rgba(154,161,181,' + (0.18 + 0.12*Math.sin(t/900 + i + l)) + ')';
+        x.beginPath(); x.arc(p[0],p[1],1.6,0,7); x.fill(); }
+    }
+    if (!reduce && t - last > 2600){ last = t; var b0 = bodies[mind.l][mind.i]; b0.alive = false; b0.f = 1;
+      var nl = mind.l; while (nl === mind.l) nl = Math.floor(Math.random()*L); mind.from = pos(mind.l, b0); mind.l = nl; mind.t = 0; }
+    var target = pos(mind.l, bodies[mind.l][mind.i]), mp = target;
+    if (mind.t < 1 && mind.from){ mind.t = Math.min(1, mind.t + 0.018); var e = 1 - Math.pow(1-mind.t, 3);
+      var cx = (mind.from[0]+target[0])/2 + 80, cy = (mind.from[1]+target[1])/2;
+      mp = [ (1-e)*(1-e)*mind.from[0] + 2*(1-e)*e*cx + e*e*target[0], (1-e)*(1-e)*mind.from[1] + 2*(1-e)*e*cy + e*e*target[1] ];
+      x.strokeStyle = 'rgba(124,212,255,' + (0.5*(1-mind.t)) + ')'; x.lineWidth = 1.5; x.setLineDash([4,6]);
+      x.beginPath(); x.moveTo(mind.from[0], mind.from[1]); x.quadraticCurveTo(cx, cy, target[0], target[1]); x.stroke(); x.setLineDash([]); }
+    var gl = x.createRadialGradient(mp[0],mp[1],0,mp[0],mp[1],22); gl.addColorStop(0,'rgba(255,255,255,1)'); gl.addColorStop(.25,'rgba(124,212,255,.6)'); gl.addColorStop(1,'rgba(124,212,255,0)');
+    x.fillStyle = gl; x.beginPath(); x.arc(mp[0],mp[1],22,0,7); x.fill();
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size(); seed(); window.addEventListener('resize', size); requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
