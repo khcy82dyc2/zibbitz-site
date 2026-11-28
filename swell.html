@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SWELL · grow the sample, not the microscope</title>
+<meta name="description" content="A paper design for a cheap expansion microscope that uses chicken muscle fibres as built-in rulers, tested so far only on synthetic gels.">
+<link rel="stylesheet" href="site.css">
+<style>.barrow{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center;font-size:14px;margin:7px 0}.barrow .t{height:12px;background:#151925;border-radius:6px;overflow:hidden;position:relative}.barrow .t i{display:block;height:100%;border-radius:6px}.barrow .t u{position:absolute;left:80%;top:-3px;bottom:-3px;border-left:2px dashed #ffbe55}.barrow b{font-family:var(--mono);font-weight:600;text-align:right}</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="./"><i></i>Dds</a><span class="crumb">/ SWELL</span>
+  <a class="l" href="#idea">The idea</a>
+  <a class="l" href="#work">The work</a>
+  <a class="l" href="#found">Found</a>
+  <span class="sp"></span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Expert</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" data-mode="wave" data-hue="124,212,255" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="where a"><i></i>At the answer edge</div>
+    <div class="kicker">SWELL</div>
+    <h1>Grow the <em>sample</em>, not the microscope.</h1>
+    <p class="lede">Expansion microscopy swells a specimen in a gel so a cheap microscope can see finer detail. SWELL is a free, open design that puts chicken muscle fibres in the gel as built-in rulers, so you can check how much each part really swelled.</p>
+    <div class="cta">
+      <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
+      <a class="btn" href="#work">The work <small>for experts</small></a>
+    </div>
+    <div class="honest"><b>●</b> A paper design. Nothing has been built, and no real image has been taken.</div>
+  </div>
+</header>
+
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The idea, in plain words</h2>
+  <p>The method is known. SWELL tries to make it cheaper and easier to trust.</p>
+</div></div>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">01 · THE KNOWN TRICK</span>
+    <h2>Make the thing bigger instead</h2>
+    <p>An ordinary light microscope can't separate details much smaller than about a quarter of a micrometre. Expensive machines push past that. <b>Expansion microscopy</b> takes another route: lock the specimen into a gel, like the absorbent stuff in a nappy, and let it swell 4 to 10 times in every direction. Tiny details get pulled far enough apart for cheap optics to see.</p>
+    <p>The weak point is trust. Did every part of the gel swell by the same amount? If one patch swelled less, the picture lies.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 420 230" role="img" aria-label="Muscle stripes at 1.69 micrometre spacing are blurred together before swelling, and clearly separated after 4.4 times expansion.">
+      <g font-size="11" fill="#5d6479" font-family="ui-monospace,monospace"><text x="14" y="22">BEFORE: stripes 1.69 µm apart</text><text x="14" y="130">AFTER ×4.4: stripes 7.4 µm apart</text></g>
+      <defs><filter id="bl"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+      <g filter="url(#bl)" fill="#7cd4ff" opacity=".7">
+        <rect x="40" y="38" width="3" height="60"/><rect x="48" y="38" width="3" height="60"/><rect x="56" y="38" width="3" height="60"/><rect x="64" y="38" width="3" height="60"/><rect x="72" y="38" width="3" height="60"/><rect x="80" y="38" width="3" height="60"/><rect x="88" y="38" width="3" height="60"/><rect x="96" y="38" width="3" height="60"/>
+      </g>
+      <g fill="#7cd4ff">
+        <rect x="40" y="146" width="3" height="60"/><rect x="75" y="146" width="3" height="60"/><rect x="110" y="146" width="3" height="60"/><rect x="145" y="146" width="3" height="60"/><rect x="180" y="146" width="3" height="60"/><rect x="215" y="146" width="3" height="60"/><rect x="250" y="146" width="3" height="60"/><rect x="285" y="146" width="3" height="60"/><rect x="320" y="146" width="3" height="60"/><rect x="355" y="146" width="3" height="60"/>
+      </g>
+      <g font-size="12" fill="#e9ecf4"><text x="140" y="72">a blur: lines merge</text><text x="250" y="222" fill="#4fe0a0" font-size="11">same microscope, lines separate</text></g>
+    </svg>
+    <div class="cap">A schematic, not an image: muscle's built-in stripes before and after swelling.</div>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div class="card">
+    <svg class="fig" viewBox="0 0 420 220" role="img" aria-label="A gel with many embedded chicken fibres; each fibre reports its own swelling factor, making a map.">
+      <rect x="20" y="20" width="380" height="180" rx="16" fill="rgba(124,212,255,.06)" stroke="#2a3350"/>
+      <g stroke-width="5" stroke-linecap="round">
+        <path d="M50 60 L150 50" stroke="#4fe0a0"/><path d="M190 70 L300 90" stroke="#4fe0a0"/><path d="M320 50 L380 70" stroke="#4fe0a0"/>
+        <path d="M60 120 L160 140" stroke="#4fe0a0"/><path d="M200 130 L280 120" stroke="#ffbe55"/><path d="M300 150 L380 140" stroke="#4fe0a0"/>
+        <path d="M80 180 L170 170" stroke="#4fe0a0"/><path d="M220 175 L330 185" stroke="#4fe0a0"/>
+      </g>
+      <g font-size="11" fill="#e9ecf4" font-family="ui-monospace,monospace"><text x="110" y="42">4.41×</text><text x="235" y="66">4.40×</text><text x="215" y="114" fill="#ffbe55">4.12× ?</text><text x="90" y="160">4.42×</text></g>
+    </svg>
+    <div class="cap">Each embedded fibre reports its own patch's swelling, so a patch that swelled less stands out. The numbers in the drawing are illustrative.</div>
+  </div>
+  <div>
+    <span class="num">02 · THE RULER IN THE GEL</span>
+    <h2>Chicken breast as a measuring tape</h2>
+    <p>Muscle has natural stripes at a very regular spacing, about 1.69 micrometres in supermarket chicken breast. SWELL scatters thin muscle fibres through the gel and photographs each one <b>before and after</b> swelling. Comparing the two gives every fibre its own expansion factor, so the gel reports how much each of its patches grew.</p>
+    <p>The aim is people shut out of nanoscale imaging: teaching labs, small labs, places with no electron microscope. The design and its analysis software are given away free.</p>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap reveal">
+  <span class="num">03 · WHERE IT STANDS</span>
+  <h2>Honest progress</h2>
+  <div class="cards">
+    <div class="card"><span class="k" style="color:var(--proved)">Done, on paper</span><h4>A full design</h4><p>Optics, parts list, protocol, safety notes and simulations, stopped on purpose as a free theoretical prototype.</p></div>
+    <div class="card"><span class="k" style="color:var(--proved)">Works, on synthetic gels</span><h4>The analysis tool</h4><p>Passes 47 of 49 checks on computer-made test gels. It has never been run on a real image.</p></div>
+    <div class="card"><span class="k" style="color:var(--open)">Failed</span><h4>The surprise test</h4><p>On a test gel built by a separate AI that never saw the pipeline, two of its checks failed. Details below.</p></div>
+    <div class="card"><span class="k" style="color:var(--undef)">Parked</span><h4>Building it</h4><p>No instrument, no gel, no lab work. Hardware folders are empty; costing is incomplete.</p></div>
+  </div>
+  <p class="note" style="max-width:70ch">The chemistry isn't for kitchens: several reagents are hazardous and, in the UK, restricted to professional users. Anyone could build the instrument; the gel work needs a proper lab. Research use only, never diagnosis.</p>
+</div></section>
+
+<!-- ============================ PART TWO ============================ -->
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>The work, for experts</h2>
+  <p>Embedded myofibrils as a per-fibril axial expansion reference, read label-free before and stained after. As committed on 2026-10-12; all results are on synthetic data.</p>
+</div></div>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">A · PRIOR ART, CREDITED</span>
+    <h2>What isn't new</h2>
+    <ul class="tight">
+      <li>Cheap optics with expansion: Zhang, Chang et al. 2016, <i>Sci Rep</i> 6:22691.</li>
+      <li>Sarcomeres as an intrinsic ExM ruler: Sheard et al. 2019, <i>ACS Nano</i> 13:2143.</li>
+      <li>In-gel rulers and strain maps: GelMap (Damstra et al. 2023, <i>Nat Methods</i> 20:1573), nuclear pores, photobleached features. SWELL's whole-gel map is one more member of this family, not a new kind of QC.</li>
+      <li>Same specimen before and after expansion, with length error: Chen, Tillberg &amp; Boyden 2015.</li>
+      <li>Label-free expanded myofibrils: Migliore 2022 (MS thesis), found after an earlier search wrongly said none existed.</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">B · THE STEP BEYOND</span>
+    <h2>What might be</h2>
+    <p>Not found by the project's searches: chicken myofibrils embedded through the gel as a free reference, each long fibril's sarcomere period read twice (label-free by differential phase contrast before, stained after), giving that fibril its own axial expansion factor, with no lithography, pre-labelling or super-resolution pre-image.</p>
+    <p class="dim">Supporting pieces: a Z-disc-ladder estimator; a contrast threshold q = m·√N for the label-free pre-image; axial and transverse factors kept apart; a re-imaged "clock tile" for scan-time drift.</p>
+    <p class="note">An AI specialist review (not a human expert) scored uniqueness "pass with credit, narrowly" and "feels like 2030: fail. Every enabling piece was in print by 2016 to 2024."</p>
+  </div>
+</div></section>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">C · DESIGN NUMBERS</span>
+    <div class="tw"><table>
+      <tr><td>Optics</td><td>40×/0.65 and 20×/0.40 objectives, 100 mm tube lens, mono global-shutter camera; sampling 1.03× and 0.84× Nyquist</td></tr>
+      <tr><td>Resolution after expansion</td><td>Rayleigh/E 108 nm at 4×, 79 nm at 10×; the kit's own honest range: about 115 to 130 nm at 4×, 80 to 90 nm at 10×. Not EM.</td></tr>
+      <tr><td>Period ruler, one segment</td><td>error 1.502 % with 3 sarcomeres, 0.596 % with 5, 0.189 % with 10, 0.093 % with 20</td></tr>
+      <tr><td>Scan per gel (E 4.5)</td><td>804 tiles a plane, 10 planes, 25.5 GB raw, 1.3 to 2.2 h</td></tr>
+      <tr><td>Signal check</td><td><span class="st o">fail</span> at 0.5 % labelling and 100 ms: needs 3.2× the dose</td></tr>
+    </table></div>
+  </div>
+  <div>
+    <span class="num">D · SYNTHETIC GELS</span>
+    <ul class="tight">
+      <li>Dev and blind gels: matching recall 99.33 to 100 %, precision 100 %; gel-mean factor error ≤ 0.08 %; per-myofibril axial RMS 0.15 to 0.18 %; no false flags.</li>
+      <li>47 of 49 checks pass. One fails: a planted stretched patch flagged by the detector in 40 % of cases against the required 80 %. One planted tear is below the detection limit.</li>
+      <li>Clock tile: drift slope −0.036 %/h with it against +0.225 %/h without.</li>
+    </ul>
+    <p class="cap">"Synthetic data tests the pipeline against our own assumptions, not the chemistry."</p>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">E · THE RED-TEAM GEL</span>
+  <h2>Scored with the pipeline frozen</h2>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p>A synthetic gel built by a separate AI agent that never saw the pipeline. The pipeline was frozen at a commit before scoring. That makes it blind, but not independent: the builder was the same model family.</p>
+      <ul class="tight">
+        <li><span class="st p">held</span> Matching precision 1.000, recall 0.963 (1,082 of 1,124 pairs, 0 wrong); debris rejected 63 of 63.</li>
+        <li><span class="st p">held</span> Gel-mean axial factor error −0.137 % (n = 320).</li>
+        <li><span class="st c">weak</span> Per-fibril axial RMS 1.80 %, 7.5 % beyond ±2 %, on 28 % of pairs.</li>
+        <li><span class="st o">failed</span> The transverse ruler was biased −17.84 % (SD 9.60 %), so the anisotropy call was wrong. With the true blur widths the bias stayed (−17.4 %): it comes from the blur shape, not calibration. Since then the call is blocked when the two rulers disagree by more than 3 %.</li>
+        <li><span class="st o">failed</span> Under- and over-expanded patches were flagged 0 % of the time.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="font:600 12px/1 var(--mono);color:var(--faint);letter-spacing:.1em;margin-bottom:12px">FLAG RATE PER PLANTED DEFECT · PASS LINE 0.8</div>
+      <div class="barrow"><span>bubble</span><span class="t"><i style="width:100%;background:#4fe0a0"></i><u></u></span><b>1.000</b></div>
+      <div class="barrow"><span>fold</span><span class="t"><i style="width:75.4%;background:#ffbe55"></i><u></u></span><b>0.754</b></div>
+      <div class="barrow"><span>bundled</span><span class="t"><i style="width:54.8%;background:#ffbe55"></i><u></u></span><b>0.548</b></div>
+      <div class="barrow"><span>z-tilt</span><span class="t"><i style="width:3.1%;background:#ff7a9c"></i><u></u></span><b>0.031</b></div>
+      <div class="barrow"><span>curved</span><span class="t"><i style="width:0%"></i><u></u></span><b>0.000</b></div>
+      <div class="barrow"><span>under-expanded</span><span class="t"><i style="width:0%"></i><u></u></span><b>0.000</b></div>
+      <div class="barrow"><span>over-expanded</span><span class="t"><i style="width:0%"></i><u></u></span><b>0.000</b></div>
+      <p class="cap" style="margin-top:10px">False flags: 0.004 of 2,070 clean cells.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="found"><div class="wrap reveal">
+  <div class="disc">
+    <span class="num">F · FOUND ALONG THE WAY</span>
+    <h2>Supermarket chicken broke the rule book</h2>
+    <div class="grid2" style="align-items:start">
+      <div>
+        <p>The kit first said to use only sarcomeres of at least 1.8 µm. But ordinary broiler breast averages about 1.69 µm, so that rule would have kept only about 13 % of sarcomeres at 4× and 30 % at 10×. The ruler was redesigned around the paired before-and-after period ratio instead.</p>
+        <p class="dim">At that length the thin filaments overlap in the middle and the light band is only 0.09 µm wide, so label-free stripe contrast is small in every imaging mode.</p>
+      </div>
+      <div>
+        <ul class="tight">
+          <li><b>Polariser film loses.</b> The muscle's birefringence signal peaks at 1.4×10⁻⁴ of the light, while cheap film leaks 1/300 to 1/8,000. That's why the design uses differential phase contrast.</li>
+          <li><b>Photograph after gelling, not before.</b> A pre-image taken before gelation turns fixation changes into fake expansion error that looks like under-digestion.</li>
+          <li><b>The stain was too weak.</b> The kit's 2 µg/mL dye is predicted to label about 0.14 % of amines against the 0.4 to 1.6 % needed.</li>
+          <li><b>Gels breathe.</b> Over a 2-hour scan a planted drift rose to +0.48 %; a re-imaged clock tile corrects it.</li>
+          <li><b>A missing hazard caught.</b> Imidazole, in the rigor buffer, is a reproductive toxin and was missing from the safety table until 2026-10-10.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">G · NOT YET</span>
+    <ul class="tight">
+      <li>Its first gate (G0) has not been signed off.</li>
+      <li>No release and no DOI yet.</li>
+      <li>Costing: only 3 of 31 instrument lines priced, a floor of £214.</li>
+      <li>The transverse ruler and patch detection need a fix that works on the red-team gel.</li>
+      <li>A real gel, a real image, and outside builders climbing the evidence ladder.</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">H · LINES IT KEEPS</span>
+    <p class="dim">Research use only; not a diagnostic device. No human tissue, no live animals. Expansion microscopy patents are held by MIT, so a freedom-to-operate check comes before any commercial step.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">MORE</span>
+  <h2>The other paths</h2>
+  <div class="next">
+    <a href="./">The map<small>why, and where each project sits</small></a>
+    <a href="ddd.html">DDD<small>the question edge</small></a>
+    <a href="vision.html">Vision<small>the question edge</small></a>
+    <a href="air.html">Beings in the air<small>the question edge</small></a>
+    <a href="toypick.html">The toy-picking robot<small>the answer edge</small></a>
+    <a href="console.html">The game console<small>inside the circle</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">SWELL · an independent open design (CC0) · page built with AI from the project's records of 2026-10-12 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

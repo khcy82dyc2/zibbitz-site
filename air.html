@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Is anything else up there? · a search for beings in the air</title>
+<meta name="description" content="A search of public sensor networks for anything in Earth's air or near space that no known cause explains, with its nulls, its limits and its funniest real findings.">
+<link rel="stylesheet" href="site.css">
+<style>
+.dotrow{display:grid;grid-template-columns:190px 1fr 120px;gap:12px;align-items:center;font-size:14px;margin:10px 0}
+.dotrow .ax{position:relative;height:22px;border-bottom:1px solid var(--line)}
+.dotrow .ax .bar{position:absolute;top:9px;height:4px;background:rgba(154,161,181,.4);border-radius:2px}
+.dotrow .ax .mid{position:absolute;top:4px;bottom:4px;width:2px;background:#9aa1b5}
+.dotrow .ax .dot{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%}
+.dotrow b{font-family:var(--mono);font-weight:600;text-align:right;font-size:13px}
+.ig{counter-reset:ig;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.ig li{counter-increment:ig;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px 58px;position:relative;background:var(--bg2)}
+.ig li::before{content:counter(ig);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--mono);background:rgba(255,190,85,.14);color:#ffbe55}
+.ig h4{margin:0 0 6px;font-size:16px}
+.ig p{margin:0;font-size:14px;color:var(--dim)}
+.funnel div{margin:8px auto;padding:12px 16px;border-radius:12px;text-align:center;background:rgba(124,212,255,.08);border:1px solid #2a3350;font-size:15px}
+.funnel small{display:block;color:var(--faint);font-size:12px}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="./"><i></i>Dds</a><span class="crumb">/ Beings in the air</span>
+  <a class="l" href="#idea">The idea</a>
+  <a class="l" href="#work">The work</a>
+  <a class="l" href="#found">Real but ridiculous</a>
+  <span class="sp"></span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Expert</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" data-mode="air" data-hue="255,190,85" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="where q"><i></i>At the question edge</div>
+    <div class="kicker">Beings in the air</div>
+    <h1>Is anything <em>else</em> up there?</h1>
+    <p class="lede">A search of Earth's always-on public sensors (weather radar, lightning satellites, infrasound, magnetometers, GPS, gravity meters, even animals and Wikipedia) for anything in the air or near space that no known cause explains.</p>
+    <div class="cta">
+      <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
+      <a class="btn" href="#found">The funny findings <small>real but ridiculous</small></a>
+    </div>
+    <div class="honest"><b>●</b> So far: nothing unexplained beyond chance. And a lot learned along the way.</div>
+  </div>
+</header>
+
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The idea, in plain words</h2>
+  <p>"Nothing unexplained" counts as a full answer. The point is to look properly.</p>
+</div></div>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">01 · THE QUESTION</span>
+    <h2>Is anything alive up there, or leaking in from somewhere else?</h2>
+    <p>Every minute, thousands of public instruments watch the sky and the ground: radars, lightning cameras in orbit, microphones for sounds too low to hear, magnetometers, GPS signals passing through the upper air.</p>
+    <p>The search takes all of it, removes everything with a known cause (weather, birds, earthquakes, rockets, meteors, solar storms) and looks hard at what's left over.</p>
+  </div>
+  <div class="card">
+    <div class="funnel">
+      <div style="width:100%">Raw events from one week of US sensors<small>e.g. 2.58 million radar echoes, 3.24 million lightning flashes</small></div>
+      <div style="width:82%">Remove every known cause<small>weather, quakes, launches, meteors, space weather</small></div>
+      <div style="width:64%">Leftovers<small>12,157 radar tracks, 111 lightning, 5,623 infrasound</small></div>
+      <div style="width:46%">Leftovers seen by two different instruments<small>1,492, where chance gives 1,762 ± 248</small></div>
+      <div style="width:28%;background:rgba(255,122,156,.1);border-color:rgba(255,122,156,.4)">Beyond chance<small>0</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div class="card">
+    <svg class="fig" viewBox="0 0 420 220" role="img" aria-label="A glitch shows in one sensor. A real thing should show in two different sensors at the same place and time.">
+      <g font-size="12" fill="#e9ecf4">
+        <text x="20" y="30">radar</text><text x="20" y="90">infrasound</text><text x="20" y="150">magnetometer</text>
+      </g>
+      <g stroke="#2a3350"><path d="M110 26 H400"/><path d="M110 86 H400"/><path d="M110 146 H400"/></g>
+      <g fill="#9aa1b5"><circle cx="150" cy="26" r="5"/><circle cx="330" cy="146" r="5"/></g>
+      <g fill="#ffbe55"><circle cx="250" cy="26" r="6"/><circle cx="252" cy="86" r="6"/></g>
+      <path d="M251 18 V160" stroke="#ffbe55" stroke-dasharray="4 4"/>
+      <text x="120" y="190" font-size="12" fill="#9aa1b5">lone blips: probably a glitch</text>
+      <text x="200" y="210" font-size="12" fill="#ffbe55">the same moment in two instruments: worth a look</text>
+    </svg>
+  </div>
+  <div>
+    <span class="num">02 · THE TEST</span>
+    <h2>One sensor can glitch. Two shouldn't agree by accident.</h2>
+    <p>A fault lives in one instrument. Something real should touch several. So the test is whether leftovers from <b>two independent instruments</b> line up in place and time more often than chance would give.</p>
+    <p>"Chance" is measured, not guessed: slide one stream a whole day out of step and count again. Real links break when you do that; coincidences don't.</p>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">03 · CAN IT SEE ANYTHING?</span>
+    <h2>Testing the net on things we know happened</h2>
+    <p>Before trusting a "nothing", the search checked it could see known events. It could:</p>
+    <ul class="tight">
+      <li>A Starship launch rippled the GPS signals in the upper air and was heard as infrasound 2,041 km away, on the expected bearing.</li>
+      <li>The 2022 Tonga eruption's pressure wave showed up in airport barometers 9,000 km away, about 7 minutes from its predicted arrival.</li>
+      <li>The May 2024 solar storm lit up the magnetometers: 509 events against about 93 normally.</li>
+    </ul>
+  </div>
+  <div>
+    <p class="note" style="margin-top:56px">But there's a floor. A Starship launch reaches two instruments. A smaller rocket launch, or a catalogued fireball, reaches none. So "nothing found" means <b>nothing as big as a Starship launch</b>, not nothing at all.</p>
+    <p class="dim">It began with a narrower question, whether storms themselves are alive or carry something alive. That chapter closed with nothing beyond physics, and with a lesson: from outside data, "alive" can't be judged. A thermostat and a fire front passed every one of seven sub-scores.</p>
+  </div>
+</div></section>
+
+<!-- ============================ PART TWO ============================ -->
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>The work, for experts</h2>
+  <p>Cross-instrument coincidence of unexplained residuals against time-shifted nulls, across many public sensor families. Runs of 2026-11-25 to 27, recorded up to 2026-11-27.</p>
+</div></div>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">A · METHOD</span>
+    <ul class="tight">
+      <li>Each stream's departures from its own normal become events, labelled against catalogues of known causes.</li>
+      <li>Cross-match: leftovers of different instrument types within a set distance and time, cause before effect, against copies shifted by whole days (whole weeks for human streams).</li>
+      <li>A multimodal pass on a 1°, 10-minute grid flags moments beyond the 99.9th percentile jointly while every stream alone sits within 2.5σ.</li>
+      <li>Sources include NEXRAD radar, GOES-16/18 lightning, infrasound and seismic arrays, 20 magnetometer observatories, 129 GPS receivers, 225 airport barometers, neutron monitors, LIGO, hydrophones, superconducting gravimeters, animal tracking, sighting reports, news and Wikipedia views; long records from 1998 to 2026.</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">B · THE LIMITS, FIRST</span>
+    <p class="note r">Every main pass ran in a "cheap mode": thresholds set once by eye, no hold-out data, no hit line fixed in advance, and no independent attack. The ± chance levels come from only about six time shifts each, so read them as rough. A fuller run was started and stopped two minutes in.</p>
+    <ul class="tight">
+      <li>A week-long multimodal test flagged planted 2σ bumps only 0 to 4 % of the time, so it "was not really tested".</li>
+      <li>Weaker or three-stream events at co-located sites are untested; the network built for exotic fields (GNOME) is untested.</li>
+      <li>Many side-quest findings were pre-registered round by round; one was rewritten after its result and was downgraded for it.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">C · OBSERVED AGAINST CHANCE</span>
+  <h2>Every cross-instrument test sits at chance</h2>
+  <div class="card">
+    <div class="dotrow"><span>Survey 2 strict matches</span><span class="ax"><span class="bar" style="left:30%;width:28%"></span><span class="mid" style="left:44%"></span><span class="dot" style="left:37%;background:#ffbe55"></span></span><b>1,492 / 1,762±248</b></div>
+    <div class="dotrow"><span>Seven families, local</span><span class="ax"><span class="bar" style="left:39%;width:10%"></span><span class="mid" style="left:44%"></span><span class="dot" style="left:43.4%;background:#ffbe55"></span></span><b>39,319 / 39,896±2,094</b></div>
+    <div class="dotrow"><span>Sign-up data, local</span><span class="ax"><span class="bar" style="left:38.5%;width:11%"></span><span class="mid" style="left:44%"></span><span class="dot" style="left:39%;background:#ffbe55"></span></span><b>2,451 / 2,762±347</b></div>
+    <div class="dotrow"><span>Global sweep, 10 s</span><span class="ax"><span class="bar" style="left:32.5%;width:23%"></span><span class="mid" style="left:44%"></span><span class="dot" style="left:41.2%;background:#ffbe55"></span></span><b>15 / 16.0±4.2</b></div>
+    <div class="dotrow"><span>Long-record odd days</span><span class="ax"><span class="bar" style="left:20%;width:48%"></span><span class="mid" style="left:44%"></span><span class="dot" style="left:31.4%;background:#ffbe55"></span></span><b>3 / 4.2±2.2</b></div>
+    <div class="dotrow" style="margin-top:20px"><span style="color:#4fe0a0">Control: lightning × severe weather</span><span class="ax"><span class="mid" style="left:44%"></span><span class="dot" style="left:95%;background:#4fe0a0"></span></span><b>3,595 / 710</b></div>
+    <div class="dotrow"><span style="color:#4fe0a0">Control: magnetometers, solar storm</span><span class="ax"><span class="bar" style="left:35.5%;width:17%"></span><span class="mid" style="left:44%"></span><span class="dot" style="left:95%;background:#4fe0a0"></span></span><b>509 / 93±18</b></div>
+    <p class="cap" style="margin-top:14px">Schematic: each row is drawn relative to its own chance level (centre line) and spread (grey); the controls run off the scale to the right.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">D · LEFTOVERS, UNCHECKED</span>
+    <p>A few things stay unexplained but unchecked, with no excess behind them:</p>
+    <ul class="tight">
+      <li>Two millisecond daytime flashes over clear sky, each seen by both GOES satellites, in Arizona and Utah in June 2024. Both are on or beside military test ranges; the plain reading is range ordnance or a small meteor.</li>
+      <li>Infrasound bearings from one array pointing toward live-fire ranges.</li>
+      <li>Coastal "felt" clusters around San Diego for tiny quakes, probably offshore booms.</li>
+      <li>Four nights of multi-region sighting reports, probably uncatalogued fireballs or re-entries.</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">E · DOWNGRADED CLAIMS</span>
+    <ul class="tight">
+      <li><b>Eclipse silences birds:</b> −1.5σ, and the 2023 annular eclipse shows nothing. Unproven.</li>
+      <li><b>Animals predict earthquakes:</b> not reproduced at public resolution (correlation −0.03 to 0.03).</li>
+      <li><b>The Hum:</b> no link found, but a weak null: it's reported near 75 Hz and these sensors stop at about 18 Hz.</li>
+      <li><b>Global random-number network:</b> at Gaussian chance; best result about p 0.06 after correction.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="found"><div class="wrap reveal">
+  <div class="disc">
+    <span class="num">F · REAL BUT RIDICULOUS</span>
+    <h2>The Ig Nobel-style findings</h2>
+    <p class="dim" style="max-width:72ch">A side quest kept the real and slightly absurd links the data turned up: 387 findings (222 marked weak) and 96 apparent errors in public archives. The ranking is a judgement of how unexpected, solid and quotable each is. Several are known science seen again in open data, said so where true.</p>
+    <ol class="ig">
+      <li><h4>Launch in Florida, UFO over Arizona 85 minutes later</h4><p>After 192 night-sky Falcon 9 launches, four south-western states filed 71 sighting reports 65 to 105 minutes later against 14.0 expected. With a daylit Southwest: 2 against 2.5. The cause: the upper stage's deorbit burn.</p></li>
+      <li><h4>UFOs observe daylight saving time, except in Arizona</h4><p>The median evening report moves from 20.34 h to 21.14 h across the spring clock change (n 4,490). Arizona, which doesn't change its clocks: 20.42 to 20.46 h. Part of the shift is longer evenings.</p></li>
+      <li><h4>Lake Superior has a tide, and it breathes with an 18.6-year Moon cycle</h4><p>The Moon lifts Duluth about 2 cm twice a day; over 31 years that tide swings 3.3 % ± 0.5 % with the lunar nodal cycle (theory 3.7 %). Small lake tides are documented by NOAA; the long cycle in open data is the fun part.</p></li>
+      <li><h4>When Washington's cyclists stay home in the rain, its slugs and frogs come out</h4><p>On days with 5 mm or more of rain, bike trips fall to 0.81×, while slug, frog and worm sightings rise to 1.44× (155 wet against 503 dry days). Rain a week earlier: 1.04.</p></li>
+      <li><h4>Gravitational-wave detectors take weekends off from noise, and hate Tuesdays</h4><p>LIGO observes far more of weekend daytime, 16 of 16 detector-runs. Tuesday is worst. Part of it is planned maintenance.</p></li>
+      <li><h4>When Venus is the evening star, evening UFO reports rise 14 %</h4><p>335 months, permutation p 0.0005. When she's the morning star, dawn reports rise instead.</p></li>
+      <li><h4>Every GPS clock jumped at once 675 times; 666 of those were one data centre's software</h4><p>The jumps exist in one analysis centre's solution and not another's. "The 666 is luck of the count."</p></li>
+      <li><h4>Alaska's seismometer feels the northern lights</h4><p>In strong geomagnetic storms one Alaskan station's 2 to 5 mHz band sits 7.1σ above normal. Magnetic pickup, not ground motion, is the likely route.</p></li>
+      <li><h4>Athens reads about snow 10 times more on its first snowy day; Vilnius only twice</h4><p>Across 25 capitals, the rarer the snow, the bigger the jump in Wikipedia reading.</p></li>
+      <li><h4>San Francisco's shared bikes drain downhill; Chicago's stay put</h4><p>Over 322 stations and 1.25 million trips. Uphill trips take 9.5 % longer per 10 m of climb.</p></li>
+      <li><h4>Israel's seismometers keep Yom Kippur; Jordan's, 20 km away, don't</h4><p>A 4.8 dB quieter day over 15 station-years, on one side of the Dead Sea only.</p></li>
+      <li><h4>Backyard air-quality monitors caught the Tonga eruption</h4><p>19 of 53 PurpleAir sensors registered the pressure wave against about 2.65 expected by chance.</p></li>
+    </ol>
+    <h3 style="margin-top:36px">Apparent errors in shared public archives</h3>
+    <ul class="tight" style="max-width:80ch">
+      <li>A South African weather station in a global climate archive appears to have carried the temperatures of Gough Island, 3,200 km away in the Atlantic, since 2001: 361 of 361 days match in 2023.</li>
+      <li>One US grid operator's interchange rows in a federal energy dataset appear to run 3 to 4 hours late in all 101 months from 2018.</li>
+      <li>7.5 % of New York yellow-taxi trips on the 2024 fall-back night end before they start.</li>
+      <li>An airport database lists some runway lengths as elevations, putting one airport at 8,530 ft.</li>
+    </ul>
+    <p class="cap">"Apparent": none has been reported to the archive yet, and some are unconfirmed.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">G · NOT YET</span>
+    <ul class="tight">
+      <li>A full-rigour run: hold-out data, a hit line fixed in advance, an independent attack.</li>
+      <li>Data from GNOME, the magnetometer network built for exotic fields.</li>
+      <li>A lower detection floor: events smaller than a Starship launch never reach a second instrument.</li>
+      <li>Reporting the archive errors, which is the owner's decision.</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">H · CREDITS AND LINES</span>
+    <p class="dim">All data are public, some after free sign-up. Animal-tracking data come from 20 Movebank studies used under their licences (some non-commercial), credited in the project's records. Sighting reports are personal text, so only counts are shown, never quotes. Nothing here claims that beings exist, or that they don't.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">MORE</span>
+  <h2>The other paths</h2>
+  <div class="next">
+    <a href="./">The map<small>why, and where each project sits</small></a>
+    <a href="ddd.html">DDD<small>the question edge</small></a>
+    <a href="vision.html">Vision<small>the question edge</small></a>
+    <a href="swell.html">SWELL<small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot<small>the answer edge</small></a>
+    <a href="console.html">The game console<small>inside the circle</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Beings in the air · an independent search · page built with AI from the project's records of 2026-11-27 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

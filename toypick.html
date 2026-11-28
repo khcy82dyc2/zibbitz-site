@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Tidy Tortoise · a toy-tidying robot, designed in simulation</title>
+<meta name="description" content="A tortoise-shaped home robot that swallows toys into its own shell and tips them into the toy box, designed and tested in a physics simulator.">
+<link rel="stylesheet" href="site.css">
+<style>.barrow{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:14px;margin:8px 0}.barrow .t{height:14px;background:#151925;border-radius:6px;overflow:hidden;position:relative}.barrow .t i{display:block;height:100%;border-radius:6px}.barrow b{font-family:var(--mono);font-weight:600;text-align:right}</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="./"><i></i>Dds</a><span class="crumb">/ Toy-picking robot</span>
+  <a class="l" href="#idea">The idea</a>
+  <a class="l" href="#work">The work</a>
+  <a class="l" href="#found">Found</a>
+  <span class="sp"></span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Expert</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" data-mode="drift" data-hue="79,224,160" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="where a"><i></i>At the answer edge</div>
+    <div class="kicker">The toy-picking robot</div>
+    <h1>The Tidy <em>Tortoise</em>.</h1>
+    <p class="lede">A small home robot that picks toys off the floor, swallows them into its own shell, then backs up to the toy box and tips them in. Designed, broken and fixed in a physics simulator before a single part is printed.</p>
+    <div class="cta">
+      <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
+      <a class="btn" href="#work">The work <small>for experts</small></a>
+    </div>
+    <div class="honest"><b>●</b> A design study. No robot has been built yet; every result here is from simulation.</div>
+  </div>
+</header>
+
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The idea, in plain words</h2>
+  <p>Robots that drive around and robots with arms both exist. This pushes the known a step further: a cheap one that tidies a child's room on its own.</p>
+</div></div>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">01 · THE TRICK</span>
+    <h2>Eat the mess, then empty the shell</h2>
+    <p>Most tidying-robot ideas carry one toy at a time to the box. The tortoise doesn't. Its shell is an open bin: a long neck with a soft beak picks each toy up and drops it into its own back. When the floor is clear, it backs up to the toy box, tips its shell and pours everything in.</p>
+    <p>A printed marker on the toy box tells it where to go. All seven of its motors are the same cheap hobby part, so it's simple to build and repair.</p>
+  </div>
+  <figure class="card" style="margin:0"><img class="shot" src="img/toypick/poster.jpg" alt="A simulated green tortoise robot tipping its shell into a blue toy box on a wooden floor; an overlay reads In toy box 13/13." width="1280" height="720"><figcaption class="cap">The best simulated run: 13 of 13 toys in the box. It's the best room of the set, not a typical one.</figcaption></figure>
+</div></section>
+
+<section class="plain-only"><div class="wrap reveal">
+  <span class="num">02 · LOOK, APPROACH, PICK, GULP, TIP</span>
+  <h2>One loop, repeated</h2>
+  <svg class="fig" viewBox="0 0 900 140" role="img" aria-label="Look, approach, pick, gulp into the shell, tip into the box, then repeat.">
+    <g font-size="15" fill="#e9ecf4" text-anchor="middle">
+      <g><circle cx="80" cy="60" r="38" fill="rgba(79,224,160,.12)" stroke="#4fe0a0"/><text x="80" y="66">Look</text></g>
+      <g><circle cx="260" cy="60" r="38" fill="rgba(79,224,160,.12)" stroke="#4fe0a0"/><text x="260" y="66">Approach</text></g>
+      <g><circle cx="440" cy="60" r="38" fill="rgba(79,224,160,.12)" stroke="#4fe0a0"/><text x="440" y="66">Pick</text></g>
+      <g><circle cx="620" cy="60" r="38" fill="rgba(79,224,160,.12)" stroke="#4fe0a0"/><text x="620" y="66">Gulp</text></g>
+      <g><circle cx="800" cy="60" r="38" fill="rgba(124,212,255,.15)" stroke="#7cd4ff"/><text x="800" y="66">Tip</text></g>
+    </g>
+    <g stroke="#5d6479" stroke-width="2"><path d="M118 60H222"/><path d="M298 60H402"/><path d="M478 60H582"/><path d="M658 60H762"/></g>
+    <path d="M620 98 C 620 135, 80 135, 80 98" fill="none" stroke="#5d6479" stroke-dasharray="5 5"/>
+    <text x="350" y="134" font-size="12" fill="#9aa1b5">repeat until the floor is clear, then tip</text>
+  </svg>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">03 · BREAK IT IN SIMULATION</span>
+    <h2>Find the failure, fix the design</h2>
+    <p>The robot was tested in 30 randomly generated virtual rooms, with wooden floors or carpet, rugs, furniture and 8 to 14 toys each. Every failure became a design change, then it was tested again.</p>
+    <p>One version got worse, not better. That's in the results too, because a design study that only shows its wins isn't worth much.</p>
+  </div>
+  <div class="card">
+    <div class="barrow"><span>v1</span><span class="t"><i style="width:88.2%;background:#6aa8ff"></i></span><b>88.2 %</b></div>
+    <div class="barrow"><span>v2</span><span class="t"><i style="width:96.8%;background:#4fe0a0"></i></span><b>96.8 %</b></div>
+    <div class="barrow"><span>v3</span><span class="t"><i style="width:84.7%;background:#ff7a9c"></i></span><b>84.7 %</b></div>
+    <div class="barrow"><span>v4</span><span class="t"><i style="width:93.3%;background:#4fe0a0"></i></span><b>93.3 %</b></div>
+    <p class="cap" style="margin-top:14px">Toys delivered to the box over the same 30 rooms (313 toys), all in simulation. v3 was a regression; v4 brought spills down to 0.7 %.</p>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap reveal">
+  <span class="num">04 · WHERE IT STANDS</span>
+  <h2>Honest progress</h2>
+  <div class="cards">
+    <div class="card"><span class="k" style="color:var(--proved)">Done</span><h4>A full design, in simulation</h4><p>Body, neck, beak, shell and the find-pick-dock-tip controller, tested over hundreds of simulated toys.</p></div>
+    <div class="card"><span class="k" style="color:var(--proved)">Done</span><h4>Printable parts and a costed parts list</h4><p>18 printable parts; £337.20 for the parts actually used, against a £300 target (£451.24 starting from nothing).</p></div>
+    <div class="card"><span class="k" style="color:var(--open)">Not yet</span><h4>A real robot</h4><p>Nothing printed or wired. The driver code has never run on hardware.</p></div>
+    <div class="card"><span class="k" style="color:var(--open)">Not yet</span><h4>Real eyes</h4><p>The simulator fakes what a camera detector would report, with its misses and noise. No real detector has looked at a real room.</p></div>
+    <div class="card"><span class="k" style="color:var(--open)">Not yet</span><h4>The fresh-room test</h4><p>A test on 60 rooms never used during design didn't finish: one run covered 36 rooms, a rerun crashed out of memory.</p></div>
+    <div class="card"><span class="k" style="color:var(--undef)">Parked</span><h4>Laser rangefinder</h4><p>Listed as a later upgrade.</p></div>
+  </div>
+</div></section>
+
+<!-- ============================ PART TWO ============================ -->
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>The work, for experts</h2>
+  <p>A mobile manipulator with a pick-into-own-bin-then-tip cycle, designed overnight on 10 to 11 October 2026 by a simulate-fail-fix loop in MuJoCo. Committed results unless marked.</p>
+</div></div>
+
+<section><div class="wrap reveal">
+  <span class="num">A · ITERATIONS</span>
+  <h2>30 tuning rooms, 313 toys</h2>
+  <div class="tw"><table>
+    <tr><th>Version</th><th>Change</th><th class="n">Delivered</th><th class="n">Full clear</th><th class="n">Spill</th><th class="n">Grasp</th><th class="n">s / toy</th></tr>
+    <tr><td>v1</td><td>baseline</td><td class="n">88.2 %</td><td class="n">30 %</td><td class="n">9.2 %</td><td class="n">92 %</td><td class="n">39.7</td></tr>
+    <tr><td>v1_sw</td><td>v1 hardware, final software (control)</td><td class="n">85.9 %</td><td class="n">36.7 %</td><td class="n">14.3 %</td><td class="n">93.5 %</td><td class="n">33.4</td></tr>
+    <tr><td>v2</td><td>rear chute +6 cm, two-stage tip</td><td class="n">96.8 %</td><td class="n">73.3 %</td><td class="n">3.2 %</td><td class="n">92.9 %</td><td class="n">29.9</td></tr>
+    <tr><td>v3</td><td>chute 9 cm, split bumper</td><td class="n">84.7 %</td><td class="n">53.3 %</td><td class="n">14.5 %</td><td class="n">92.8 %</td><td class="n">33.8</td></tr>
+    <tr><td>v4</td><td>v2 chute, one servo part number, 110 mm wheels, contact-before-tip</td><td class="n">93.3 %</td><td class="n">73.3 %</td><td class="n">0.7 %</td><td class="n">98.1 %</td><td class="n">31.2</td></tr>
+  </table></div>
+  <p class="cap">Spill = share of dumped toys that left the shell and missed the box. The control run isolates hardware from software: the v2 chute alone is worth +10.9 points with identical software. An uncommitted rerun of v4 with a "breadcrumb" back-out reads 97.1 %; which build produced each v4 number isn't recorded.</p>
+</div></section>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">B · HELD-OUT ROOMS</span>
+    <h2>Unfinished, said plainly</h2>
+    <p>Seeds 200 to 259 were set aside, never used while tuning. Neither run completed:</p>
+    <ul class="tight">
+      <li><b>Run A</b> (committed): 36 rooms, 375 of 391 toys (95.9 %), 72.2 % full clears, 1.1 % spill.</li>
+      <li><b>Run B</b> (uncommitted rerun): 18 rooms ran, 180 of 200 (90.0 %); 27 crashed out of memory. One room went from 9 of 13 in run A to 0 of 13 after 41 bumps and a timeout.</li>
+    </ul>
+    <p class="dim">So the generalisation figure is 36 rooms, not 60, and the room-to-room variance is real.</p>
+  </div>
+  <div>
+    <span class="num">C · THE BUILD</span>
+    <h2>Hardware on paper</h2>
+    <ul class="tight">
+      <li>7 joints, all on one bus-servo model that reports position, load and temperature; beak torque-limited to about 10 N.</li>
+      <li>Raspberry Pi 5, a 3S 2,200 mAh battery (24.4 Wh), about 64 minutes and 13.4 rooms per charge (computed for v3 geometry).</li>
+      <li>1,173 g PETG and 96 g TPU, about 70 print-hours, largest part 250 mm.</li>
+      <li>Perception is simulated: a detector's output with modelled miss rates, noise and occlusion, plus a fiducial tag on the box.</li>
+    </ul>
+    <p class="cap">The torque, stability and battery checks were run for the v3 geometry, from one room; no v4 check exists yet.</p>
+  </div>
+</div></section>
+
+<section id="found"><div class="wrap reveal">
+  <div class="disc">
+    <span class="num">D · FOUND ALONG THE WAY</span>
+    <h2>The robot that chased its own lunch</h2>
+    <div class="grid2" style="align-items:start">
+      <div>
+        <p>Early on, the robot kept seeing toys and going after them, and they were the toys already in its own shell. The fix was to mask out its own footprint from what it looks at.</p>
+        <p>A cluster of small surprises like that is exactly what a simulator is for: each one would have cost a print, a rebuild and a week on a real robot.</p>
+      </div>
+      <div>
+        <ul class="tight">
+          <li><b>Its head hit walls.</b> The head stuck 15 cm past the bumper at 28 cm height. Carry and scan poses now tuck it behind the bumper, with a collision reflex read from the neck servo's load.</li>
+          <li><b>Closed jaws blinded the camera.</b> Now the mouth stays open whenever it's looking.</li>
+          <li><b>Toys spilled 5.6 cm short of the box.</b> A rear chute, then a two-stage tip: a 120° flick, then 140°.</li>
+          <li><b>A toy trapped under the lowering shell</b> was a pinch hazard, so the shell lowers at 30 % torque with jam detection.</li>
+          <li><b>Making the chute longer made it worse.</b> v3 clipped tall box rims, and a missing contact check let it tip short of the box. "Commit between iterations" became a lesson.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">E · WHAT'S STILL ASSUMED</span>
+    <ul class="tight">
+      <li>Simulated friction, plush-toy physics, tag-pose noise and detector miss rates.</li>
+      <li>Finger safety: the 10 N beak cap and 30 % lowering torque are design settings, untested on hardware.</li>
+      <li>Stairs and cliff detection: untested. The lithium battery is a listed risk.</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">F · NEXT</span>
+    <ul class="tight">
+      <li>Finish the held-out test and record which build ran it.</li>
+      <li>Rerun the engineering checks on the v4 geometry.</li>
+      <li>Print it, wire it, and try a real detector on a real floor.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">MORE</span>
+  <h2>The other paths</h2>
+  <div class="next">
+    <a href="./">The map<small>why, and where each project sits</small></a>
+    <a href="ddd.html">DDD<small>the question edge</small></a>
+    <a href="vision.html">Vision<small>the question edge</small></a>
+    <a href="air.html">Beings in the air<small>the question edge</small></a>
+    <a href="swell.html">SWELL<small>the answer edge</small></a>
+    <a href="console.html">The game console<small>inside the circle</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">The Tidy Tortoise (working name) · an independent design study · page built with AI from the project's records of 2026-10-11 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

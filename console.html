@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Say the game. Play the game. · a one-game handheld built by talking to an AI</title>
+<meta name="description" content="A cheap retro handheld turned into a console that boots into one game, built entirely by describing it to an AI.">
+<link rel="stylesheet" href="site.css">
+<style>img.shot{image-rendering:pixelated}.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:24px}.shots figure{margin:0}.shots figcaption{font-size:13px;color:var(--faint);margin-top:6px}</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="./"><i></i>Dds</a><span class="crumb">/ The console</span>
+  <a class="l" href="#idea">The idea</a>
+  <a class="l" href="#work">The work</a>
+  <a class="l" href="#found">Found</a>
+  <span class="sp"></span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Expert</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" data-mode="drift" data-hue="159,180,255" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="where c"><i></i>Inside the blue circle</div>
+    <div class="kicker">The game console</div>
+    <h1>Say the game. <em>Play</em> the game.</h1>
+    <p class="lede">A cheap retro handheld that switches on straight into one game: the game its owner asked for, built entirely by describing it to an AI. A break from the frontier that still makes something.</p>
+    <div class="cta">
+      <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
+      <a class="btn" href="#work">The work <small>for experts</small></a>
+    </div>
+    <div class="honest"><b>●</b> One person, one device model, 41 days. The names are working titles.</div>
+  </div>
+</header>
+
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The idea, in plain words</h2>
+  <p>Not everyone needs to stand at the edge of what's known. Inside the circle, new tools let anyone make what used to take a studio.</p>
+</div></div>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">01 · THE WISH</span>
+    <h2>"Make me my own game"</h2>
+    <p>The owner wanted a bright, silly action game they could play for a very long time, one that keeps surprising them. Instead of hiring a studio or learning to code, they told an AI what they wanted, played what came back, and said what felt wrong.</p>
+    <p>Every line of code was written by the AI: all 119 changes over 41 days. Every picture and every sound in the game is made by code, with no drawn or recorded art. The owner's part was the wish, the playing and the taste.</p>
+  </div>
+  <figure class="card" style="margin:0"><img class="shot" src="img/console/02_town.png" alt="A pixel-art hero with an oversized red sword by a village fountain, with a chat box and health bar." width="640" height="480"><figcaption class="cap">The town. Every pixel is drawn by the game's own code.</figcaption></figure>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div class="card">
+    <svg class="fig" viewBox="0 0 420 200" role="img" aria-label="Power on, about 30 seconds of system boot, about 2 seconds of game boot, then play. Holding Select and Start leaves to the normal menu.">
+      <g font-size="12" fill="#e9ecf4">
+        <rect x="10" y="70" width="70" height="44" rx="10" fill="#151925" stroke="#2a3350"/><text x="22" y="97">power on</text>
+        <rect x="110" y="70" width="90" height="44" rx="10" fill="#151925" stroke="#2a3350"/><text x="122" y="90">system boot</text><text x="134" y="106" fill="#9aa1b5">~30 s</text>
+        <rect x="230" y="70" width="80" height="44" rx="10" fill="#151925" stroke="#2a3350"/><text x="242" y="90">game boot</text><text x="250" y="106" fill="#9aa1b5">~2 s</text>
+        <rect x="340" y="70" width="70" height="44" rx="10" fill="rgba(124,212,255,.15)" stroke="#7cd4ff"/><text x="360" y="97">play</text>
+      </g>
+      <g stroke="#5d6479" stroke-width="1.5"><path d="M80 92 H110"/><path d="M200 92 H230"/><path d="M310 92 H340"/></g>
+      <path d="M375 114 C 375 170, 270 170, 270 160" fill="none" stroke="#a98bff" stroke-dasharray="4 4"/>
+      <text x="200" y="180" font-size="11" fill="#a98bff">hold Select+Start 3 s: back to the normal menu</text>
+      <text x="10" y="40" font-size="11" fill="#5d6479" font-family="ui-monospace,monospace">ONE DEVICE, ONE GAME</text>
+    </svg>
+  </div>
+  <div>
+    <span class="num">02 · ONE DEVICE, ONE GAME</span>
+    <h2>A console again</h2>
+    <p>The handheld was made to run old-console emulators. Now it skips its menu and boots straight into this one game, and restarts it if it ever crashes, like the consoles of the 1990s.</p>
+    <p>The game pretends to be an old online game whose last server never shut down. The "other players" are bots with names, chat and habits, and the world keeps turning while the device is off: switch it on the next day and things have moved on.</p>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap reveal">
+  <span class="num">03 · MADE BY RULES</span>
+  <h2>Nothing is drawn by hand</h2>
+  <div class="shots">
+    <figure><img class="shot" src="img/console/g_gallery.png" alt="Forty generated monsters in five coloured bands." width="960" height="600" loading="lazy"><figcaption>Forty generated monsters. Three test runs of 60 depths gave 954 species with no look repeated.</figcaption></figure>
+    <figure><img class="shot" src="img/console/u13_depth25_fight.png" alt="A crowded fight at depth 25 with damage numbers and generated monster names." width="640" height="480" loading="lazy"><figcaption>The endless mode at depth 25: generated monsters, names, maps and loot.</figcaption></figure>
+    <figure><img class="shot" src="img/console/t22_hud_zh.png" alt="The game's town screen in Chinese." width="640" height="480" loading="lazy"><figcaption>English and Chinese, switched live.</figcaption></figure>
+  </div>
+  <p class="dim" style="margin-top:24px;max-width:70ch">Screenshots from 2026-10-12 to 10-15; the later work (the living server, sharper text, the story) isn't shown here.</p>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">04 · WHY IT'S HERE</span>
+    <h2>A break that still makes something</h2>
+    <p>At the edge of what's known, the work is draining, and the people who last are the ones who can put it down. This project is what putting it down looks like: inside the circle of what's already possible, using the new tools to make something for the joy of it.</p>
+    <p>Its quiet point: a single person who doesn't write code can now get a real, finished-feeling game on a real device by saying what they want and saying what feels wrong. That's the gap-filling the future needs most: new answers turned into lived things.</p>
+  </div>
+  <div class="cards" style="margin-top:0">
+    <div class="card"><span class="k" style="color:var(--proved)">Done</span><h4>Plays on the device</h4><p>Crowd fights at 59.3 to 60.1 frames a second with everything on.</p></div>
+    <div class="card"><span class="k" style="color:var(--proved)">Done</span><h4>42 weapon kits</h4><p>No classes: the weapon is the kit. Endless depths with no caps.</p></div>
+    <div class="card"><span class="k" style="color:var(--assumed)">Waiting</span><h4>The story</h4><p>About 45 scenes in two languages, written and waiting for the owner to play.</p></div>
+    <div class="card"><span class="k" style="color:var(--undef)">Not claimed</span><h4>"On anything"</h4><p>So far it runs on one handheld model and a development PC. "Anything" is the direction, not a result.</p></div>
+  </div>
+</div></section>
+
+<!-- ============================ PART TWO ============================ -->
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>The work, for experts</h2>
+  <p>LÖVE 11.5 on a 1 GB ARM handheld, everything procedural, an AI agent as the only programmer. As committed on 2026-11-22.</p>
+</div></div>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">A · PLATFORM</span>
+    <h2>The box and the stack</h2>
+    <div class="tw"><table>
+      <tr><td>Device</td><td>Anbernic RG353VS: RK3566, 1 GB RAM, Mali-G52, 640×480</td></tr>
+      <tr><td>OS</td><td>ROCKNIX, console mode: boot → logo → game; relaunch on exit; crash-loop guard falls back to the menu after 5 quick deaths</td></tr>
+      <tr><td>Engine</td><td>LÖVE 11.5 (Lua); LuaJIT's JIT off on the device</td></tr>
+      <tr><td>Render</td><td>320×240 game, 2× nearest; text at native 640×480 with an open-licensed pixel font</td></tr>
+      <tr><td>Code</td><td>142 Lua files, 62,846 lines (13,498 of them tests); 119 commits</td></tr>
+      <tr><td>Setup</td><td>one command provisions a freshly flashed card</td></tr>
+    </table></div>
+  </div>
+  <div>
+    <span class="num">B · MEASURED</span>
+    <h2>The frame budget</h2>
+    <svg class="fig" viewBox="0 0 420 170" role="img" aria-label="Bars: 16.7 ms budget at 60 fps, worst measured frame 27.8 ms, threshold 33 ms with zero frames over it in 10 minutes.">
+      <g font-size="12" fill="#e9ecf4" font-family="ui-monospace,monospace">
+        <text x="0" y="28">budget @60fps</text><rect x="120" y="16" width="150" height="16" rx="4" fill="#4fe0a0" opacity=".8"/><text x="276" y="29">16.7 ms</text>
+        <text x="0" y="68">worst seen</text><rect x="120" y="56" width="250" height="16" rx="4" fill="#ffbe55" opacity=".8"/><text x="376" y="69">27.8</text>
+        <text x="0" y="108">hitch line</text><rect x="120" y="96" width="297" height="16" rx="4" fill="none" stroke="#ff7a9c"/><text x="300" y="109" fill="#ff7a9c">33 ms</text>
+      </g>
+      <text x="0" y="150" font-size="12" fill="#9aa1b5">0 frames over 33 ms in 10 minutes with the world sped up 60×</text>
+    </svg>
+    <ul class="tight">
+      <li>Crowd combat: 59.3 to 60.1 fps with every module on. Worst frames 19.7 to 22.1 ms at deep levels.</li>
+      <li>Game boot 2.1 to 2.5 s with the living server on; a 14-day offline catch-up runs in 0.55 to 0.66 s.</li>
+      <li>Steady play 71 to 76 °C; the game steps down at 84 and 88 °C, below the device's 95 °C cut-off.</li>
+      <li>Lua memory flat at 10 to 20 MB over a 10-minute sped-up test.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">C · SYSTEMS</span>
+  <h2>What's in it</h2>
+  <div class="cards">
+    <div class="card"><span class="k">Combat</span><h4>42 weapon archetypes</h4><p>Each with a basic attack, four skills and a passive; 7 armour style families.</p></div>
+    <div class="card"><span class="k">Monsters</span><h4>~3.8×10¹⁶ combinations</h4><p>Before champions and elements. 3 runs × 60 depths: 954 species, 0 repeated looks, 1.8 % repeated behaviours.</p></div>
+    <div class="card"><span class="k">Music</span><h4>Composed at play time</h4><p>900 songs, 128,841 notes, none out of key; 100 seeds × 9 moods, no two sharing a tune.</p></div>
+    <div class="card"><span class="k">World</span><h4>A living server</h4><p>60 s of play is one server hour; offline time runs at 1 hour per 5 real minutes, capped at 14 days.</p></div>
+    <div class="card"><span class="k">Adaptation</span><h4>Monsters that learn you</h4><p>Families resist up to 50 % of how you fight; two opposite styles on one seed end with different top families in 5 of 5 habitats.</p></div>
+    <div class="card"><span class="k">Learning</span><h4>A boss that reads your dodges</h4><p>A 6-8-2 network (74 weights) trained on the device during play.</p></div>
+  </div>
+  <p class="cap">Endless mode has no caps on any number; tested in simulation to 400 depths and levels to 10¹⁵. No real autoplay fight past depth 25 yet; the deep simulation uses formulas.</p>
+</div></section>
+
+<section id="found"><div class="wrap reveal">
+  <div class="disc">
+    <span class="num">D · FOUND ALONG THE WAY</span>
+    <h2>The lag that wasn't lag</h2>
+    <div class="grid2" style="align-items:start">
+      <div>
+        <p>Fights felt laggy on the device. The benchmark showed no frame over 20 ms. The real cause was a 0.16-second <b>hit-stop</b>, the tiny freeze that makes hits feel heavy, applied to the whole world on every ordinary hit. The fix: ordinary hits freeze only the victim, and hit-stop stays at 0.11 s or less.</p>
+        <p class="dim">What feels like lag to a player isn't always what a frame counter measures.</p>
+      </div>
+      <div>
+        <ul class="tight">
+          <li><b>100 to 200 times slower, not 6 to 8.</b> With the JIT off on the device, a tight Lua loop ran 100 to 200 times slower than on the PC (the music composer: 0.7 to 130 ms per second of audio), not the 6 to 8 times a native-code estimate suggested.</li>
+          <li><b>Fonts that double themselves.</b> LÖVE builds glyph textures lazily and doubles one when it fills; each doubling cost the device 22 to 292 ms mid-play.</li>
+          <li><b>Mirror worlds.</b> "A symmetric model makes mirror worlds. Divergence needs an asymmetry the player actually feels."</li>
+          <li><b>A design rule.</b> "Classes must differ in silhouette (weapon size, body bulk), not just colour."</li>
+          <li><b>One wrong line ending.</b> A Windows line ending in the launch script made the device boot to a blank screen.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">E · NOT YET</span>
+    <ul class="tight">
+      <li>The story has not been played by its owner yet.</li>
+      <li>Names, including the title, are working titles awaiting the owner's nod.</li>
+      <li>Shortening the device's own 30-second system boot is parked.</li>
+      <li>Not released, not for sale, not open-sourced; one device model tested.</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">F · CREDITS</span>
+    <p class="dim">Runs on LÖVE (zlib licence) and ships an SIL Open Font License pixel font. Device, OS and engine names belong to their owners and are used only to describe what it runs on. No drawn or recorded art or sound; outside code, yes.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">MORE</span>
+  <h2>The other paths</h2>
+  <div class="next">
+    <a href="./">The map<small>why, and where each project sits</small></a>
+    <a href="ddd.html">DDD<small>the question edge</small></a>
+    <a href="vision.html">Vision<small>the question edge</small></a>
+    <a href="air.html">Beings in the air<small>the question edge</small></a>
+    <a href="swell.html">SWELL<small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot<small>the answer edge</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">The game console · an independent project · page built with AI from the project's records of 2026-11-22 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
