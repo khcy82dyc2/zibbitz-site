@@ -34,6 +34,13 @@
     <div class="honest"><b>●</b> One person, one device model, 41 days. The names are working titles.</div>
   </div>
 </header>
+<div class="tldr"><div class="wrap"><div class="box">
+  <div><b>The question</b>Can one person who doesn't write code get the game they want, on a real device, just by describing it to an AI?</div>
+  <div><b>The result</b>On one cheap handheld, yes: a finished-feeling action game that boots straight up, built in 41 days.</div>
+  <div><b>What's proven</b>It runs and was measured on that one device model. Its owner hasn't played the story yet, and it hasn't been tried by anyone else.</div>
+  <div><b>Status</b>Playable. Names are working titles; not released.</div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: every line of code by an AI agent</span><span><i style="background:var(--computed)"></i>measured on the device</span><span><i style="background:var(--open)"></i>one person, one device model; not reproduced elsewhere</span></div>
+</div></div></div>
 
 <div class="half plain-only" id="idea"><div class="wrap">
   <div class="tag">Part one</div>
@@ -46,7 +53,7 @@
     <span class="num">01 · THE WISH</span>
     <h2>"Make me my own game"</h2>
     <p>The owner wanted a bright, silly action game they could play for a very long time, one that keeps surprising them. Instead of hiring a studio or learning to code, they told an AI what they wanted, played what came back, and said what felt wrong.</p>
-    <p>Every line of code was written by the AI: all 119 changes over 41 days. Every picture and every sound in the game is made by code, with no drawn or recorded art. The owner's part was the wish, the playing and the taste.</p>
+    <p>Every line of code was written by the AI: all 119 changes over 41 days. Every picture and every sound in the game is made by code, with no drawn or recorded art, apart from one open-licensed pixel font for text. The owner's part was the wish, the playing and the taste.</p>
   </div>
   <figure class="card" style="margin:0"><img class="shot" src="img/console/02_town.png" alt="A pixel-art hero with an oversized red sword by a village fountain, with a chat box and health bar." width="640" height="480"><figcaption class="cap">The town. Every pixel is drawn by the game's own code.</figcaption></figure>
 </div></section>
@@ -76,7 +83,7 @@
 
 <section class="plain-only"><div class="wrap reveal">
   <span class="num">03 · MADE BY RULES</span>
-  <h2>Nothing is drawn by hand</h2>
+  <h2>Nothing is drawn by hand (except the font)</h2>
   <div class="shots">
     <figure><img class="shot" src="img/console/g_gallery.png" alt="Forty generated monsters in five coloured bands." width="960" height="600" loading="lazy"><figcaption>Forty generated monsters. Three test runs of 60 depths gave 954 species with no look repeated.</figcaption></figure>
     <figure><img class="shot" src="img/console/u13_depth25_fight.png" alt="A crowded fight at depth 25 with damage numbers and generated monster names." width="640" height="480" loading="lazy"><figcaption>The endless mode at depth 25: generated monsters, names, maps and loot.</figcaption></figure>
@@ -92,8 +99,8 @@
     <p>Its quiet point: a single person who doesn't write code can now get a real, finished-feeling game on a real device by saying what they want and saying what feels wrong. That's the gap-filling the future needs most: new answers turned into lived things.</p>
   </div>
   <div class="cards" style="margin-top:0">
-    <div class="card"><span class="k" style="color:var(--proved)">Done</span><h4>Plays on the device</h4><p>Crowd fights at 59.3 to 60.1 frames a second with everything on.</p></div>
-    <div class="card"><span class="k" style="color:var(--proved)">Done</span><h4>42 weapon kits</h4><p>No classes: the weapon is the kit. Endless depths with no caps.</p></div>
+    <div class="card"><span class="k" style="color:var(--proved)">Done · one device model</span><h4>Plays on the device</h4><p>Crowd fights at 59.3 to 60.1 frames a second with everything on.<a class="ev" href="#ev-measured">evidence</a></p></div>
+    <div class="card"><span class="k" style="color:var(--proved)">Done</span><h4>42 weapon kits</h4><p>No classes: the weapon is the kit. Endless depths with no caps on any number; real fights tested to depth 25, deeper only by formula.<a class="ev" href="#ev-systems">evidence</a></p></div>
     <div class="card"><span class="k" style="color:var(--assumed)">Waiting</span><h4>The story</h4><p>About 45 scenes in two languages, written and waiting for the owner to play.</p></div>
     <div class="card"><span class="k" style="color:var(--undef)">Not claimed</span><h4>"On anything"</h4><p>So far it runs on one handheld model and a development PC. "Anything" is the direction, not a result.</p></div>
   </div>
@@ -106,7 +113,7 @@
   <p>LÖVE 11.5 on a 1 GB ARM handheld, everything procedural, an AI agent as the only programmer. As committed on 2026-11-22.</p>
 </div></div>
 
-<section><div class="wrap grid2 reveal" style="align-items:start">
+<section id="ev-platform"><div class="wrap grid2 reveal" style="align-items:start">
   <div>
     <span class="num">A · PLATFORM</span>
     <h2>The box and the stack</h2>
@@ -139,7 +146,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap reveal">
+<section id="ev-systems" class="fold"><div class="wrap reveal">
   <span class="num">C · SYSTEMS</span>
   <h2>What's in it</h2>
   <div class="cards">
@@ -159,7 +166,7 @@
     <h2>The lag that wasn't lag</h2>
     <div class="grid2" style="align-items:start">
       <div>
-        <p>Fights felt laggy on the device. The benchmark showed no frame over 20 ms. The real cause was a 0.16-second <b>hit-stop</b>, the tiny freeze that makes hits feel heavy, applied to the whole world on every ordinary hit. The fix: ordinary hits freeze only the victim, and hit-stop stays at 0.11 s or less.</p>
+        <p>Fights felt laggy on the device. That fight benchmark showed no frame over 20 ms. The real cause was a 0.16-second <b>hit-stop</b>, the tiny freeze that makes hits feel heavy, applied to the whole world on every ordinary hit. The fix: ordinary hits freeze only the victim, and hit-stop stays at 0.11 s or less.</p>
         <p class="dim">What feels like lag to a player isn't always what a frame counter measures.</p>
       </div>
       <div>
@@ -191,16 +198,25 @@
   </div>
 </div></section>
 
+<section id="take-part"><div class="wrap reveal">
+  <span class="num">TAKE PART</span>
+  <h2>Explore it, build on it, challenge it</h2>
+  <div class="do">
+    <div class="card"><h4>Explore</h4><p>The game isn't released, and its code isn't public yet.</p></div>
+    <div class="card"><h4>Build on it</h4><p>The real offer is the method: describe the game you want to an AI, play what comes back, say what feels wrong, repeat.</p></div>
+    <div class="card"><h4>Challenge it</h4><p>Trying it on another device, or having someone else play it, would show how far 'on anything' really goes. There's no contact route yet.</p></div>
+  </div>
+</div></section>
 <section><div class="wrap reveal">
   <span class="num">MORE</span>
   <h2>The other paths</h2>
   <div class="next">
-    <a href="./">The map<small>why, and where each project sits</small></a>
-    <a href="ddd.html">DDD<small>the question edge</small></a>
-    <a href="vision.html">Vision<small>the question edge</small></a>
-    <a href="air.html">Beings in the air<small>the question edge</small></a>
-    <a href="swell.html">SWELL<small>the answer edge</small></a>
-    <a href="toypick.html">The toy-picking robot<small>the answer edge</small></a>
+    <a href="./">The map <small>why, and where each project sits</small></a>
+    <a href="ddd.html">DDD <small>the question edge</small></a>
+    <a href="vision.html">Vision <small>the question edge</small></a>
+    <a href="air.html">Beings in the air <small>the question edge</small></a>
+    <a href="swell.html">SWELL <small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot <small>the answer edge</small></a>
   </div>
 </div></section>
 

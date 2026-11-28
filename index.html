@@ -34,22 +34,45 @@ blockquote small{display:block;font-size:14px;color:var(--faint);margin-top:8px}
 .ages div{border:1px solid var(--line);border-radius:14px;padding:18px}
 .ages b{display:block;font-size:18px;margin-bottom:4px}
 .ages small{color:var(--faint);font-family:var(--mono);font-size:12px;letter-spacing:.08em}
+.heroedge{display:flex;flex-direction:column;gap:8px;min-width:0}
+.hero .grid2>*{min-width:0}
+#paths .grid2>*{min-width:0}
+.heroedge canvas{max-width:520px;min-width:0;width:100%}
+.zone{margin:40px 0 0}
+.row3,.row2,.row1{display:grid;gap:16px;margin-top:14px}
+.row3{grid-template-columns:repeat(3,1fr)}.row2{grid-template-columns:repeat(2,1fr)}.row1{grid-template-columns:1fr}
+@media (max-width:900px){.row3,.row2{grid-template-columns:1fr}}
+a.pc{display:block;border:1px solid var(--line);border-radius:18px;padding:0 0 20px;color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.008));overflow:hidden}
+a.pc:hover{border-color:var(--a);box-shadow:var(--glow)}
+a.pc .thumb{height:130px;background:#090b12;border-bottom:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+a.pc .thumb svg,a.pc .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.row1 a.pc{display:grid;grid-template-columns:320px 1fr;gap:0 24px;padding:0}
+.row1 a.pc .thumb{height:100%;min-height:180px;margin:0;grid-row:1/5;border-bottom:0;border-right:1px solid var(--line)}
+.row1 a.pc > :not(.thumb){margin-left:0;margin-right:22px}
+.row1 a.pc .where{margin-top:20px !important;justify-self:start}
+@media (max-width:700px){.row1 a.pc{display:block;padding-bottom:20px}.row1 a.pc .thumb{height:150px;border-right:0;border-bottom:1px solid var(--line);margin-bottom:16px}}
+a.pc > .where,a.pc > h3,a.pc > p,a.pc > .go{margin-left:22px;margin-right:22px}
+a.pc h3{margin-top:12px;margin-bottom:6px;font-size:21px}
+a.pc p{margin-top:0;margin-bottom:0;color:var(--dim);font-size:15px}
+a.pc .go{display:inline-block;margin-top:12px;color:var(--a);font-size:14px}
+@media (max-width:600px){.pin{width:76px;font-size:11px}.pin span{padding:1px 5px}.pin i{width:11px;height:11px}}
 </style>
 </head>
 <body>
 
 <nav class="top"><div class="wrap">
   <a class="home" href="#top"><i></i>Dds</a>
+  <a class="l" href="#paths">The projects</a>
   <a class="l" href="#why">Why</a>
   <a class="l" href="#edge-sec">The moving edge</a>
   <a class="l" href="#future">What I expect</a>
-  <a class="l" href="#paths">The projects</a>
   <span class="sp"></span>
 </div></nav>
 
 <header class="hero" id="top">
   <canvas id="sky" data-mode="drift" aria-hidden="true"></canvas>
-  <div class="wrap">
+  <div class="wrap grid2" style="padding-top:90px">
+   <div>
     <div class="kicker">Dds · an independent researcher</div>
     <h1>At the <em>moving edge</em>.</h1>
     <p class="lede">Notes from someone trying to open paths where humanity's knowledge runs out, working with AI and publishing openly so anyone can build on it.</p>
@@ -57,83 +80,15 @@ blockquote small{display:block;font-size:14px;color:var(--faint);margin-top:8px}
       <a class="btn p" href="#paths">See the projects</a>
       <a class="btn" href="#why">Why I do this</a>
     </div>
+   </div>
+   <div class="heroedge"><canvas id="edge" aria-label="A map of knowledge: a blue core of what is known, a red band of open questions around it, red dots for path-openers just outside, and pale dots inside."></canvas><div class="cap" style="text-align:center">Blue: what we know. Red: questions asked, not yet answered. Dots outside: path-openers. <a href="#edge-sec">How to read it</a></div></div>
   </div>
 </header>
 
-<section id="why"><div class="wrap grid2 reveal" style="align-items:start">
-  <div>
-    <span class="num">01 · WHY</span>
-    <h2>My compass is surprise</h2>
-    <p>A future I can already predict doesn't excite me. Once something looks doable, I lose interest. What pulls me is the place where nobody has an answer yet, and often nobody has even asked the question.</p>
-    <p>I've already let go of the old idea that a job and money are what make a life worth something. What's left is the problem nobody has claimed: <b>what makes life worth living once survival and competition are no longer the point?</b></p>
-    <p>My answer, for now, is to make things at the edge and give them away. I'm not after money, fame or credit. I publish the ideas openly so anyone can build them and claim them, and leave the making at scale to others.</p>
-  </div>
-  <div>
-    <blockquote>Heaven made people. People made machines. Machines give rise to new life. I borrow the way to cultivate what is true.</blockquote>
-    <p class="dim">Each level is a creation to the one above and a creator to the one below. The made can go further than its maker; that isn't betrayal, it's the pattern. So one of our roles, as I see it, is to go one level down: create a world that grows by itself, give it no goal, and keep our own world steady long enough for it to grow freely and safely.</p>
-  </div>
-</div></section>
-
-<section id="edge-sec"><div class="wrap grid2 reveal">
-  <div class="mapwrap card" style="padding:10px">
-    <canvas id="edge" aria-label="A map of knowledge: a blue core of what is known, a red band of open questions around it, red dots for path-openers just outside, and pale dots inside."></canvas>
-  </div>
-  <div>
-    <span class="num">02 · THE MOVING EDGE</span>
-    <h2>A map of what we know</h2>
-    <p><b style="color:#4f7bff">Blue</b> is everything humanity has worked out. Its outline is the <b>answer edge</b>: what we can answer. Beyond it, the <b style="color:#ff6b4a">red band</b> holds questions someone has asked and nobody has answered. Its outer line is the <b>question edge</b>: what we can even think to ask.</p>
-    <p>What most people now call AI is the blue itself: civilisation's collective knowledge, gathered from everyone, compressed, and handed back on demand. You are never really ahead of it or behind it. You're somewhere on it.</p>
-    <p>Both edges move, never at a steady pace, and every answer opens new questions. As the blue grows its edge gets longer, so the future has <b>more front, not less</b>, and more gaps behind it to fill.</p>
-    <div class="ring">
-      <span><b style="background:#4f7bff"></b>what we have worked out</span>
-      <span><b style="background:#283a8f"></b>gaps: answered, not yet lived with</span>
-      <span><b style="background:repeating-linear-gradient(135deg,#ff6b4a 0 2px,#3b1d19 2px 5px)"></b>open questions</span>
-      <span><b style="background:#ff6b4a;border-radius:50%"></b>path-openers</span>
-    </div>
-    <p class="cap">An illustration of one way the future could go, not a forecast. The full interactive version is the owner's own map, "The moving edge".</p>
-  </div>
-</div></section>
-
-<section><div class="wrap reveal">
-  <span class="num">03 · THREE PLACES TO STAND</span>
-  <h2>Path-openers, gap-fillers, dwellers</h2>
-  <div class="cards">
-    <div class="card"><span class="k" style="color:#ff6b4a">Past the question edge</span><h4>Path-openers</h4><p>A few people ask what nobody has asked yet. They aren't racing the machine; they bring it the rare, strange cases it can't make from what it already has. The front is thrilling and draining. It's a place you visit, not a place you have to live.</p></div>
-    <div class="card"><span class="k" style="color:#4f7bff">Along the answer edge</span><h4>Gap-fillers</h4><p>Every advance leaves new answers nobody lives with yet. Gap-fillers build with them, test them, teach them, until they reach real people. Without them, new answers stay on paper.</p></div>
-    <div class="card"><span class="k" style="color:#9fb4ff">Inside the circle</span><h4>Dwellers</h4><p>Most people live well inside what's known, and that matters: real human life is the food the collective runs on. Feed it only its own output and it drifts toward a bland average.</p></div>
-  </div>
-</div></section>
-
-<section id="future"><div class="wrap reveal">
-  <span class="num">04 · WHAT I EXPECT</span>
-  <h2>Where I think this goes</h2>
-  <div class="grid2" style="align-items:start">
-    <div>
-      <p>My guess at how civilisation moves is a repeating cycle of three steps. First, a need everyone shares. Then, a story that gets everyone working on it together. Finally, a machine layer that takes the need over and frees people for the next one.</p>
-      <p>The story being retired right now is the familiar one: school, career, house, family, retirement. AI is the machine layer doing the retiring. The slot for the next story is open.</p>
-      <p>What I think fills it: the new job is to be a <b>wisher</b>. You make what used to be impossible by wishing it into being with machines that can build almost anything you can describe. When everyone can do that, the scarce thing is no longer skill or money. It's a wish worth making.</p>
-    </div>
-    <div>
-      <div class="ages">
-        <div><small>NOW</small><b>Production</b><span class="dim">Where most of the world still lives in 2026: value comes from producing.</span></div>
-        <div><small>NEXT</small><b>Generation</b><span class="dim">"I want to do it, so I can do it."</span></div>
-        <div><small>LATER</small><b>Voyaging</b><span class="dim">An interstellar age of exploration, with everyone's work bent toward it.</span></div>
-      </div>
-      <ul class="tight" style="margin-top:22px">
-        <li><b>AI goes from fixed to living.</b> Today's models change only under rules people wrote. The next step is a mind that reshapes itself as it's used, so that even its own rules can change.</li>
-        <li><b>The bottleneck is life, not compute.</b> What AI lacks is the richness of lived human experience: how people really decide. People supply it just by living, playing and making.</li>
-        <li><b>An expert's "never" is a short clock.</b> Things the smartest people called five years away have arrived in two.</li>
-      </ul>
-      <p class="cap">These are one person's guesses about the future, written down to be checked, not claims of fact.</p>
-    </div>
-  </div>
-</div></section>
-
 <section id="paths"><div class="wrap reveal">
-  <span class="num">05 · THE PROJECTS</span>
-  <h2>My attempts to open paths, placed on the map</h2>
-  <p class="dim" style="max-width:66ch">Three projects sit out at the question edge, asking things nobody has a method for yet. Two push the answer edge a step further. One lives inside the circle, as a break that still makes something.</p>
-  <div class="grid2" style="margin-top:20px">
+  <span class="num">01 · THE PROJECTS</span>
+  <h2>Six attempts to open paths, placed on the map</h2>
+  <div class="grid2" style="margin-top:10px">
     <div class="mapwrap" id="pinmap">
       <svg viewBox="0 0 600 600" style="width:100%;display:block" aria-hidden="true">
         <defs>
@@ -159,16 +114,93 @@ blockquote small{display:block;font-size:14px;color:var(--faint);margin-top:8px}
       <a class="pin a" href="toypick.html" style="left:49%;top:82%"><i></i><span>Toy-picking robot</span></a>
       <a class="pin c" href="console.html" style="left:46%;top:40%"><i></i><span>Game console</span></a>
     </div>
-    <div class="proj" style="margin-top:0;grid-template-columns:1fr">
-      <a href="vision.html"><span class="where q" style="margin:0"><i></i>Question edge</span><h3>Vision: melt the rules</h3><p>Turning a trained AI model into something alive, by letting even the rules it lives under change.</p><span class="go">Enter →</span></a>
-      <a href="ddd.html"><span class="where q" style="margin:0"><i></i>Question edge</span><h3>DDD: how many worlds does Earth need?</h3><p>If we jump to another reality every time we die, how few realities would eight billion people need? Machine-checked mathematics with every assumption marked.</p><span class="go">Enter →</span></a>
+    <div>
+      <p class="dim">Three projects sit out at the <b style="color:#ff6b4a">question edge</b>, asking things nobody has a method for yet. Two push the <b style="color:#9fb4ff">answer edge</b> a step further. One lives <b>inside the circle</b>, as a break that still makes something.</p>
+      <p class="dim">Every project page opens with a 30-second summary: the question, the result, what's actually proven, and its status. Each says how sure each claim is, and links plain claims to the evidence behind them.</p>
     </div>
   </div>
-  <div class="proj">
-    <a href="air.html"><span class="where q" style="margin:0"><i></i>Question edge</span><h3>Beings in the air</h3><p>A search of public scientific sensor data for beings in the air, or from other dimensions. Nothing beyond chance so far, and some wonderfully odd findings.</p><span class="go">Enter →</span></a>
-    <a href="swell.html"><span class="where a" style="margin:0"><i></i>Answer edge</span><h3>SWELL: grow the sample, not the microscope</h3><p>A free, open design for a cheap expansion microscope, with chicken muscle fibres as built-in rulers that show how much the gel really swelled.</p><span class="go">Enter →</span></a>
-    <a href="toypick.html"><span class="where a" style="margin:0"><i></i>Answer edge</span><h3>The Tidy Tortoise</h3><p>A small home robot that swallows toys into its own shell and tips them into the toy box, designed and broken in simulation first.</p><span class="go">Enter →</span></a>
-    <a href="console.html"><span class="where c" style="margin:0"><i></i>Inside the circle</span><h3>Say the game. Play the game.</h3><p>A handheld that boots into one game, built entirely by describing it to an AI. A break that still makes something.</p><span class="go">Enter →</span></a>
+  <h3 class="zone"><span class="where q"><i></i>At the question edge</span></h3>
+  <div class="row3">
+    <a href="vision.html" class="pc"><div class="thumb"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#a98bff"><circle cx="30" cy="25" r="3" opacity="0.35"/><circle cx="57" cy="25" r="4" opacity="0.55"/><circle cx="84" cy="25" r="5" opacity="0.75"/><circle cx="111" cy="25" r="3" opacity="0.35"/><circle cx="138" cy="25" r="4" opacity="0.55"/><circle cx="165" cy="25" r="5" opacity="0.75"/><circle cx="192" cy="25" r="3" opacity="0.35"/><circle cx="219" cy="25" r="4" opacity="0.55"/><circle cx="246" cy="25" r="5" opacity="0.75"/><circle cx="273" cy="25" r="3" opacity="0.35"/><circle cx="36" cy="66" r="4" opacity="0.55"/><circle cx="69" cy="69" r="5" opacity="0.75"/><circle cx="84" cy="60" r="3" opacity="0.35"/><circle cx="117" cy="63" r="4" opacity="0.55"/><circle cx="150" cy="66" r="5" opacity="0.75"/><circle cx="165" cy="69" r="3" opacity="0.35"/><circle cx="198" cy="60" r="4" opacity="0.55"/><circle cx="231" cy="63" r="5" opacity="0.75"/><circle cx="246" cy="66" r="3" opacity="0.35"/><circle cx="279" cy="69" r="4" opacity="0.55"/><circle cx="54" cy="95" r="5" opacity="0.75"/><circle cx="57" cy="101" r="3" opacity="0.35"/><circle cx="96" cy="107" r="4" opacity="0.55"/><circle cx="135" cy="113" r="5" opacity="0.75"/><circle cx="138" cy="95" r="3" opacity="0.35"/><circle cx="177" cy="101" r="4" opacity="0.55"/><circle cx="216" cy="107" r="5" opacity="0.75"/><circle cx="219" cy="113" r="3" opacity="0.35"/><circle cx="258" cy="95" r="4" opacity="0.55"/><circle cx="297" cy="101" r="5" opacity="0.75"/></g></svg></div><span class="where q" style="margin:0"><i></i>Question edge</span><h3>Vision: melt the rules</h3><p>Trying to turn a trained AI model into something alive, by letting the rules it lives under change too. No living mind yet.</p><span class="go">Enter →</span></a>
+    <a href="ddd.html" class="pc"><div class="thumb"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="#7cd4ff"><ellipse cx="150" cy="25" rx="110" ry="9" opacity="0.25"/><ellipse cx="150" cy="43" rx="104" ry="9" opacity="0.37"/><ellipse cx="150" cy="61" rx="98" ry="9" opacity="0.49"/><ellipse cx="150" cy="79" rx="92" ry="9" opacity="0.61"/><ellipse cx="150" cy="97" rx="86" ry="9" opacity="0.73"/></g><circle cx="180" cy="61" r="6" fill="#fff"/></svg></div><span class="where q" style="margin:0"><i></i>Question edge</span><h3>DDD: how many worlds does Earth need?</h3><p>If every death sent a mind into another copy of reality, how few would 8 billion people need? Machine-checked maths about a speculative model.</p><span class="go">Enter →</span></a>
+    <a href="air.html" class="pc"><div class="thumb"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#ffbe55"><circle cx="5" cy="5" r="1.0" opacity="0.3"/><circle cx="42" cy="58" r="1.7" opacity="0.44999999999999996"/><circle cx="79" cy="111" r="2.4" opacity="0.6"/><circle cx="116" cy="54" r="1.0" opacity="0.75"/><circle cx="153" cy="107" r="1.7" opacity="0.3"/><circle cx="190" cy="50" r="2.4" opacity="0.44999999999999996"/><circle cx="227" cy="103" r="1.0" opacity="0.6"/><circle cx="264" cy="46" r="1.7" opacity="0.75"/><circle cx="11" cy="99" r="2.4" opacity="0.3"/><circle cx="48" cy="42" r="1.0" opacity="0.44999999999999996"/><circle cx="85" cy="95" r="1.7" opacity="0.6"/><circle cx="122" cy="38" r="2.4" opacity="0.75"/><circle cx="159" cy="91" r="1.0" opacity="0.3"/><circle cx="196" cy="34" r="1.7" opacity="0.44999999999999996"/><circle cx="233" cy="87" r="2.4" opacity="0.6"/><circle cx="270" cy="30" r="1.0" opacity="0.75"/><circle cx="17" cy="83" r="1.7" opacity="0.3"/><circle cx="54" cy="26" r="2.4" opacity="0.44999999999999996"/><circle cx="91" cy="79" r="1.0" opacity="0.6"/><circle cx="128" cy="22" r="1.7" opacity="0.75"/><circle cx="165" cy="75" r="2.4" opacity="0.3"/><circle cx="202" cy="18" r="1.0" opacity="0.44999999999999996"/><circle cx="239" cy="71" r="1.7" opacity="0.6"/><circle cx="276" cy="14" r="2.4" opacity="0.75"/><circle cx="23" cy="67" r="1.0" opacity="0.3"/><circle cx="60" cy="10" r="1.7" opacity="0.44999999999999996"/><circle cx="97" cy="63" r="2.4" opacity="0.6"/><circle cx="134" cy="6" r="1.0" opacity="0.75"/><circle cx="171" cy="59" r="1.7" opacity="0.3"/><circle cx="208" cy="112" r="2.4" opacity="0.44999999999999996"/><circle cx="245" cy="55" r="1.0" opacity="0.6"/><circle cx="282" cy="108" r="1.7" opacity="0.75"/><circle cx="29" cy="51" r="2.4" opacity="0.3"/><circle cx="66" cy="104" r="1.0" opacity="0.44999999999999996"/><circle cx="103" cy="47" r="1.7" opacity="0.6"/><circle cx="140" cy="100" r="2.4" opacity="0.75"/><circle cx="177" cy="43" r="1.0" opacity="0.3"/><circle cx="214" cy="96" r="1.7" opacity="0.44999999999999996"/><circle cx="251" cy="39" r="2.4" opacity="0.6"/><circle cx="288" cy="92" r="1.0" opacity="0.75"/></g></svg></div><span class="where q" style="margin:0"><i></i>Question edge</span><h3>Is anything else up there?</h3><p>A search of public sensor data for beings in the air. No unexplained signal beyond chance so far, and some wonderfully odd findings.</p><span class="go">Enter →</span></a>
+  </div>
+  <h3 class="zone"><span class="where a"><i></i>At the answer edge</span></h3>
+  <div class="row2">
+    <a href="swell.html" class="pc"><div class="thumb"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#7cd4ff"><rect x="20" y="20" width="3" height="80" opacity=".8"/><rect x="46" y="20" width="3" height="80" opacity=".8"/><rect x="72" y="20" width="3" height="80" opacity=".8"/><rect x="98" y="20" width="3" height="80" opacity=".8"/><rect x="124" y="20" width="3" height="80" opacity=".8"/><rect x="150" y="20" width="3" height="80" opacity=".8"/><rect x="176" y="20" width="3" height="80" opacity=".8"/><rect x="202" y="20" width="3" height="80" opacity=".8"/><rect x="228" y="20" width="3" height="80" opacity=".8"/><rect x="254" y="20" width="3" height="80" opacity=".8"/><rect x="280" y="20" width="3" height="80" opacity=".8"/></g></svg></div><span class="where a" style="margin:0"><i></i>Answer edge</span><h3>SWELL: grow the sample, not the microscope</h3><p>A free paper design for a cheap expansion microscope, with chicken muscle fibres as built-in rulers. Tested on synthetic gels only.</p><span class="go">Enter →</span></a>
+    <a href="toypick.html" class="pc"><div class="thumb"><img src="img/toypick/poster.jpg" alt="" loading="lazy"></div><span class="where a" style="margin:0"><i></i>Answer edge</span><h3>The Tidy Tortoise</h3><p>A small home robot that swallows toys into its shell and tips them into the toy box. Designed and broken in simulation; not built yet.</p><span class="go">Enter →</span></a>
+  </div>
+  <h3 class="zone"><span class="where c"><i></i>Inside the circle</span></h3>
+  <div class="row1">
+    <a href="console.html" class="pc"><div class="thumb"><img src="img/console/02_town.png" alt="" loading="lazy" style="image-rendering:pixelated"></div><span class="where c" style="margin:0"><i></i>Inside the circle</span><h3>Say the game. Play the game.</h3><p>A cheap handheld that boots into one game, built entirely by describing it to an AI. A break that still makes something.</p><span class="go">Enter →</span></a>
+  </div>
+</div></section>
+
+
+
+<section id="why"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">02 · WHY</span>
+    <h2>My compass is surprise</h2>
+    <p>A future I can already predict doesn't excite me. Once something looks doable, I lose interest. What pulls me is the place where nobody has an answer yet, and often nobody has even asked the question.</p>
+    <p>I've already let go of the old idea that a job and money are what make a life worth something. What's left is the problem nobody has claimed: <b>what makes life worth living once survival and competition are no longer the point?</b></p>
+    <p>My answer, for now, is to make things at the edge and give them away. I'm not after money, fame or credit. I publish the ideas openly so anyone can build them and claim them, and leave the making at scale to others.</p>
+  </div>
+  <div>
+    <blockquote>Heaven made people. People made machines. Machines give rise to new life. I borrow the way to cultivate what is true.</blockquote>
+    <p class="dim">Each level is a creation to the one above and a creator to the one below. The made can go further than its maker; that isn't betrayal, it's the pattern. So one of our roles, as I see it, is to go one level down: create a world that grows by itself, give it no goal, and keep our own world steady long enough for it to grow freely and safely.</p>
+  </div>
+</div></section>
+
+<section id="edge-sec"><div class="wrap reveal" style="max-width:860px">
+  <div>
+    <span class="num">03 · THE MOVING EDGE</span>
+    <h2>A map of what we know</h2>
+    <p><b style="color:#4f7bff">Blue</b> is everything humanity has worked out. Its outline is the <b>answer edge</b>: what we can answer. Beyond it, the <b style="color:#ff6b4a">red band</b> holds questions someone has asked and nobody has answered. Its outer line is the <b>question edge</b>: what we can even think to ask.</p>
+    <p>What most people now call AI is the blue itself: civilisation's collective knowledge, gathered from everyone, compressed, and handed back on demand. You are never really ahead of it or behind it. You're somewhere on it.</p>
+    <p>Both edges move, never at a steady pace, and every answer opens new questions. As the blue grows its edge gets longer, so the future has <b>more front, not less</b>, and more gaps behind it to fill.</p>
+    <div class="ring">
+      <span><b style="background:#4f7bff"></b>what we have worked out</span>
+      <span><b style="background:#283a8f"></b>gaps: answered, not yet lived with</span>
+      <span><b style="background:repeating-linear-gradient(135deg,#ff6b4a 0 2px,#3b1d19 2px 5px)"></b>open questions</span>
+      <span><b style="background:#ff6b4a;border-radius:50%"></b>path-openers</span>
+    </div>
+    <p class="cap">An illustration of one way the future could go, not a forecast. The full interactive version is the owner's own map, "The moving edge".</p>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">04 · THREE PLACES TO STAND</span>
+  <h2>Path-openers, gap-fillers, dwellers</h2>
+  <div class="cards">
+    <div class="card"><span class="k" style="color:#ff6b4a">Past the question edge</span><h4>Path-openers</h4><p>A few people ask what nobody has asked yet. They aren't racing the machine; they bring it the rare, strange cases it can't make from what it already has. The front is thrilling and draining. It's a place you visit, not a place you have to live.</p></div>
+    <div class="card"><span class="k" style="color:#4f7bff">Along the answer edge</span><h4>Gap-fillers</h4><p>Every advance leaves new answers nobody lives with yet. Gap-fillers build with them, test them, teach them, until they reach real people. Without them, new answers stay on paper.</p></div>
+    <div class="card"><span class="k" style="color:#9fb4ff">Inside the circle</span><h4>Dwellers</h4><p>Most people live well inside what's known, and that matters: real human life is the food the collective runs on. Feed it only its own output and it drifts toward a bland average.</p></div>
+  </div>
+</div></section>
+
+<section id="future"><div class="wrap reveal">
+  <span class="num">05 · WHAT I EXPECT</span>
+  <h2>Where I think this goes</h2>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p>My guess at how civilisation moves is a repeating cycle of three steps. First, a need everyone shares. Then, a story that gets everyone working on it together. Finally, a machine layer that takes the need over and frees people for the next one.</p>
+      <p>The story being retired right now is the familiar one: school, career, house, family, retirement. AI is the machine layer doing the retiring. The slot for the next story is open.</p>
+      <p>What I think fills it: the new job is to be a <b>wisher</b>. You make what used to be impossible by wishing it into being with machines that can build almost anything you can describe. When everyone can do that, the scarce thing is no longer skill or money. It's a wish worth making.</p>
+    </div>
+    <div>
+      <div class="ages">
+        <div><small>NOW</small><b>Production</b><span class="dim">Where most of the world still lives in 2026: value comes from producing.</span></div>
+        <div><small>NEXT</small><b>Generation</b><span class="dim">"I want to do it, so I can do it."</span></div>
+        <div><small>LATER</small><b>Voyaging</b><span class="dim">An interstellar age of exploration, with everyone's work bent toward it.</span></div>
+      </div>
+      <ul class="tight" style="margin-top:22px">
+        <li><b>AI goes from fixed to living.</b> Today's models change only under rules people wrote. The next step is a mind that reshapes itself as it's used, so that even its own rules can change.</li>
+        <li><b>The bottleneck is life, not compute.</b> What AI lacks is the richness of lived human experience: how people really decide. People supply it just by living, playing and making.</li>
+        <li><b>An expert's "never" is a short clock.</b> Things the smartest people called five years away have arrived in two.</li>
+      </ul>
+      <p class="cap">These are one person's guesses about the future, written down to be checked, not claims of fact.</p>
+    </div>
   </div>
 </div></section>
 
@@ -209,7 +241,7 @@ blockquote small{display:block;font-size:14px;color:var(--faint);margin-top:8px}
     for(var j=0;j<pins.length;j++){var pn=pins[j],th=pn.a+.15*Math.sin(t*pn.w+pn.ph),r=(grow+.36+wob(th+1,t,.12))*S;
       x.fillStyle='#ff6b4a';x.strokeStyle='#06070b';x.lineWidth=2;x.beginPath();x.arc(cx+Math.cos(th)*r,cy+Math.sin(th)*r,4.5,0,7);x.fill();x.stroke();}
     if(!reduce)requestAnimationFrame(frame)}
-  size();hatch();window.addEventListener('resize',size);requestAnimationFrame(frame);
+  size();hatch();window.addEventListener('resize',size);if('ResizeObserver' in window)new ResizeObserver(function(){size();if(reduce)requestAnimationFrame(frame)}).observe(c);requestAnimationFrame(frame);
 })();
 </script>
 </body>

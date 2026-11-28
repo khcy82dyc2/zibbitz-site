@@ -45,9 +45,16 @@
       <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
       <a class="btn" href="#found">The funny findings <small>real but ridiculous</small></a>
     </div>
-    <div class="honest"><b>●</b> So far: nothing unexplained beyond chance. And a lot learned along the way.</div>
+    <div class="honest"><b>●</b> So far: no unexplained signal beyond chance in these datasets. That's not proof that nothing is there.</div>
   </div>
 </header>
+<div class="tldr"><div class="wrap"><div class="box">
+  <div><b>The question</b>Is anything in Earth's air or near space, seen by two independent instruments at once, that no known cause explains?</div>
+  <div><b>The result</b>No unexplained signal beyond chance in these datasets. That isn't "nothing is there": anything smaller than a Starship launch never reaches a second instrument.</div>
+  <div><b>What's proven</b>Nothing formal. Every main check ran in a rough "cheap mode": thresholds set by eye, no hold-out data, chance levels from about six time shifts.</div>
+  <div><b>Status</b>Paused after five passes. A full-rigour run hasn't been done.</div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: the analysis was run and written by AI models</span><span><i style="background:var(--computed)"></i>public data, checks against shifted copies</span><span><i style="background:var(--open)"></i>not independently reproduced or reviewed by a human expert</span></div>
+</div></div></div>
 
 <div class="half plain-only" id="idea"><div class="wrap">
   <div class="tag">Part one</div>
@@ -61,14 +68,15 @@
     <h2>Is anything alive up there, or leaking in from somewhere else?</h2>
     <p>Every minute, thousands of public instruments watch the sky and the ground: radars, lightning cameras in orbit, microphones for sounds too low to hear, magnetometers, GPS signals passing through the upper air.</p>
     <p>The search takes all of it, removes everything with a known cause (weather, birds, earthquakes, rockets, meteors, solar storms) and looks hard at what's left over.</p>
+    <p class="note">How hard it looked, honestly: every main check so far ran in a rough first-pass mode, with thresholds set by eye and no data held back for a second test. It can only see events about as big as a Starship launch. So the result is "nothing found by this net", not "nothing there".<a class="ev" href="#ev-limits">evidence</a></p>
   </div>
   <div class="card">
     <div class="funnel">
-      <div style="width:100%">Raw events from one week of US sensors<small>e.g. 2.58 million radar echoes, 3.24 million lightning flashes</small></div>
-      <div style="width:82%">Remove every known cause<small>weather, quakes, launches, meteors, space weather</small></div>
-      <div style="width:64%">Leftovers<small>12,157 radar tracks, 111 lightning, 5,623 infrasound</small></div>
-      <div style="width:46%">Leftovers seen by two different instruments<small>1,492, where chance gives 1,762 ± 248</small></div>
-      <div style="width:28%;background:rgba(255,122,156,.1);border-color:rgba(255,122,156,.4)">Beyond chance<small>0</small></div>
+      <div style="width:100%">Raw events from one week of US sensors <small>e.g. 2.58 million radar echoes, 3.24 million lightning flashes</small></div>
+      <div style="width:82%">Remove every known cause <small>weather, quakes, launches, meteors, space weather</small></div>
+      <div style="width:64%">Leftovers <small>12,157 radar tracks, 111 lightning, 5,623 infrasound</small></div>
+      <div style="width:46%">Leftovers seen by two different instruments <small>1,492, where chance gives 1,762 ± 248</small></div>
+      <div style="width:28%;background:rgba(255,122,156,.1);border-color:rgba(255,122,156,.4)">Beyond chance <small>0</small></div>
     </div>
   </div>
 </div></section>
@@ -119,7 +127,7 @@
   <p>Cross-instrument coincidence of unexplained residuals against time-shifted nulls, across many public sensor families. Runs of 2026-11-25 to 27, recorded up to 2026-11-27.</p>
 </div></div>
 
-<section><div class="wrap grid2 reveal" style="align-items:start">
+<section id="ev-method" class="fold"><div class="wrap grid2 reveal" style="align-items:start">
   <div>
     <span class="num">A · METHOD</span>
     <ul class="tight">
@@ -135,12 +143,12 @@
     <ul class="tight">
       <li>A week-long multimodal test flagged planted 2σ bumps only 0 to 4 % of the time, so it "was not really tested".</li>
       <li>Weaker or three-stream events at co-located sites are untested; the network built for exotic fields (GNOME) is untested.</li>
-      <li>Many side-quest findings were pre-registered round by round; one was rewritten after its result and was downgraded for it.</li>
+      <li>The main search fixed no hit line in advance. The side quest (section F) is different: from its second round on, each round wrote its predictions to a file before testing. One was rewritten after its result and was downgraded for it.</li>
     </ul>
   </div>
 </div></section>
 
-<section><div class="wrap reveal">
+<section id="ev-chance"><div class="wrap reveal">
   <span class="num">C · OBSERVED AGAINST CHANCE</span>
   <h2>Every cross-instrument test sits at chance</h2>
   <div class="card">
@@ -155,7 +163,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap grid2 reveal" style="align-items:start">
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
   <div>
     <span class="num">D · LEFTOVERS, UNCHECKED</span>
     <p>A few things stay unexplained but unchecked, with no excess behind them:</p>
@@ -181,20 +189,20 @@
   <div class="disc">
     <span class="num">F · REAL BUT RIDICULOUS</span>
     <h2>The Ig Nobel-style findings</h2>
-    <p class="dim" style="max-width:72ch">A side quest kept the real and slightly absurd links the data turned up: 387 findings (222 marked weak) and 96 apparent errors in public archives, not named here. The ranking is a judgement of how unexpected, solid and quotable each is. Several are known science seen again in open data, said so where true.</p>
+    <p class="dim" style="max-width:72ch">A side quest kept the real and slightly absurd links the data turned up: 387 findings (222 marked weak) and 96 apparent errors in public archives, not named here. The ranking is a judgement of how unexpected, solid and quotable each is. Several are known science seen again in open data; those are tagged. Quiet seismometers on holidays and magnetic pickup in seismometers are well-known kinds of effect, tagged on this page's judgement where the project's own audit didn't say so.</p>
     <ol class="ig">
-      <li><h4>Launch in Florida, UFO over Arizona 85 minutes later</h4><p>After 192 night-sky Falcon 9 launches, four south-western states filed 71 sighting reports 65 to 105 minutes later against 14.0 expected. With a daylit Southwest: 2 against 2.5. The cause: the upper stage's deorbit burn.</p></li>
+      <li><h4>Launch in Florida, UFO over Arizona 85 minutes later</h4><p>After 192 night-sky Falcon 9 launches, four south-western states filed 71 sighting reports 65 to 105 minutes later against 14.0 expected. With a daylit Southwest: 2 against 2.5. The cause: the upper stage's deorbit burn. The main search removes launches as a known cause; this side quest looked at the launch-to-report link on purpose, so it explains where reports come from rather than finding a leftover.</p></li>
       <li><h4>UFOs observe daylight saving time, except in Arizona</h4><p>The median evening report moves from 20.34 h to 21.14 h across the spring clock change (n 4,490). Arizona, which doesn't change its clocks: 20.42 to 20.46 h. Part of the shift is longer evenings.</p></li>
-      <li><h4>Lake Superior has a tide, and it breathes with an 18.6-year Moon cycle</h4><p>The Moon lifts Duluth about 2 cm twice a day; over 31 years that tide swings 3.3 % ± 0.5 % with the lunar nodal cycle (theory 3.7 %). Small lake tides are documented by NOAA; the long cycle in open data is the fun part.</p></li>
+      <li><h4>Lake Superior has a tide, and it breathes with an 18.6-year Moon cycle <span class="st u">known science, seen again</span></h4><p>The Moon lifts Duluth about 2 cm twice a day; over 31 years that tide swings 3.3 % ± 0.5 % with the lunar nodal cycle (theory 3.7 %). Small lake tides are documented by NOAA; the long cycle in open data is the fun part.</p></li>
       <li><h4>When Washington's cyclists stay home in the rain, its slugs and frogs come out</h4><p>On days with 5 mm or more of rain, bike trips fall to 0.81×, while slug, frog and worm sightings rise to 1.44× (155 wet against 503 dry days). Rain a week earlier: 1.04.</p></li>
       <li><h4>Gravitational-wave detectors take weekends off from noise, and hate Tuesdays</h4><p>LIGO observes far more of weekend daytime, 16 of 16 detector-runs. Tuesday is worst. Part of it is planned maintenance.</p></li>
       <li><h4>When Venus is the evening star, evening UFO reports rise 14 %</h4><p>335 months, permutation p 0.0005. When she's the morning star, dawn reports rise instead.</p></li>
       <li><h4>Every GPS clock jumped at once 675 times; 666 of those were one data centre's software</h4><p>The jumps exist in one analysis centre's solution and not another's. "The 666 is luck of the count."</p></li>
-      <li><h4>Alaska's seismometer feels the northern lights</h4><p>In strong geomagnetic storms one Alaskan station's 2 to 5 mHz band sits 7.1σ above normal. Magnetic pickup, not ground motion, is the likely route.</p></li>
+      <li><h4>Alaska's seismometer feels the northern lights <span class="st u">known kind of effect</span></h4><p>In strong geomagnetic storms one Alaskan station's 2 to 5 mHz band sits 7.1σ above normal. Magnetic pickup, not ground motion, is the likely route.</p></li>
       <li><h4>Athens reads about snow 10 times more on its first snowy day; Vilnius only twice</h4><p>Across 25 capitals, the rarer the snow, the bigger the jump in Wikipedia reading.</p></li>
       <li><h4>San Francisco's shared bikes drain downhill; Chicago's stay put</h4><p>Over 322 stations and 1.25 million trips. Uphill trips take 9.5 % longer per 10 m of climb.</p></li>
-      <li><h4>Israel's seismometers keep Yom Kippur; Jordan's, 20 km away, don't</h4><p>A 4.8 dB quieter day over 15 station-years, on one side of the Dead Sea only.</p></li>
-      <li><h4>Backyard air-quality monitors caught the Tonga eruption</h4><p>19 of 53 PurpleAir sensors registered the pressure wave against about 2.65 expected by chance.</p></li>
+      <li><h4>Israel's seismometers keep Yom Kippur; Jordan's, 20 km away, don't <span class="st u">known kind of effect</span></h4><p>A 4.8 dB quieter day over 15 station-years, on one side of the Dead Sea only.</p></li>
+      <li><h4>Backyard air-quality monitors caught the Tonga eruption <span class="st u">known event, new sensors</span></h4><p>19 of 53 PurpleAir sensors registered the pressure wave against about 2.65 expected by chance.</p></li>
     </ol>
     <h3 style="margin-top:36px">Apparent errors in shared public archives</h3>
     <p class="dim" style="max-width:80ch">The same hunt turned up 96 apparent errors in widely used public datasets: records filed under the wrong place, time stamps hours off, values in the wrong column. None has been confirmed with or reported to its keeper yet, so they aren't named here.</p>
@@ -217,16 +225,25 @@
   </div>
 </div></section>
 
+<section id="take-part"><div class="wrap reveal">
+  <span class="num">TAKE PART</span>
+  <h2>Explore it, build on it, challenge it</h2>
+  <div class="do">
+    <div class="card"><h4>Explore</h4><p>Every dataset used is public, some after a free sign-up. The analysis code and results aren't public yet.</p></div>
+    <div class="card"><h4>Build on it</h4><p>Anyone can rerun this kind of cross-match on public data. The obvious next step is a full-rigour run: hold-out data and a hit line fixed in advance.</p></div>
+    <div class="card"><h4>Challenge it</h4><p>A lower detection floor, data from GNOME, or an explanation for one of the unchecked leftovers would all move it. There's no contact route yet.</p></div>
+  </div>
+</div></section>
 <section><div class="wrap reveal">
   <span class="num">MORE</span>
   <h2>The other paths</h2>
   <div class="next">
-    <a href="./">The map<small>why, and where each project sits</small></a>
-    <a href="ddd.html">DDD<small>the question edge</small></a>
-    <a href="vision.html">Vision<small>the question edge</small></a>
-    <a href="swell.html">SWELL<small>the answer edge</small></a>
-    <a href="toypick.html">The toy-picking robot<small>the answer edge</small></a>
-    <a href="console.html">The game console<small>inside the circle</small></a>
+    <a href="./">The map <small>why, and where each project sits</small></a>
+    <a href="ddd.html">DDD <small>the question edge</small></a>
+    <a href="vision.html">Vision <small>the question edge</small></a>
+    <a href="swell.html">SWELL <small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot <small>the answer edge</small></a>
+    <a href="console.html">The game console <small>inside the circle</small></a>
   </div>
 </div></section>
 

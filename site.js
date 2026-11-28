@@ -17,8 +17,9 @@
   }
 
   /* hero field: drifting particles; data-mode picks the behaviour */
+  extras();
   var c = document.getElementById('sky');
-  if (!c) return;
+  if (!c || !c.hasAttribute('data-mode')) return;
   var x = c.getContext('2d'), W, H, dpr = Math.min(2, window.devicePixelRatio || 1);
   var mode = c.getAttribute('data-mode') || 'drift', hue = c.getAttribute('data-hue') || '124,212,255';
   var P = [];
@@ -60,4 +61,66 @@
     if (!reduce) requestAnimationFrame(frame);
   }
   size(); seed(); window.addEventListener('resize', function () { size(); seed(); }); requestAnimationFrame(frame);
+
+  function extras() {
+    /* reading progress */
+    var bar = document.createElement('div'); bar.id = 'progress'; document.body.appendChild(bar);
+    function prog() { var h = document.documentElement; var m = h.scrollHeight - h.clientHeight; bar.style.width = (m > 0 ? h.scrollTop / m * 100 : 0) + '%'; }
+    window.addEventListener('scroll', prog, { passive: true }); prog();
+    /* reading time for each half */
+    var idea = document.getElementById('idea'), work = document.getElementById('work');
+    function words(from, to) {
+      var n = 0, el = from;
+      while (el && el !== to) { n += (el.innerText || '').split(/\s+/).length; el = el.nextElementSibling; }
+      return n;
+    }
+    if (idea && work) {
+      var a = Math.max(1, Math.round(words(idea, work) / 220)), b = Math.max(1, Math.round(words(work, null) / 220));
+      [[idea, a, 'plain half'], [work, b, 'expert half']].forEach(function (t) {
+        var w = t[0].querySelector('.wrap') || t[0]; var d = document.createElement('div'); d.className = 'rtime'; d.textContent = 'about ' + t[1] + ' min · ' + t[2]; w.appendChild(d);
+      });
+    }
+    /* every section gets an address from its number label */
+    document.querySelectorAll('section:not([id])').forEach(function (sec) {
+      var n = sec.querySelector('.num'); if (!n) return;
+      var id = n.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (id && !document.getElementById(id)) sec.id = id;
+    });
+    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+    /* section list on wide screens */
+    var secs = document.querySelectorAll('section[id], div.half[id]');
+    if (secs.length > 3) {
+      var toc = document.createElement('nav'); toc.id = 'toc'; toc.setAttribute('aria-label', 'Sections');
+      secs.forEach(function (sec) {
+        var h = sec.querySelector('h2'); if (!h) return;
+        if (sec.classList.contains('half')) { var r = document.createElement('div'); r.className = 'rt'; r.textContent = sec.id === 'work' ? 'For experts' : 'For everyone'; toc.appendChild(r); return; }
+        var a = document.createElement('a'); a.href = '#' + sec.id; a.textContent = h.textContent.length > 34 ? h.textContent.slice(0, 32) + '…' : h.textContent; a.dataset.t = sec.id; toc.appendChild(a);
+      });
+      document.body.appendChild(toc);
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { toc.querySelectorAll('a').forEach(function (l) { l.classList.toggle('on', l.dataset.t === e.target.id); }); } }); }, { rootMargin: '-40% 0px -55% 0px' });
+        secs.forEach(function (sec) { obs.observe(sec); });
+      }
+    }
+    /* deep expert sections fold until asked */
+    document.querySelectorAll('section.fold').forEach(function (sec) {
+      if (location.hash && sec.querySelector(location.hash)) return;
+      if (location.hash && sec.id === location.hash.slice(1)) return;
+      sec.classList.add('closed');
+      var h = sec.querySelector('h2');
+      var btn = document.createElement('button'); btn.className = 'foldbtn'; btn.type = 'button';
+      btn.textContent = 'Show the whole section' + (h ? ': ' + h.textContent : '');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', function () { sec.classList.remove('closed'); btn.remove(); });
+      sec.appendChild(btn);
+    });
+    document.querySelectorAll('a.ev, #toc a').forEach(function (l) {
+      l.addEventListener('click', function () { var t = document.getElementById(l.getAttribute('href').slice(1)); if (t && t.classList.contains('closed')) { t.classList.remove('closed'); var b = t.querySelector('.foldbtn'); if (b) b.remove(); } });
+    });
+    /* back to the map, on project pages */
+    var home = document.querySelector('nav.top a.home');
+    if (home && home.getAttribute('href') === './') {
+      var bk = document.createElement('a'); bk.className = 'backmap'; bk.href = './#paths'; bk.textContent = '← All projects'; document.body.appendChild(bk);
+    }
+  }
 })();

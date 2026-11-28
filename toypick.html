@@ -34,6 +34,13 @@
     <div class="honest"><b>●</b> A design study. No robot has been built yet; every result here is from simulation.</div>
   </div>
 </header>
+<div class="tldr"><div class="wrap"><div class="box">
+  <div><b>The question</b>Can a cheap home robot tidy toys by swallowing them into its own shell and tipping them into the toy box?</div>
+  <div><b>The result</b>In simulation, the fourth design delivered 93.3 % of toys over 30 rooms it was tuned on, and 95.9 % over the 36 fresh rooms that finished.</div>
+  <div><b>What's proven</b>Nothing on hardware. No robot has been built; the camera's detector is simulated too.</div>
+  <div><b>Status</b>A design study from one overnight session. The fresh-room test is unfinished.</div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: design and code by AI models</span><span><i style="background:var(--computed)"></i>simulated physics only</span><span><i style="background:var(--open)"></i>not built, reproduced or reviewed by a human expert</span></div>
+</div></div></div>
 
 <div class="half plain-only" id="idea"><div class="wrap">
   <div class="tag">Part one</div>
@@ -46,7 +53,7 @@
     <span class="num">01 · THE TRICK</span>
     <h2>Eat the mess, then empty the shell</h2>
     <p>Most tidying-robot ideas carry one toy at a time to the box. The tortoise doesn't. Its shell is an open bin: a long neck with a soft beak picks each toy up and drops it into its own back. When the floor is clear, it backs up to the toy box, tips its shell and pours everything in.</p>
-    <p>A printed marker on the toy box tells it where to go. All seven of its motors are the same cheap hobby part, so it's simple to build and repair.</p>
+    <p>A printed marker on the toy box tells it where to go. All seven of its servo motors, wheels and joints alike, are the same cheap hobby part, so it's simple to build and repair.</p>
   </div>
   <figure class="card" style="margin:0"><img class="shot" src="img/toypick/poster.jpg" alt="A simulated green tortoise robot tipping its shell into a blue toy box on a wooden floor; an overlay reads In toy box 13/13." width="1280" height="720"><figcaption class="cap">The best simulated run: 13 of 13 toys in the box. It's the best room of the set, not a typical one.</figcaption></figure>
 </div></section>
@@ -74,6 +81,7 @@
     <h2>Find the failure, fix the design</h2>
     <p>The robot was tested in 30 randomly generated virtual rooms, with wooden floors or carpet, rugs, furniture and 8 to 14 toys each. Every failure became a design change, then it was tested again.</p>
     <p>One version got worse, not better. That's in the results too, because a design study that only shows its wins isn't worth much.</p>
+    <p class="note">Two cautions. These 30 rooms are the ones the design was tuned on, so they flatter it; a set of fresh rooms is the fairer test, and it hasn't finished. And safety is still on paper: the beak's grip limit and the shell's gentle lowering are settings, never tested on a real robot near real fingers.<a class="ev" href="#ev-heldout">evidence</a></p>
   </div>
   <div class="card">
     <div class="barrow"><span>v1</span><span class="t"><i style="width:88.2%;background:#6aa8ff"></i></span><b>88.2 %</b></div>
@@ -88,11 +96,11 @@
   <span class="num">04 · WHERE IT STANDS</span>
   <h2>Honest progress</h2>
   <div class="cards">
-    <div class="card"><span class="k" style="color:var(--proved)">Done</span><h4>A full design, in simulation</h4><p>Body, neck, beak, shell and the find-pick-dock-tip controller, tested over hundreds of simulated toys.</p></div>
-    <div class="card"><span class="k" style="color:var(--proved)">Done</span><h4>Printable parts and a costed parts list</h4><p>18 printable parts; £337.20 for the parts actually used, against a £300 target (£451.24 starting from nothing).</p></div>
+    <div class="card"><span class="k" style="color:var(--proved)">Done · simulation only</span><h4>A full design, in simulation</h4><p>Body, neck, beak, shell and the find-pick-dock-tip controller, tested over hundreds of simulated toys.</p></div>
+    <div class="card"><span class="k" style="color:var(--assumed)">Done · over budget</span><h4>Printable parts and a costed parts list</h4><p>18 printable parts, not yet printed; £337.20 for the parts actually used, over its £300 target (£451.24 starting from nothing).</p></div>
     <div class="card"><span class="k" style="color:var(--open)">Not yet</span><h4>A real robot</h4><p>Nothing printed or wired. The driver code has never run on hardware.</p></div>
     <div class="card"><span class="k" style="color:var(--open)">Not yet</span><h4>Real eyes</h4><p>The simulator fakes what a camera detector would report, with its misses and noise. No real detector has looked at a real room.</p></div>
-    <div class="card"><span class="k" style="color:var(--open)">Not yet</span><h4>The fresh-room test</h4><p>A test on 60 rooms never used during design didn't finish: one run covered 36 rooms, a rerun crashed out of memory.</p></div>
+    <div class="card"><span class="k" style="color:var(--open)">Not yet</span><h4>The fresh-room test</h4><p>A test on 60 rooms never used during design didn't finish: one run covered 36 rooms; a rerun started 45, finished 18 and crashed out of memory on 27.</p></div>
     <div class="card"><span class="k" style="color:var(--undef)">Parked</span><h4>Laser rangefinder</h4><p>Listed as a later upgrade.</p></div>
   </div>
 </div></section>
@@ -104,7 +112,7 @@
   <p>A mobile manipulator with a pick-into-own-bin-then-tip cycle, designed overnight on 10 to 11 October 2026 by a simulate-fail-fix loop in MuJoCo. Committed results unless marked.</p>
 </div></div>
 
-<section><div class="wrap reveal">
+<section id="ev-iterations"><div class="wrap reveal">
   <span class="num">A · ITERATIONS</span>
   <h2>30 tuning rooms, 313 toys</h2>
   <div class="tw"><table>
@@ -115,17 +123,17 @@
     <tr><td>v3</td><td>chute 9 cm, split bumper</td><td class="n">84.7 %</td><td class="n">53.3 %</td><td class="n">14.5 %</td><td class="n">92.8 %</td><td class="n">33.8</td></tr>
     <tr><td>v4</td><td>v2 chute, one servo part number, 110 mm wheels, contact-before-tip</td><td class="n">93.3 %</td><td class="n">73.3 %</td><td class="n">0.7 %</td><td class="n">98.1 %</td><td class="n">31.2</td></tr>
   </table></div>
-  <p class="cap">Spill = share of dumped toys that left the shell and missed the box. The control run isolates hardware from software: the v2 chute alone is worth +10.9 points with identical software. An uncommitted rerun of v4 with a "breadcrumb" back-out reads 97.1 %; which build produced each v4 number isn't recorded.</p>
+  <p class="cap">Spill = share of dumped toys that left the shell and missed the box. The control run (old hardware, final software) scored 85.9 %; v2 scored 10.9 points more. The project credits its chute, but v2 also changed the tipping motion and ran earlier software, so the comparison isn't a clean one-change test. An uncommitted rerun of v4 with a "breadcrumb" back-out reads 97.1 %; which build produced each v4 number isn't recorded.</p>
 </div></section>
 
-<section><div class="wrap grid2 reveal" style="align-items:start">
+<section id="ev-heldout" class="fold"><div class="wrap grid2 reveal" style="align-items:start">
   <div>
     <span class="num">B · HELD-OUT ROOMS</span>
     <h2>Unfinished, said plainly</h2>
     <p>Seeds 200 to 259 were set aside, never used while tuning. Neither run completed:</p>
     <ul class="tight">
       <li><b>Run A</b> (committed): 36 rooms, 375 of 391 toys (95.9 %), 72.2 % full clears, 1.1 % spill.</li>
-      <li><b>Run B</b> (uncommitted rerun): 18 rooms ran, 180 of 200 (90.0 %); 27 crashed out of memory. One room went from 9 of 13 in run A to 0 of 13 after 41 bumps and a timeout.</li>
+      <li><b>Run B</b> (uncommitted rerun): 45 rooms started; 18 finished, 180 of 200 (90.0 %); 27 crashed out of memory. One room went from 9 of 13 in run A to 0 of 13 after 41 bumps and a timeout.</li>
     </ul>
     <p class="dim">So the generalisation figure is 36 rooms, not 60, and the room-to-room variance is real.</p>
   </div>
@@ -133,8 +141,8 @@
     <span class="num">C · THE BUILD</span>
     <h2>Hardware on paper</h2>
     <ul class="tight">
-      <li>7 joints, all on one bus-servo model that reports position, load and temperature; beak torque-limited to about 10 N.</li>
-      <li>Raspberry Pi 5, a 3S 2,200 mAh battery (24.4 Wh), about 64 minutes and 13.4 rooms per charge (computed for v3 geometry).</li>
+      <li>7 servos, wheels and joints, all one bus-servo model that reports position, load and temperature; beak torque-limited to about 10 N.</li>
+      <li>Raspberry Pi 5 and a 3S 2,200 mAh battery (24.4 Wh), about 64 minutes per charge (computed for v3 geometry). The project's file says 13.4 rooms per charge, but its own 33.8 s per toy over about 10.4 toys a room gives about 11; that's unresolved.</li>
       <li>1,173 g PETG and 96 g TPU, about 70 print-hours, largest part 250 mm.</li>
       <li>Perception is simulated: a detector's output with modelled miss rates, noise and occlusion, plus a fiducial tag on the box.</li>
     </ul>
@@ -164,7 +172,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap grid2 reveal" style="align-items:start">
+<section id="ev-assumed"><div class="wrap grid2 reveal" style="align-items:start">
   <div>
     <span class="num">E · WHAT'S STILL ASSUMED</span>
     <ul class="tight">
@@ -183,16 +191,25 @@
   </div>
 </div></section>
 
+<section id="take-part"><div class="wrap reveal">
+  <span class="num">TAKE PART</span>
+  <h2>Explore it, build on it, challenge it</h2>
+  <div class="do">
+    <div class="card"><h4>Explore</h4><p>The simulator setup, parts files and driver code aren't public yet.</p></div>
+    <div class="card"><h4>Build on it</h4><p>The design is meant for hobby parts and a 3D printer; the next step is printing and wiring it.</p></div>
+    <div class="card"><h4>Challenge it</h4><p>A real build on a real floor is the test that matters, along with a finished fresh-room run. There's no contact route yet.</p></div>
+  </div>
+</div></section>
 <section><div class="wrap reveal">
   <span class="num">MORE</span>
   <h2>The other paths</h2>
   <div class="next">
-    <a href="./">The map<small>why, and where each project sits</small></a>
-    <a href="ddd.html">DDD<small>the question edge</small></a>
-    <a href="vision.html">Vision<small>the question edge</small></a>
-    <a href="air.html">Beings in the air<small>the question edge</small></a>
-    <a href="swell.html">SWELL<small>the answer edge</small></a>
-    <a href="console.html">The game console<small>inside the circle</small></a>
+    <a href="./">The map <small>why, and where each project sits</small></a>
+    <a href="ddd.html">DDD <small>the question edge</small></a>
+    <a href="vision.html">Vision <small>the question edge</small></a>
+    <a href="air.html">Beings in the air <small>the question edge</small></a>
+    <a href="swell.html">SWELL <small>the answer edge</small></a>
+    <a href="console.html">The game console <small>inside the circle</small></a>
   </div>
 </div></section>
 

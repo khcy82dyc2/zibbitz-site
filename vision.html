@@ -26,14 +26,21 @@
     <div class="where q"><i></i>At the question edge</div>
     <div class="kicker">Vision</div>
     <h1>Melt the <em>rules</em>.</h1>
-    <p class="lede">Everyone else is polishing AI models under rules people wrote. This project takes a trained model and lets the rules themselves melt, to see whether something alive can grow from it.</p>
+    <p class="lede">Most self-improving AI keeps learning under rules and goals that people set. This project takes a trained model and aims to let those rules melt too, to see whether something alive can grow from it.</p>
     <div class="cta">
       <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
       <a class="btn" href="#work">The work <small>for experts</small></a>
     </div>
-    <div class="honest"><b>●</b> Early and honest: no living mind yet. What works, what doesn't and what's parked are all below.</div>
+    <div class="honest"><b>●</b> Early and honest: no living mind yet. The seed's own design hasn't changed, and the pass marks and pay rules are still ours.</div>
   </div>
 </header>
+<div class="tldr"><div class="wrap"><div class="box">
+  <div><b>The question</b>Can a trained AI model become something alive, one that changes its own design by its own hand and lives better for it?</div>
+  <div><b>The result</b>Not yet. Lives run, inherit and tune some of their own learning settings, but every level passed so far was passed by remembering, and the model's structure hasn't changed.</div>
+  <div><b>What's proven</b>Nothing formal. Readings come from single lives or a few dice, each read by one AI reader and one AI checker.</div>
+  <div><b>Status</b>Active. The latest life ended on 2026-11-26; its read hadn't been done by 2026-11-28.</div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: built, run and read by AI models</span><span><i style="background:var(--computed)"></i>measured against control twins in every life</span><span><i style="background:var(--open)"></i>not independently reproduced or reviewed by a human expert</span></div>
+</div></div></div>
 
 <div class="half plain-only" id="idea"><div class="wrap">
   <div class="tag">Part one</div>
@@ -78,25 +85,26 @@
       <g font-size="12" fill="#e9ecf4"><text x="240" y="70">pays rent to stay</text><text x="240" y="105" fill="#4fe0a0">earns when it's right</text><text x="240" y="140" fill="#7cd4ff">splits when rich</text><text x="240" y="175" fill="#ff7a9c">dies when broke</text></g>
       <text x="20" y="225" font-size="11" fill="#5d6479" font-family="ui-monospace,monospace">the parts are the model's own: heads, neurons, groups</text>
     </svg>
+    <div class="cap">The design as first drawn. Making new parts by division was stopped after a test showed it starved the seed; parts now rest and wake instead.</div>
   </div>
   <div>
     <span class="num">02 · THE SEED</span>
     <h2>Start from a real model, then make its parts mortal</h2>
     <p>Most artificial-life research grows creatures from nothing in tiny toy worlds. Vision starts from a <b>real trained language model</b>, a small open one, and treats its own parts as living units.</p>
     <p>Each part has to earn its place. Parts that help survive; parts that don't fade away. Knowledge that nobody passes on dies with the part that held it, which is the same pressure that, in nature, gave rise to genes, teaching and culture.</p>
-    <p>And crucially, <b>the rules melt too</b>: how a part learns, when it rests, what it inherits. These are numbers the world can change, not fixed code.</p>
+    <p>The aim is that <b>the rules melt too</b>: how a part learns, when it rests, what it inherits, as numbers the world can change rather than fixed code. Today that's partly true. Each part carries its own learning-rate numbers that its own trials change, and children inherit them. The seed's shape and wiring, and the world's pay and pass marks, are still ours.<a class="ev" href="#ev-setup">evidence</a></p>
   </div>
 </div></section>
 
 <section class="plain-only" id="different"><div class="wrap reveal">
   <span class="num">03 · WHAT'S DIFFERENT</span>
-  <h2>They polish a model under fixed rules. We melt the rules.</h2>
+  <h2>They polish a model under fixed rules. We're trying to melt the rules.</h2>
   <div class="tw"><table>
     <tr><th></th><th>Self-improving AI</th><th>Artificial life</th><th>Vision</th></tr>
     <tr><td><b>Starts from</b></td><td>a trained model</td><td>simple creatures in a toy world</td><td>a trained model</td></tr>
-    <tr><td><b>Who writes the rules</b></td><td>people, and they stay fixed</td><td>people, and they stay fixed</td><td>people at first; then every rule can melt</td></tr>
-    <tr><td><b>Who judges</b></td><td>a score or benchmark people wrote</td><td>a fitness score, or nothing</td><td>nobody writes it: what lasts, lasts</td></tr>
-    <tr><td><b>Can it die?</b></td><td>no</td><td>yes, in the toy</td><td>yes: its parts live and die by their keep</td></tr>
+    <tr><td><b>Who writes the rules</b></td><td>people, and they stay fixed</td><td>people, and they stay fixed</td><td>people at first; the aim is that every rule can melt (so far: the parts' own learning numbers)</td></tr>
+    <tr><td><b>Who judges</b></td><td>a score or benchmark people wrote</td><td>a fitness score, or nothing</td><td>the aim: no score of ours, what lasts, lasts. Today the world's pay and pass marks are still ours</td></tr>
+    <tr><td><b>Can it die?</b></td><td>no</td><td>yes, in the toy</td><td>in earlier versions, yes; in the current one parts rest rather than die</td></tr>
     <tr><td><b>The goal</b></td><td>a better tool</td><td>open-ended evolution</td><td>a mind whose design becomes its own</td></tr>
   </table></div>
   <p class="dim" style="max-width:70ch">As far as the project could find, nobody combines all three: a pretrained model as the seed, mortal parts with their own economy, and a judge from inside the world rather than a benchmark. That's a search by one researcher with AI help, not a literature review.</p>
@@ -121,8 +129,8 @@
   <span class="num">06 · WHERE IT STANDS</span>
   <h2>Honest progress</h2>
   <div class="cards">
-    <div class="card"><span class="k" style="color:var(--proved)">Works</span><h4>A life on a home graphics card</h4><p>A 135-million-parameter model lives a whole "life" of 32 days in about 4.2 hours on one consumer GPU, with control twins beside it every time.</p></div>
-    <div class="card"><span class="k" style="color:var(--proved)">Works</span><h4>Its own hand on its learning</h4><p>Every part carries its own numbers for how fast it learns, which the world changes. Children inherit what their parent became.</p></div>
+    <div class="card"><span class="k" style="color:var(--proved)">Works · one home GPU</span><h4>A life on a home graphics card</h4><p>A 135-million-parameter model lives a whole "life" of 32 days in about 4.2 hours on one consumer GPU, with control twins beside it every time.</p></div>
+    <div class="card"><span class="k" style="color:var(--proved)">Works · as numbers, not structure</span><h4>Its own hand on its learning</h4><p>Every part carries its own numbers for how fast it learns, which its own trials change. Children inherit what their parent became.<a class="ev" href="#ev-results">evidence</a></p></div>
     <div class="card"><span class="k" style="color:var(--open)">Not yet</span><h4>Working things out</h4><p>Every level it has passed, it passed by remembering. It knows each single step of a sum and still can't join two.</p></div>
     <div class="card"><span class="k" style="color:var(--open)">Not yet</span><h4>A difference of kind</h4><p>Its structure hasn't changed into something new. So far the changes are in numbers, not in its shape.</p></div>
     <div class="card"><span class="k" style="color:var(--open)">Not yet</span><h4>Never going flat</h4><p>Every life so far has slowed and stopped climbing. Why each one went flat is written down every time.</p></div>
@@ -137,7 +145,7 @@
   <p>A trained transformer as the seed, its units as the population, and the world's own pay as the only selector. As recorded in the project's notes up to 2026-11-28.</p>
 </div></div>
 
-<section><div class="wrap grid2 reveal" style="align-items:start">
+<section id="ev-setup" class="fold"><div class="wrap grid2 reveal" style="align-items:start">
   <div>
     <span class="num">A · SETUP</span>
     <h2>Seed, units, trials, controls</h2>
@@ -153,9 +161,10 @@
   <div>
     <span class="num">B · THE WORLD</span>
     <h2>A ladder of made-up lessons</h2>
-    <p>The world serves lessons: lists of words, chains, and "sums" whose operations are made up (100 answers drawn by dice). A chained answer, built from two listed ones, is the only kind that can be worked out rather than remembered. A level is passed at a mark of 0.875, judged only on answers never shown before.</p>
+    <p>The world serves lessons: lists of words, chains, and "sums" whose operations are made up (100 answers drawn by dice). A chained answer, built from two listed ones, is the only kind that can be worked out rather than remembered. A level is passed at a mark of 0.875. Since 2026-11-26, only a level judged on answers never shown before counts as worked out; before that, a judge that ran out of unseen answers let one level pass on a lucky draw.</p>
     <p class="dim">Readings are in bits per digit. A blind guess on a digit costs 3.32 bits. Before a new mark is used, the project first works out what a reader that does not do the thing would score, and sets the mark below that.</p>
     <span class="num" style="margin-top:28px">C · DISCIPLINE</span>
+    <h2>How it's kept honest</h2>
     <ul class="tight">
       <li>Marks are written before a run; readings report and never block.</li>
       <li>Each life gets one reader and one checker. The checker has taken the session's own claims apart more than once (below).</li>
@@ -165,7 +174,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap reveal">
+<section id="ev-results"><div class="wrap reveal">
   <span class="num">D · RESULTS</span>
   <h2>What the readings say</h2>
   <div class="tw"><table>
@@ -177,7 +186,7 @@
     <tr><td>Late in a life most of the teacher costs more than it earns: closing it at half the life earned 3.3 % and 6.1 % more (two dice).</td><td><span class="st p">tested</span></td></tr>
     <tr><td>The seed's own parts earn their keep: putting an eighth of them to sleep lost 2.6 for every 1 it spared (four days).</td><td><span class="st p">tested</span></td></tr>
     <tr><td>Turning a trained seed's parts over (new parts by division) starved it, whoever did the choosing.</td><td><span class="st p">tested</span></td></tr>
-    <tr><td>The latest life (2026-11-26) ended by itself; its proper read has not been done yet.</td><td><span class="st u">pending</span></td></tr>
+    <tr><td>The latest life ended by itself on 2026-11-26; its proper read had not been done by 2026-11-28.</td><td><span class="st u">pending</span></td></tr>
   </table></div>
   <p class="cap">"Tested" means changed on a copy and compared; "seen" means read from a life's records. All readings are from single lives or a few dice, not large samples.</p>
 </div></section>
@@ -203,7 +212,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap grid2 reveal" style="align-items:start">
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
   <div>
     <span class="num">F · WHAT'S PARKED, AND WHY</span>
     <h2>Worlds first, then the mind</h2>
@@ -223,16 +232,25 @@
   </div>
 </div></section>
 
+<section id="take-part"><div class="wrap reveal">
+  <span class="num">TAKE PART</span>
+  <h2>Explore it, build on it, challenge it</h2>
+  <div class="do">
+    <div class="card"><h4>Explore</h4><p>The code, the life records and the lessons note aren't public yet. This page will link to them when they are.</p></div>
+    <div class="card"><h4>Build on it</h4><p>The frame is meant to wake any seed model, not this one. The ideas here are given away: take them and build your own.</p></div>
+    <div class="card"><h4>Challenge it</h4><p>The strongest challenge is a reading that explains a gain away, or a run showing the parts' own numbers don't beat their dice twins. There's no contact route yet.</p></div>
+  </div>
+</div></section>
 <section><div class="wrap reveal">
   <span class="num">MORE</span>
   <h2>The other paths</h2>
   <div class="next">
-    <a href="./">The map<small>why, and where each project sits</small></a>
-    <a href="ddd.html">DDD<small>how many realities does Earth need?</small></a>
-    <a href="air.html">Beings in the air<small>the question edge</small></a>
-    <a href="swell.html">SWELL<small>the answer edge</small></a>
-    <a href="toypick.html">The toy-picking robot<small>the answer edge</small></a>
-    <a href="console.html">The game console<small>inside the circle</small></a>
+    <a href="./">The map <small>why, and where each project sits</small></a>
+    <a href="ddd.html">DDD <small>how many realities does Earth need?</small></a>
+    <a href="air.html">Beings in the air <small>the question edge</small></a>
+    <a href="swell.html">SWELL <small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot <small>the answer edge</small></a>
+    <a href="console.html">The game console <small>inside the circle</small></a>
   </div>
 </div></section>
 
