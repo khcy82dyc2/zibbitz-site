@@ -105,7 +105,7 @@ code{font-family:var(--mono);font-size:.92em;color:#cfe7ff}
 ul.tight{padding-left:20px;margin:0 0 16px} ul.tight li{margin:6px 0}
 footer{padding:60px 0 80px;color:var(--faint);font-size:14px;border-top:1px solid rgba(255,255,255,.05)}
 .care{background:rgba(255,122,156,.06);border:1px solid rgba(255,122,156,.25);border-radius:14px;padding:16px 18px;color:var(--dim);font-size:15px}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
@@ -193,3 +193,21 @@ section.fold.closed>.wrap{max-height:150px}
 .toy .tbig{font-size:46px;font-weight:760;line-height:1;letter-spacing:-.03em}
 .toy label{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin:10px 0 6px}
 .toy input[type=range]{width:100%;accent-color:#7cd4ff}
+
+/* second next-gen pass */
+details.more{margin-top:6px}
+details.more>summary{cursor:pointer;list-style:none;display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--a);border:1px solid rgba(124,212,255,.35);border-radius:999px;padding:6px 12px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+"}
+details.more[open]>summary::after{content:"–"}
+details.more[open]>summary{margin-bottom:14px}
+.tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}}
+details.tile{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)}
+details.tile>summary{list-style:none;cursor:pointer}
+details.tile>summary::-webkit-details-marker{display:none}
+.tldr .box details.tile>summary b{font-family:inherit;text-transform:none;margin-bottom:0;display:block;font-size:clamp(24px,2.6vw,34px);font-weight:760;letter-spacing:-.02em;line-height:1.05;color:var(--ink)}
+.tldr .box details.tile>summary span{display:block;font-size:13px;color:var(--faint);margin-top:6px}
+details.tile>summary span::after{content:" · tap";color:var(--a)}
+details.tile[open]>summary span::after{content:""}
+details.tile p{font-size:14px;color:var(--dim);margin:10px 0 0}

@@ -34,7 +34,7 @@
   var els = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); }
   else {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '0px 0px 15% 0px' });
     els.forEach(function (e) { io.observe(e); });
   }
 
@@ -96,12 +96,28 @@
       while (el && el !== to) { n += (el.innerText || '').split(/\s+/).length; el = el.nextElementSibling; }
       return n;
     }
-    if (idea && work) {
-      var a = Math.max(1, Math.round(words(idea, work) / 220)), b = Math.max(1, Math.round(words(work, null) / 220));
+    if (idea && work) setTimeout(function () {
+      var x = document.body.classList.contains('x'); document.body.classList.remove('x');
+      var a = Math.max(1, Math.round(words(idea, work) / 220));
+      document.body.classList.add('x'); var b = Math.max(1, Math.round(words(work, null) / 220));
+      document.body.classList.toggle('x', x);
       [[idea, a, 'plain half'], [work, b, 'expert half']].forEach(function (t) {
         var w = t[0].querySelector('.wrap') || t[0]; var d = document.createElement('div'); d.className = 'rtime'; d.textContent = 'about ' + t[1] + ' min · ' + t[2]; w.appendChild(d);
       });
-    }
+    }, 0);
+    /* plain sections: headline, first paragraph and the picture; the rest behind "more" */
+    document.querySelectorAll('section.plain-only').forEach(function (sec) {
+      if (!sec.querySelector('h2') || sec.querySelector('details.more')) return;
+      var ps = Array.prototype.filter.call(sec.querySelectorAll('p, ul'), function (p) {
+        if (['note','care','cap','tcap'].some(function (c) { return p.classList.contains(c); })) return false;
+        return !p.closest('.card, .cards, figure, svg, details, .calc');
+      });
+      if (ps.length < 2) return;
+      var first = ps[0], d = document.createElement('details'); d.className = 'more';
+      var s = document.createElement('summary'); s.textContent = 'More'; d.appendChild(s);
+      first.parentNode.insertBefore(d, first.nextSibling);
+      ps.slice(1).forEach(function (p) { d.appendChild(p); });
+    });
     /* every section gets an address from its number label */
     document.querySelectorAll('section:not([id])').forEach(function (sec) {
       var n = sec.querySelector('.num'); if (!n) return;
