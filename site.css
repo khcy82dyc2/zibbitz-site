@@ -163,3 +163,15 @@ a.ev:hover{background:rgba(124,212,255,.12)}
 section.fold.closed>.wrap{max-height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .foldbtn{display:block;margin:14px auto 0;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer}
 .foldbtn:hover{border-color:var(--a)}
+
+/* purpose pass */
+.tldr .box .wow{grid-column:1/-1;font-size:clamp(20px,2.3vw,26px);line-height:1.35;font-weight:640;color:var(--ink);letter-spacing:-.01em;display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.tldr .box .wow small{flex:none;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--b);border:1px solid rgba(169,139,255,.4);border-radius:999px;padding:7px 11px;margin-top:4px}
+.tldr .box .row{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:860px){.tldr .box .row{grid-template-columns:1fr 1fr}.tldr .box .wow{flex-direction:column}}
+@media (max-width:520px){.tldr .box .row{grid-template-columns:1fr}}
+.tldr .box .row div b{display:block;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:8px}
+.tldr .box .row div{font-size:15px;color:var(--dim)}
+.wishbox{border-radius:22px;padding:34px;border:1px solid rgba(124,212,255,.35);background:radial-gradient(120% 140% at 100% 0%,rgba(124,212,255,.12),transparent 55%),var(--bg2)}
+.wishbox h2{margin-top:4px}
+.wishbox p{max-width:68ch}
