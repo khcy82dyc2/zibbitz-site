@@ -9,7 +9,25 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%234f7bff'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23ff6b4a' stroke-width='2' stroke-dasharray='3 2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="site.css">
 <style>
-#edge{width:100%;max-width:620px;aspect-ratio:1/1;display:block;margin:0 auto}
+header.mapHero{min-height:100vh;min-height:100svh;align-items:flex-start}
+header.mapHero #edge{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:default}
+header.mapHero .over{position:relative;z-index:2;padding-top:100px;pointer-events:none}
+header.mapHero::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,7,11,.92) 0%,rgba(6,7,11,.75) 30%,rgba(6,7,11,0) 52%)}
+@media (max-width:820px){header.mapHero::before{background:linear-gradient(180deg,rgba(6,7,11,.9) 0%,rgba(6,7,11,.7) 38%,rgba(6,7,11,0) 50%)}header.mapHero .ring{display:none}}
+header.mapHero .over h1{max-width:9ch}
+@media (min-width:821px){header.mapHero .over{max-width:none;margin:0;padding-left:6vw}}
+header.mapHero .over .lede{max-width:30ch}
+header.mapHero .ring{pointer-events:none}
+#tip{position:absolute;z-index:5;max-width:300px;background:rgba(9,11,18,.94);border:1px solid rgba(124,212,255,.45);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#tip b{display:block;font-size:16px;margin-bottom:4px}
+#tip span{display:block;color:var(--dim);margin-bottom:8px}
+#tip small{display:block;font:600 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;color:var(--dim);background:rgba(6,7,11,.7)}
+@media (max-width:760px){header.mapHero .over{padding-top:84px}header.mapHero .over h1{font-size:44px}}
+.ring{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.ring span{font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center}
+.ring b{width:12px;height:12px;border-radius:3px;display:inline-block}
+
 .mapwrap{position:relative}
 .pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;border:0;color:var(--ink);text-align:center;font-size:13px;font-weight:600;width:110px}
 .pin i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 14px currentColor}
@@ -74,78 +92,34 @@ section.band{padding:60px 0}
 
 <nav class="top"><div class="wrap">
   <a class="home" href="#top"><i></i>Dds</a>
-  <a class="l" href="#paths">The projects</a>
+  <a class="l" href="#paths">Projects</a>
+  <a class="l" href="#wisher">The big idea</a>
   <a class="l" href="#why">Why</a>
-  <a class="l" href="#edge-sec">The moving edge</a>
   <a class="l" href="#future">What I expect</a>
+  <a class="l" href="#how">How this works</a>
   <span class="sp"></span>
 </div></nav>
 
-<header class="hero" id="top">
-  <canvas id="sky" data-mode="drift" aria-hidden="true"></canvas>
-  <div class="wrap grid2" style="padding-top:90px">
-   <div>
+<header class="hero mapHero" id="top">
+  <canvas id="edge" aria-hidden="true"></canvas>
+  <div class="wrap over">
     <div class="kicker">Dds · an independent researcher</div>
     <h1>At the <em>moving edge</em>.</h1>
-    <p class="lede">I poke at the places where nobody has an answer yet, with AI models doing most of the heavy lifting, and I give away whatever turns up so anyone can build on it.</p>
-    <div class="cta">
-      <a class="btn p" href="#paths">See the projects</a>
-      <a class="btn" href="#why">Why I do this</a>
+    <p class="lede">One person and AI, opening paths where human knowledge runs out. Each glowing dot is a project: touch one.</p>
+    <div class="ring">
+      <span><b style="background:#3a56e0"></b>what we know</span>
+      <span><b style="background:repeating-linear-gradient(135deg,#ff6b4a 0 2px,#3b1d19 2px 5px)"></b>open questions</span>
+      <span><b style="background:#fff;border-radius:50%;box-shadow:0 0 8px #fff"></b>my projects</span>
     </div>
-   </div>
-   <div class="heroedge"><canvas id="edge" aria-label="A map of knowledge: a blue core of what is known, a red band of open questions around it, red dots for path-openers just outside, and pale dots inside."></canvas><div class="cap" style="text-align:center">Blue: what we know. Red: questions asked, not yet answered. Dots outside: path-openers. <a href="#edge-sec">How to read it</a></div></div>
   </div>
+  <div id="tip" role="tooltip" hidden></div>
+  <a class="scrollhint" href="#paths">all six projects ↓</a>
 </header>
 
-
-<section id="wisher" class="band"><div class="wrap reveal">
-  <div class="bigidea">
-    <div>
-      <span class="num">THE BIG IDEA</span>
-      <h2>My bet: the next job is being a wisher.</h2>
-      <p>My hunch: soon you'll describe what you want and a machine will build it. A game, a gadget, a study. Then the hard part isn't skill or money anymore; it's knowing what's worth wishing for. Everything below started as one of my wishes, said out loud to AI models.</p>
-    </div>
-    <div class="fact">
-      <b>6</b><span>projects, one independent researcher, several AI models. The records of all six run from <b>4 October</b> to <b>28 November 2026</b>: eight weeks.</span>
-      <a href="console.html">See a wish come true: a game built only by describing it →</a>
-    </div>
-  </div>
-</div></section>
-
 <section id="paths"><div class="wrap reveal">
-  <span class="num">01 · THE PROJECTS</span>
-  <h2>Six attempts to open paths, in eight weeks, placed on the map</h2>
-  <div class="grid2" style="margin-top:10px">
-    <div class="mapwrap" id="pinmap">
-      <svg viewBox="0 0 600 600" style="width:100%;display:block" aria-hidden="true">
-        <defs>
-          <pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#2a1512"/><rect width="2" height="8" fill="#ff6b4a" opacity=".55"/></pattern>
-          <radialGradient id="core"><stop offset="0" stop-color="#4f7bff"/><stop offset="1" stop-color="#2c48c9"/></radialGradient>
-        </defs>
-        <path d="M300 40 C 450 38, 565 150, 560 300 C 556 445, 450 565, 300 562 C 150 560, 40 450, 42 300 C 44 150, 150 42, 300 40Z" fill="url(#hat)"/>
-        <path d="M300 40 C 450 38, 565 150, 560 300 C 556 445, 450 565, 300 562 C 150 560, 40 450, 42 300 C 44 150, 150 42, 300 40Z" fill="none" stroke="#ff6b4a" stroke-width="2"/>
-        <path d="M300 112 C 410 110, 488 190, 486 300 C 484 408, 410 490, 300 488 C 190 486, 114 410, 116 300 C 118 190, 190 114, 300 112Z" fill="#283a8f"/>
-        <path d="M300 140 C 395 140, 460 205, 458 300 C 456 392, 392 460, 300 460 C 208 460, 142 395, 142 300 C 142 205, 205 140, 300 140Z" fill="url(#core)"/>
-        <path d="M300 112 C 410 110, 488 190, 486 300 C 484 408, 410 490, 300 488 C 190 486, 114 410, 116 300 C 118 190, 190 114, 300 112Z" fill="none" stroke="#9fb4ff" stroke-width="2"/>
-        <g font-family="ui-monospace,monospace" font-size="12" letter-spacing="1.5">
-          <text x="438" y="60" fill="#ff6b4a">QUESTION EDGE</text>
-          <text x="400" y="128" fill="#9fb4ff">ANSWER EDGE</text>
-          <text x="232" y="300" fill="#cfd8ff" opacity=".8">WHAT WE KNOW</text>
-          <text x="8" y="22" fill="#5d6479">THE UNKNOWN</text>
-        </g>
-      </svg>
-      <a class="pin q" href="vision.html" style="left:24%;top:12%"><i></i><span>Vision</span></a>
-      <a class="pin q" href="ddd.html" style="left:84%;top:26%"><i></i><span>DDD</span></a>
-      <a class="pin q" href="air.html" style="left:15%;top:72%"><i></i><span>Beings in the air</span></a>
-      <a class="pin a" href="swell.html" style="left:79%;top:66%"><i></i><span>SWELL</span></a>
-      <a class="pin a" href="toypick.html" style="left:49%;top:82%"><i></i><span>Toy-picking robot</span></a>
-      <a class="pin c" href="console.html" style="left:46%;top:40%"><i></i><span>Game console</span></a>
-    </div>
-    <div>
-      <p class="dim">Three projects sit out at the <b style="color:#ff6b4a">question edge</b>, asking things nobody has a method for yet. Two push the <b style="color:#9fb4ff">answer edge</b> a step further. One lives <b>inside the circle</b>, as a break that still makes something.</p>
-      <p class="dim">Every project page opens with a 30-second summary: the question, the result, what's actually proven, and its status. Each says how sure each claim is, and links plain claims to the evidence behind them.</p>
-    </div>
-  </div>
+  <span class="num">THE PROJECTS</span>
+  <h2>Six projects, eight weeks</h2>
+  <p class="dim" style="max-width:66ch">Three sit out at the <b style="color:#ff6b4a">question edge</b>, two push the <b style="color:#9fb4ff">answer edge</b>, and one lives <b>inside the circle</b>, as a break that still makes something.</p>
   <h3 class="zone"><span class="where q"><i></i>At the question edge</span></h3>
   <div class="row3">
     <a href="vision.html" class="pc"><div class="thumb"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#a98bff"><circle cx="30" cy="25" r="3" opacity="0.35"/><circle cx="57" cy="25" r="4" opacity="0.55"/><circle cx="84" cy="25" r="5" opacity="0.75"/><circle cx="111" cy="25" r="3" opacity="0.35"/><circle cx="138" cy="25" r="4" opacity="0.55"/><circle cx="165" cy="25" r="5" opacity="0.75"/><circle cx="192" cy="25" r="3" opacity="0.35"/><circle cx="219" cy="25" r="4" opacity="0.55"/><circle cx="246" cy="25" r="5" opacity="0.75"/><circle cx="273" cy="25" r="3" opacity="0.35"/><circle cx="36" cy="66" r="4" opacity="0.55"/><circle cx="69" cy="69" r="5" opacity="0.75"/><circle cx="84" cy="60" r="3" opacity="0.35"/><circle cx="117" cy="63" r="4" opacity="0.55"/><circle cx="150" cy="66" r="5" opacity="0.75"/><circle cx="165" cy="69" r="3" opacity="0.35"/><circle cx="198" cy="60" r="4" opacity="0.55"/><circle cx="231" cy="63" r="5" opacity="0.75"/><circle cx="246" cy="66" r="3" opacity="0.35"/><circle cx="279" cy="69" r="4" opacity="0.55"/><circle cx="54" cy="95" r="5" opacity="0.75"/><circle cx="57" cy="101" r="3" opacity="0.35"/><circle cx="96" cy="107" r="4" opacity="0.55"/><circle cx="135" cy="113" r="5" opacity="0.75"/><circle cx="138" cy="95" r="3" opacity="0.35"/><circle cx="177" cy="101" r="4" opacity="0.55"/><circle cx="216" cy="107" r="5" opacity="0.75"/><circle cx="219" cy="113" r="3" opacity="0.35"/><circle cx="258" cy="95" r="4" opacity="0.55"/><circle cx="297" cy="101" r="5" opacity="0.75"/></g></svg></div><span class="where q" style="margin:0"><i></i>Question edge</span><h3>Vision: melt the rules</h3><p class="wowp">The mind reversed one of our own changes on its own trial, and the readings showed it was right.</p><p class="tags"><span class="took">since 6 Nov</span><span class="cav">no living mind yet</span></p><span class="go">Enter →</span></a>
@@ -163,11 +137,23 @@ section.band{padding:60px 0}
   </div>
 </div></section>
 
+<section id="wisher" class="band"><div class="wrap reveal">
+  <div class="bigidea">
+    <div>
+      <span class="num">THE BIG IDEA</span>
+      <h2>My bet: the next job is being a wisher.</h2>
+      <p>My hunch: soon you'll describe what you want and a machine will build it. A game, a gadget, a study. Then the hard part isn't skill or money anymore; it's knowing what's worth wishing for. Everything below started as one of my wishes, said out loud to AI models.</p>
+    </div>
+    <div class="fact">
+      <b>6</b><span>projects, one independent researcher, several AI models. The records of all six run from <b>4 October</b> to <b>28 November 2026</b>: eight weeks.</span>
+      <a href="console.html">See a wish come true: a game built only by describing it →</a>
+    </div>
+  </div>
+</div></section>
 
-
-<section id="why"><div class="wrap grid2 reveal" style="align-items:start">
+<section id="why" class="fold"><div class="wrap grid2 reveal" style="align-items:start">
   <div>
-    <span class="num">02 · WHY</span>
+    <span class="num">WHY</span>
     <h2>My compass is surprise</h2>
     <p>Honestly, a future I can already predict bores me. The moment something looks doable, I lose interest. What gets me out of bed is a question nobody has answered yet, or better, one nobody has thought to ask.</p>
     <p>I stopped believing that a job and money are what make a life worth something. That leaves a question I don't see many people working on: <b>what makes life worth living once survival and competition are no longer the point?</b> I don't know. These projects are partly me trying to find out.</p>
@@ -179,35 +165,8 @@ section.band{padding:60px 0}
   </div>
 </div></section>
 
-<section id="edge-sec"><div class="wrap reveal" style="max-width:860px">
-  <div>
-    <span class="num">03 · THE MOVING EDGE</span>
-    <h2>A map of what we know</h2>
-    <p><b style="color:#4f7bff">Blue</b> is everything humanity has worked out. Its outline is the <b>answer edge</b>: what we can answer. Beyond it, the <b style="color:#ff6b4a">red band</b> holds questions someone has asked and nobody has answered. Its outer line is the <b>question edge</b>: what we can even think to ask.</p>
-    <p>Here's how I think about AI: it's mostly the blue itself. Everything people have written down, squeezed into one model and handed back when you ask. So you're never really ahead of it or behind it. You're standing somewhere on it.</p>
-    <p>Both edges keep moving, in fits and starts, and every answer opens new questions. Here's the bit I like: as the blue grows, its edge gets longer. Like a balloon, the bigger it is, the more surface it has. So the future has <b>more frontier, not less</b>, and more gaps behind it to fill.</p>
-    <div class="ring">
-      <span><b style="background:#4f7bff"></b>what we have worked out</span>
-      <span><b style="background:#283a8f"></b>gaps: answered, not yet lived with</span>
-      <span><b style="background:repeating-linear-gradient(135deg,#ff6b4a 0 2px,#3b1d19 2px 5px)"></b>open questions</span>
-      <span><b style="background:#ff6b4a;border-radius:50%"></b>path-openers</span>
-    </div>
-    <p class="cap">A sketch of one way the future could go, not a forecast.</p>
-  </div>
-</div></section>
-
-<section><div class="wrap reveal">
-  <span class="num">04 · THREE PLACES TO STAND</span>
-  <h2>Path-openers, gap-fillers, dwellers</h2>
-  <div class="cards">
-    <div class="card"><span class="k" style="color:#ff6b4a">Past the question edge</span><h4>Path-openers</h4><p>A few people ask what nobody has asked yet. They aren't racing the machines; they bring them the odd cases the machines can't make up from what they already know. It's thrilling and tiring out there. A place to visit, not to live.</p></div>
-    <div class="card"><span class="k" style="color:#4f7bff">Along the answer edge</span><h4>Gap-fillers</h4><p>Every advance leaves new answers nobody lives with yet. Gap-fillers build with them, test them, teach them, until they reach real people. Without them, new answers stay on paper.</p></div>
-    <div class="card"><span class="k" style="color:#9fb4ff">Inside the circle</span><h4>Dwellers</h4><p>Most people live well inside what's known, and that matters more than it sounds: real human lives are what AI learns from. Feed it only its own output and it gets bland, like a photocopy of a photocopy.</p></div>
-  </div>
-</div></section>
-
-<section id="future"><div class="wrap reveal">
-  <span class="num">05 · WHAT I EXPECT</span>
+<section id="future" class="fold"><div class="wrap reveal">
+  <span class="num">WHAT I EXPECT</span>
   <h2>Where I think this goes</h2>
   <div class="grid2" style="align-items:start">
     <div>
@@ -231,15 +190,34 @@ section.band{padding:60px 0}
   </div>
 </div></section>
 
-<section><div class="wrap grid2 reveal" style="align-items:start">
+<section id="edge-sec" class="fold"><div class="wrap reveal">
   <div>
-    <span class="num">06 · HOW THIS IS MADE</span>
-    <h2>One person, several AI models</h2>
-    <p>It's just me and several AI models. They write most of the code, the proofs, the records and the checks; I bring the questions and the taste. Each project page says plainly what works, what doesn't yet, and what's parked, and every number comes from that project's own records.</p>
+    <span class="num">HOW TO READ THE MAP</span>
+    <h2>The moving edge, explained</h2>
+    <p><b style="color:#4f7bff">Blue</b> is everything humanity has worked out. Its outline is the <b>answer edge</b>: what we can answer. Beyond it, the <b style="color:#ff6b4a">red band</b> holds questions someone has asked and nobody has answered. Its outer line is the <b>question edge</b>: what we can even think to ask.</p>
+    <p>Here's how I think about AI: it's mostly the blue itself. Everything people have written down, squeezed into one model and handed back when you ask. So you're never really ahead of it or behind it. You're standing somewhere on it.</p>
+    <p>Both edges keep moving, in fits and starts, and every answer opens new questions. Here's the bit I like: as the blue grows, its edge gets longer. Like a balloon, the bigger it is, the more surface it has. So the future has <b>more frontier, not less</b>, and more gaps behind it to fill.</p>
+    <div class="ring">
+      <span><b style="background:#4f7bff"></b>what we have worked out</span>
+      <span><b style="background:#283a8f"></b>gaps: answered, not yet lived with</span>
+      <span><b style="background:repeating-linear-gradient(135deg,#ff6b4a 0 2px,#3b1d19 2px 5px)"></b>open questions</span>
+      <span><b style="background:#ff6b4a;border-radius:50%"></b>path-openers</span>
+    </div>
+    <p class="cap">A sketch of one way the future could go, not a forecast.</p>
+    <h3>Three places to stand</h3>
+    <div class="cards">
+    <div class="card"><span class="k" style="color:#ff6b4a">Past the question edge</span><h4>Path-openers</h4><p>A few people ask what nobody has asked yet. They aren't racing the machines; they bring them the odd cases the machines can't make up from what they already know. It's thrilling and tiring out there. A place to visit, not to live.</p></div>
+    <div class="card"><span class="k" style="color:#4f7bff">Along the answer edge</span><h4>Gap-fillers</h4><p>Every advance leaves new answers nobody lives with yet. Gap-fillers build with them, test them, teach them, until they reach real people. Without them, new answers stay on paper.</p></div>
+    <div class="card"><span class="k" style="color:#9fb4ff">Inside the circle</span><h4>Dwellers</h4><p>Most people live well inside what's known, and that matters more than it sounds: real human lives are what AI learns from. Feed it only its own output and it gets bland, like a photocopy of a photocopy.</p></div>
+  
   </div>
-  <div>
-    <p class="dim" style="margin-top:48px">Nothing here is for sale, and the ideas are free to take. Where a page talks about life and death, minds or beings, it's describing a model or a search, never a claim about any real person.</p>
-  </div>
+</div></section>
+
+<section id="how"><div class="wrap reveal" style="max-width:860px">
+  <span class="num">HOW THIS SITE WORKS</span>
+  <h2>One person, several AI models, nothing independently reproduced yet</h2>
+  <p>It's just me and several AI models. They write most of the code, the proofs, the records and the checks; I bring the questions and the taste. Every number on this site comes from that project's own records, and each page keeps its caveats and evidence one click away, in the Expert view. None of it has been reproduced or reviewed by anyone outside yet.</p>
+  <p class="dim">Nothing here is for sale, and the ideas are free to take. Where a page talks about life and death, minds or beings, it's describing a model or a search, never a claim about any real person.</p>
 </div></section>
 
 <footer><div class="wrap">Dds · an independent researcher · built with AI · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
@@ -247,28 +225,56 @@ section.band{padding:60px 0}
 <script src="site.js"></script>
 <script>
 (function(){
-  /* the moving edge: a blue core with a ragged answer edge, a hatched question band, path-openers just outside */
-  var c=document.getElementById('edge'),x=c.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),S,cx,cy;
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var N=180,H=[],pins=[],dots=[];
-  for(var k=0;k<6;k++)H.push([Math.random()*2-1,Math.random()*6.28,k+2,.2+Math.random()*.5]);
-  for(var p=0;p<9;p++)pins.push({a:Math.random()*6.28,w:.1+Math.random()*.3,ph:Math.random()*6.28});
-  for(var d=0;d<120;d++)dots.push({a:Math.random()*6.28,u:Math.sqrt(Math.random())*.9,t:Math.random()*6.28});
-  function wob(th,t,amp){var v=0;for(var i=0;i<H.length;i++)v+=H[i][0]*Math.cos(H[i][2]*th+H[i][1]+H[i][3]*t)/H[i][2];return v*amp}
-  function size(){var b=c.getBoundingClientRect();c.width=b.width*dpr;c.height=b.width*dpr;x.setTransform(dpr,0,0,dpr,0,0);S=b.width/2*.9;cx=cy=b.width/2}
+  var c=document.getElementById('edge'),x=c.getContext('2d'),tip=document.getElementById('tip'),hero=c.parentNode;
+  var dpr=Math.min(2,window.devicePixelRatio||1),W,H,S,cx,cy,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N=160,Hm=[],pins=[],dots=[],t0=performance.now();
+  for(var k=0;k<6;k++)Hm.push([Math.random()*2-1,Math.random()*6.28,k+2,.15+Math.random()*.35]);
+  for(var p=0;p<7;p++)pins.push({a:Math.random()*6.28,w:.1+Math.random()*.3,ph:Math.random()*6.28});
+  for(var d=0;d<140;d++)dots.push({a:Math.random()*6.28,u:Math.sqrt(Math.random())*.92,t:Math.random()*6.28});
+  var P=[
+   {h:'vision.html',n:'Vision',z:'q',a:-1.75,took:'since 6 Nov · no living mind yet',w:'The mind reversed one of our own changes on its own trial, and the readings showed it was right.'},
+   {h:'ddd.html',n:'DDD',z:'q',a:-0.75,took:'3 days · about a speculative model',w:'AI machine-checked 704 of 709 statements in three days and never found its own limit.'},
+   {h:'air.html',n:'Beings in the air',z:'q',a:2.25,took:'3 days · nothing unexplained beyond chance',w:'The net heard a Starship launch 2,041 km away and caught Tonga in airport barometers 9,000 km away.'},
+   {h:'swell.html',n:'SWELL',z:'a',a:0.45,took:'4 days · paper design',w:'Supermarket chicken as a nanoscale ruler: each fibre read to within 0.15 to 0.18 % on synthetic gels.'},
+   {h:'toypick.html',n:'Tidy Tortoise',z:'a',a:1.55,took:'one night · simulation only',w:'Overnight, toy delivery went from 88 % to 93 % and spills from 9.2 % to 0.7 %, in simulation.'},
+   {h:'console.html',n:'Game console',z:'c',a:-1.3,took:'41 days · one device',w:'A real action game on a cheap handheld, built only by describing it to an AI.'}];
+  var col={q:'255,107,74',a:'159,180,255',c:'255,255,255'},hot=-1,pinned=-1;
+  function wob(th,t,amp){var v=0;for(var i=0;i<Hm.length;i++)v+=Hm[i][0]*Math.cos(Hm[i][2]*th+Hm[i][1]+Hm[i][3]*t)/Hm[i][2];return v*amp}
+  function size(){var b=c.getBoundingClientRect();W=b.width;H=b.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    if(W>=820){S=Math.min(W*.27,H*.38);cx=W*.7;cy=H*.53}else{S=Math.min(W*.4,H*.25);cx=W*.5;cy=H*.73}}
+  var pat=null;(function(){var h=document.createElement('canvas');h.width=h.height=8;var g=h.getContext('2d');g.fillStyle='#2a1512';g.fillRect(0,0,8,8);g.strokeStyle='rgba(255,107,74,.6)';g.lineWidth=1.5;g.beginPath();g.moveTo(-2,10);g.lineTo(10,-2);g.stroke();pat=x.createPattern(h,'repeat')})();
   function shape(r0,amp,t,ofs){x.beginPath();for(var i=0;i<=N;i++){var th=i/N*6.28,r=(r0+wob(th+ofs,t,amp))*S;var px=cx+Math.cos(th)*r,py=cy+Math.sin(th)*r;i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath()}
-  var pat=null;function hatch(){var h=document.createElement('canvas');h.width=h.height=8;var g=h.getContext('2d');g.fillStyle='#2a1512';g.fillRect(0,0,8,8);g.strokeStyle='rgba(255,107,74,.6)';g.lineWidth=1.5;g.beginPath();g.moveTo(-2,10);g.lineTo(10,-2);g.stroke();pat=x.createPattern(h,'repeat')}
-  function frame(ms){var t=ms/1000,grow=.55+.05*Math.sin(t/9);
-    x.clearRect(0,0,c.width,c.height);
-    shape(grow+.33,.12,t,1);x.fillStyle=pat;x.fill();x.strokeStyle='#ff6b4a';x.lineWidth=1.5;x.stroke();
-    shape(grow+.1,.08,t*.8,0);x.fillStyle='#283a8f';x.fill();
-    shape(grow,.08,t*.8,0);x.fillStyle='#3a56e0';x.fill();x.strokeStyle='#9fb4ff';x.lineWidth=1.5;
-    shape(grow+.1,.08,t*.8,0);x.stroke();
-    x.fillStyle='rgba(238,240,255,.7)';for(var i=0;i<dots.length;i++){var q=dots[i],r=q.u*grow*S,a=.5+.5*Math.sin(t*1.3+q.t);x.globalAlpha=.3+.5*a;x.beginPath();x.arc(cx+Math.cos(q.a)*r,cy+Math.sin(q.a)*r,1.4,0,7);x.fill()}x.globalAlpha=1;
-    for(var j=0;j<pins.length;j++){var pn=pins[j],th=pn.a+.15*Math.sin(t*pn.w+pn.ph),r=(grow+.36+wob(th+1,t,.12))*S;
-      x.fillStyle='#ff6b4a';x.strokeStyle='#06070b';x.lineWidth=2;x.beginPath();x.arc(cx+Math.cos(th)*r,cy+Math.sin(th)*r,4.5,0,7);x.fill();x.stroke();}
-    if(!reduce)requestAnimationFrame(frame)}
-  size();hatch();window.addEventListener('resize',size);if('ResizeObserver' in window)new ResizeObserver(function(){size();if(reduce)requestAnimationFrame(frame)}).observe(c);requestAnimationFrame(frame);
+  var pos=[];
+  function frame(ms){var t=(ms-t0)/1000,grow=.6+.04*Math.sin(t/11)+Math.min(.06,t/600);
+    x.clearRect(0,0,W,H);
+    var g=x.createRadialGradient(cx,cy,10,cx,cy,S*2.2);g.addColorStop(0,'rgba(79,123,255,.10)');g.addColorStop(1,'rgba(6,7,11,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    shape(grow+.32,.12,t,1);x.fillStyle=pat;x.fill();x.strokeStyle='rgba(255,107,74,.9)';x.lineWidth=1.5;x.stroke();
+    shape(grow+.09,.08,t*.8,0);x.fillStyle='#283a8f';x.fill();x.strokeStyle='rgba(159,180,255,.9)';x.stroke();
+    shape(grow,.08,t*.8,0);x.fillStyle='#3a56e0';x.fill();
+    for(var i=0;i<dots.length;i++){var q=dots[i],r=q.u*grow*S;x.globalAlpha=.25+.45*(.5+.5*Math.sin(t*1.3+q.t));x.fillStyle='#eef0ff';x.beginPath();x.arc(cx+Math.cos(q.a)*r,cy+Math.sin(q.a)*r,1.3,0,7);x.fill()}x.globalAlpha=1;
+    for(var j=0;j<pins.length;j++){var pn=pins[j],th=pn.a+.15*Math.sin(t*pn.w+pn.ph),rr=(grow+.38+wob(th+1,t,.12))*S;x.fillStyle='rgba(255,107,74,.55)';x.beginPath();x.arc(cx+Math.cos(th)*rr,cy+Math.sin(th)*rr,3,0,7);x.fill()}
+    pos=[];
+    for(var k=0;k<P.length;k++){var pr=P[k],th2=pr.a+.04*Math.sin(t*.3+k),r2;
+      if(pr.z==='q')r2=(grow+.2+wob(th2+1,t,.12))*S; else if(pr.z==='a')r2=(grow+.09+wob(th2,t*.8,.08))*S; else r2=grow*.38*S;
+      var px=cx+Math.cos(th2)*r2,py=cy+Math.sin(th2)*r2,pulse=.5+.5*Math.sin(t*2+k),big=(k===hot||k===pinned)?1.6:1;
+      pos.push([px,py]);
+      var gl=x.createRadialGradient(px,py,0,px,py,26*big);gl.addColorStop(0,'rgba(255,255,255,1)');gl.addColorStop(.18,'rgba('+col[pr.z]+',.9)');gl.addColorStop(1,'rgba('+col[pr.z]+',0)');
+      x.fillStyle=gl;x.beginPath();x.arc(px,py,(20+6*pulse)*big,0,7);x.fill();
+      x.font='600 13px system-ui,sans-serif';x.textAlign='center';x.lineWidth=4;x.strokeStyle='rgba(6,7,11,.85)';x.strokeText(pr.n,px,py+30*big);x.fillStyle='#fff';x.fillText(pr.n,px,py+30*big);
+    }
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  function near(ev){var b=c.getBoundingClientRect(),mx=ev.clientX-b.left,my=ev.clientY-b.top,best=-1,bd=34*34;
+    for(var i=0;i<pos.length;i++){var dx=pos[i][0]-mx,dy=pos[i][1]-my,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=i}}return best}
+  function show(i){if(i<0){tip.hidden=true;return}var pr=P[i],p=pos[i];
+    tip.innerHTML='<b>'+pr.n+'</b><span>'+pr.w+'</span><small>'+pr.took+'</small><a href="'+pr.h+'">Enter →</a>';
+    tip.hidden=false;var tw=tip.offsetWidth,th=tip.offsetHeight,lx=Math.min(W-tw-12,Math.max(12,p[0]-tw/2)),ly=p[1]-th-34;if(ly<70)ly=p[1]+44;tip.style.left=lx+'px';tip.style.top=ly+'px'}
+  c.addEventListener('pointermove',function(ev){if(ev.pointerType!=='mouse')return;var i=near(ev);if(i!==hot){hot=i;c.style.cursor=i<0?'default':'pointer';if(pinned<0)show(i);if(reduce)requestAnimationFrame(frame)}});
+  c.addEventListener('click',function(ev){var i=near(ev);if(i<0){pinned=-1;show(-1);return}
+    if(ev.pointerType==='mouse'||pinned===i)location.href=P[i].h;else{pinned=i;show(i);if(reduce)requestAnimationFrame(frame)}});
+  c.addEventListener('pointerleave',function(){hot=-1;if(pinned<0)show(-1)});
+  size();window.addEventListener('resize',size);if('ResizeObserver' in window)new ResizeObserver(function(){size();if(reduce)requestAnimationFrame(frame)}).observe(c);
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>

@@ -22,7 +22,8 @@
 
 <header class="hero" id="top">
   <canvas id="sky" data-mode="drift" data-hue="159,180,255" aria-hidden="true"></canvas>
-  <div class="wrap">
+  <div class="wrap herogrid">
+  <div class="herotext">
     <div class="where c"><i></i>Inside the blue circle</div>
     <div class="kicker">The game console</div>
     <h1>Say the game. <em>Play</em> the game.</h1>
@@ -31,13 +32,21 @@
       <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
       <a class="btn" href="#work">The work <small>for experts</small></a>
     </div>
-    <div class="honest"><b>●</b> One person, one device model, 41 days. The names are working titles.</div>
-  </div>
+    </div>
+  <div class="toy" id="toy"><div id="cshow" style="position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#000">
+      <img src="img/console/02_town.png" alt="The town, with a hero by the fountain." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transition:opacity .8s">
+      <img src="img/console/u13_depth25_fight.png" alt="A crowded fight at depth 25." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;opacity:0;transition:opacity .8s">
+      <img src="img/console/g_gallery.png" alt="Forty generated monsters." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;opacity:0;transition:opacity .8s">
+      <div id="cstep" style="position:absolute;left:10px;right:10px;bottom:10px;background:rgba(6,7,11,.85);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 14px/1.3 var(--mono)"></div>
+    </div>
+    <div class="tcap">Real screenshots from the game (October 2026), drawn entirely by its own code.</div>
+</div>
+</div>
 </header>
 <div class="tldr"><div class="wrap"><div class="box">
   <div class="wow"><span>A finished-feeling action game on a cheap handheld, with every line written by an AI from one person's descriptions, in 41 days.</span><small>41 days</small></div>
   <div class="row"><div><b>The question</b>Can one person who doesn't write code get the game they want, on a real device, just by describing it to an AI?</div><div><b>What's proven</b>It runs, measured, on that one device model. I haven't played the story yet, and nobody else has tried it.</div><div><b>Status</b>Playable. Names are working titles; not released.</div></div>
-  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: every line of code by an AI agent</span><span><i style="background:var(--computed)"></i>measured on the device</span><span><i style="background:var(--open)"></i>one person, one device model; not reproduced elsewhere</span></div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: every line of code by an AI agent</span><span><i style="background:var(--computed)"></i>measured on the device</span><span><i style="background:var(--open)"></i>one person, one device model; not reproduced elsewhere</span><a class="stamp-link" href="./#how">how this site works</a></div>
 </div></div></div>
 
 <div class="half plain-only" id="idea"><div class="wrap">
@@ -79,7 +88,7 @@
   </div>
 </div></section>
 
-<section class="plain-only"><div class="wrap reveal">
+<section class="plain-only fold"><div class="wrap reveal">
   <span class="num">03 · MADE BY RULES</span>
   <h2>Nothing is drawn by hand (except the font)</h2>
   <div class="shots">
@@ -89,7 +98,7 @@
   <p class="dim" style="margin-top:24px;max-width:70ch">Screenshots from 2026-10-12 to 10-15; the later work (the living server, sharper text, the story) isn't shown here.</p>
 </div></section>
 
-<section class="plain-only"><div class="wrap grid2 reveal">
+<section class="plain-only fold"><div class="wrap grid2 reveal">
   <div>
     <span class="num">04 · WHY IT'S HERE</span>
     <h2>A break that still makes something</h2>
@@ -227,6 +236,15 @@
 </div></section>
 
 <footer><div class="wrap">The game console · an independent project · page built with AI from the project's records of 2026-11-22 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script>
+(function(){
+  var box=document.getElementById('cshow'); if(!box) return;
+  var imgs=box.querySelectorAll('img'),st=document.getElementById('cstep'),i=0;
+  var steps=['1 · I say: "make me a silly action game"','2 · An AI builds it; I play','3 · I say what feels wrong; repeat for 41 days'];
+  function go(){imgs.forEach(function(m,k){m.style.opacity=k===i%imgs.length?1:0});st.textContent=steps[i%steps.length];i++}
+  go(); if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) setInterval(go,3200);
+})();
+</script>
 <script src="site.js"></script>
 </body>
 </html>

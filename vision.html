@@ -22,7 +22,8 @@
 
 <header class="hero" id="top">
   <canvas id="sky" data-mode="melt" data-hue="169,139,255" aria-hidden="true"></canvas>
-  <div class="wrap">
+  <div class="wrap herogrid">
+  <div class="herotext">
     <div class="where q"><i></i>At the question edge</div>
     <div class="kicker">Vision</div>
     <h1>Melt the <em>rules</em>.</h1>
@@ -31,13 +32,17 @@
       <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
       <a class="btn" href="#work">The work <small>for experts</small></a>
     </div>
-    <div class="honest"><b>●</b> Early and honest: no living mind yet. The seed's own design hasn't changed, and the pass marks and pay rules are still ours.</div>
-  </div>
+    </div>
+  <div class="toy" id="toy"><canvas id="vnet" width="560" height="360" aria-label="An animated network: small units in layers, some bright and awake, some dim and resting, links between them flickering as they change."></canvas>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--dim)"><span><b style="color:#c3a6ff">●</b> awake, learning</span><span><b style="color:#4a4f66">●</b> resting</span><span><b style="color:#4fe0a0">●</b> tuning its own rate</span></div>
+    <div class="tcap">An illustration of the idea, not a recording of a real life: a model's own parts, each changing how fast it learns by its own trials.</div>
+</div>
+</div>
 </header>
 <div class="tldr"><div class="wrap"><div class="box">
   <div class="wow"><span>On its own trial, the mind threw out half of a fix its makers had shipped, and the readings showed it was right.</span><small>since 6 Nov 2026</small></div>
   <div class="row"><div><b>The question</b>Can a trained AI model become something alive, one that changes its own design by its own hand and lives better for it?</div><div><b>Where it stands</b>Not there yet: every level passed so far was passed by remembering, and the model's structure hasn't changed.</div><div><b>What's proven</b>Nothing formal. Readings come from single lives or a few dice, each read by one AI reader and one AI checker.</div><div><b>Status</b>Active. The latest life ended on 2026-11-26; its read hadn't been done by 2026-11-28.</div></div>
-  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: built, run and read by AI models</span><span><i style="background:var(--computed)"></i>measured against control twins in every life</span><span><i style="background:var(--open)"></i>not independently reproduced or reviewed by a human expert</span></div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: built, run and read by AI models</span><span><i style="background:var(--computed)"></i>measured against control twins in every life</span><span><i style="background:var(--open)"></i>not independently reproduced or reviewed by a human expert</span><a class="stamp-link" href="./#how">how this site works</a></div>
 </div></div></div>
 
 <div class="half plain-only" id="idea"><div class="wrap">
@@ -74,7 +79,7 @@
   </div>
 </div></section>
 
-<section class="plain-only"><div class="wrap grid2 reveal">
+<section class="plain-only fold"><div class="wrap grid2 reveal">
   <div class="card">
     <svg class="fig" viewBox="0 0 420 250" role="img" aria-label="A seed model is cut into parts. Each part pays rent, earns when it is right, divides when rich and dies when broke.">
       <rect x="20" y="85" width="80" height="80" rx="12" fill="#7cd4ff" opacity=".2" stroke="#7cd4ff"/><text x="34" y="130" font-size="12" fill="#e9ecf4">the seed</text>
@@ -94,7 +99,7 @@
   </div>
 </div></section>
 
-<section class="plain-only" id="different"><div class="wrap reveal">
+<section class="plain-only fold" id="different"><div class="wrap reveal">
   <span class="num">03 · WHAT'S DIFFERENT</span>
   <h2>They polish a model under fixed rules. We're trying to melt the rules.</h2>
   <div class="tw"><table>
@@ -108,7 +113,7 @@
   <p class="dim" style="max-width:70ch">As far as the project could find, nobody combines all three: a pretrained model as the seed, mortal parts with their own economy, and a judge from inside the world rather than a benchmark. That's a search by one researcher with AI help, not a literature review.</p>
 </div></section>
 
-<section class="plain-only"><div class="wrap grid2 reveal">
+<section class="plain-only fold"><div class="wrap grid2 reveal">
   <div>
     <span class="num">04 · WHY "VISION"</span>
     <h2>Vision, not Ultron</h2>
@@ -123,7 +128,7 @@
   </div>
 </div></section>
 
-<section class="plain-only"><div class="wrap reveal">
+<section class="plain-only fold"><div class="wrap reveal">
   <span class="num">06 · WHERE IT STANDS</span>
   <h2>Honest progress</h2>
   <div class="cards">
@@ -261,6 +266,26 @@
 </div></section>
 
 <footer><div class="wrap">Vision · an independent research project · page built with AI from the project's own records of 2026-11-28 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script>
+(function(){
+  var c=document.getElementById('vnet'); if(!c) return; var x=c.getContext('2d');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=c.width,H=c.height,cols=6,rows=5,U=[];
+  for(var i=0;i<cols;i++)for(var j=0;j<rows;j++)U.push({x:50+i*(W-100)/(cols-1),y:40+j*(H-80)/(rows-1)+(i%2)*14,s:Math.random(),g:Math.random(),ph:Math.random()*6.28,st:Math.random()<.25?0:1,tn:0});
+  var L=[];for(var k=0;k<U.length;k++){var a=U[k];for(var m=0;m<U.length;m++){var b=U[m];if(b.x>a.x&&b.x-a.x<(W-100)/(cols-1)+2&&Math.random()<.45)L.push([k,m])}}
+  var last=0;
+  function f(ms){var t=ms/1000;
+    if(ms-last>700){last=ms;var u=U[Math.floor(Math.random()*U.length)];if(Math.random()<.5)u.st=1-u.st;else u.tn=1;}
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<L.length;i++){var a=U[L[i][0]],b=U[L[i][1]],on=a.st&&b.st;x.strokeStyle=on?'rgba(169,139,255,'+(.15+.25*(.5+.5*Math.sin(t*2+i)))+')':'rgba(74,79,102,.18)';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+    for(var k=0;k<U.length;k++){var u=U[k];u.tn=Math.max(0,u.tn-.015);var r=u.st?6+2*Math.sin(t*2+u.ph):4;
+      if(u.tn>0){x.strokeStyle='rgba(79,224,160,'+u.tn+')';x.lineWidth=2;x.beginPath();x.arc(u.x,u.y,r+6+8*(1-u.tn),0,7);x.stroke()}
+      var g=x.createRadialGradient(u.x,u.y,0,u.x,u.y,r*2.2);g.addColorStop(0,u.st?'#fff':'#4a4f66');g.addColorStop(.35,u.st?'rgba(195,166,255,.9)':'rgba(74,79,102,.8)');g.addColorStop(1,'rgba(0,0,0,0)');
+      x.fillStyle=g;x.beginPath();x.arc(u.x,u.y,r*2.2,0,7);x.fill()}
+    if(!reduce)requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+})();
+</script>
 <script src="site.js"></script>
 </body>
 </html>

@@ -22,7 +22,8 @@
 
 <header class="hero" id="top">
   <canvas id="sky" data-mode="wave" data-hue="124,212,255" aria-hidden="true"></canvas>
-  <div class="wrap">
+  <div class="wrap herogrid">
+  <div class="herotext">
     <div class="where a"><i></i>At the answer edge</div>
     <div class="kicker">SWELL</div>
     <h1>Grow the <em>sample</em>, not the microscope.</h1>
@@ -31,13 +32,17 @@
       <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
       <a class="btn" href="#work">The work <small>for experts</small></a>
     </div>
-    <div class="honest"><b>●</b> A paper design. Nothing has been built, and no real image has been taken.</div>
-  </div>
+    </div>
+  <div class="toy" id="toy"><canvas id="gel" width="560" height="300" aria-label="Muscle stripes inside a gel swelling 4.4 times; under the same blur they start merged and end clearly separate."></canvas>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span class="dim" id="gelE">1.0×</span><span class="dim" id="gelP">stripes 1.69 µm apart · blurred together</span></div>
+    <div class="tcap">A drawing of the principle, not a real image: the same cheap optics, a bigger sample. The stripes double as a ruler for how much the gel grew.</div>
+</div>
+</div>
 </header>
 <div class="tldr"><div class="wrap"><div class="box">
   <div class="wow"><span>Supermarket chicken as a nanoscale ruler: on its own synthetic gels, the design read each fibre's swelling to within 0.15 to 0.18 %.</span><small>4 days · 214 commits</small></div>
   <div class="row"><div><b>The question</b>Can a cheap expansion microscope check its own swelling, using chicken muscle fibres in the gel as rulers?</div><div><b>The hard test</b>On a surprise gel, the along-fibre ruler held, but the across-fibre ruler and the patch detector failed.</div><div><b>What's proven</b>Nothing physical. No instrument, gel or real image exists; all results are from simulation and synthetic data.</div><div><b>Status</b>Stopped on purpose as a free paper design. Its first gate hasn't been signed off.</div></div>
-  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: design, code and tests by AI models; the surprise gel too</span><span><i style="background:var(--computed)"></i>simulated and synthetic data only</span><span><i style="background:var(--open)"></i>reviewed by an AI specialist, not a human expert</span></div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: design, code and tests by AI models; the surprise gel too</span><span><i style="background:var(--computed)"></i>simulated and synthetic data only</span><span><i style="background:var(--open)"></i>reviewed by an AI specialist, not a human expert</span><a class="stamp-link" href="./#how">how this site works</a></div>
 </div></div></div>
 
 <div class="half plain-only" id="idea"><div class="wrap">
@@ -91,7 +96,7 @@
   </div>
 </div></section>
 
-<section class="plain-only"><div class="wrap reveal">
+<section class="plain-only fold"><div class="wrap reveal">
   <span class="num">03 · WHERE IT STANDS</span>
   <h2>Honest progress</h2>
   <div class="cards">
@@ -251,6 +256,27 @@
 </div></section>
 
 <footer><div class="wrap">SWELL · an independent open design (CC0) · page built with AI from the project's records of 2026-10-12 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script>
+(function(){
+  var c=document.getElementById('gel'); if(!c) return; var x=c.getContext('2d');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=c.width,H=c.height,eE=document.getElementById('gelE'),eP=document.getElementById('gelP');
+  function draw(E){
+    x.clearRect(0,0,W,H);
+    var gw=Math.min(W-30,90*E+40),gh=Math.min(H-50,60+28*E),gx=(W-gw)/2,gy=(H-gh)/2-8;
+    x.fillStyle='rgba(124,212,255,.07)';x.strokeStyle='rgba(124,212,255,.35)';x.lineWidth=1.5;x.beginPath();x.roundRect?x.roundRect(gx,gy,gw,gh,16):x.rect(gx,gy,gw,gh);x.fill();x.stroke();
+    var sp=8*E,blur=Math.max(0,9-0.0*E);x.save();x.beginPath();x.rect(gx+4,gy+4,gw-8,gh-8);x.clip();x.filter='blur(4px)';
+    x.fillStyle='rgba(124,212,255,.95)';for(var X=W/2-Math.floor(gw/2/sp)*sp;X<gx+gw;X+=sp){x.fillRect(X-1.2,gy+14,2.4,gh-28)}
+    x.restore();x.filter='none';
+    x.strokeStyle='#ffbe55';x.lineWidth=1.5;x.beginPath();x.moveTo(W/2,gy+gh+16);x.lineTo(W/2+sp,gy+gh+16);x.stroke();
+    x.fillStyle='#ffbe55';x.font='600 12px ui-monospace,monospace';x.fillText((1.69*E).toFixed(1)+' µm',W/2+sp+8,gy+gh+20);
+    eE.textContent=E.toFixed(1)+'× expansion';eP.textContent=E<2.2?'stripes 1.69 µm apart · blurred together':'stripes '+(1.69*E).toFixed(1)+' µm apart · resolved';
+  }
+  var t0=performance.now();
+  function f(ms){var t=((ms-t0)/1000)%9,E=t<1.5?1:t<6?1+3.4*(1-Math.cos(Math.PI*Math.min(1,(t-1.5)/4)))/2:t<7.5?4.4:4.4-3.4*((t-7.5)/1.5);draw(E);if(!reduce)requestAnimationFrame(f)}
+  if(reduce)draw(4.4);else requestAnimationFrame(f);
+})();
+</script>
 <script src="site.js"></script>
 </body>
 </html>

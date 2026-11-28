@@ -3,10 +3,32 @@
 
   /* plain / expert switch */
   var sp = document.getElementById('sw-plain'), sx = document.getElementById('sw-x');
-  if (sp && sx) {
-    sx.addEventListener('click', function () { document.body.classList.add('x'); sx.classList.add('on'); sp.classList.remove('on'); });
-    sp.addEventListener('click', function () { document.body.classList.remove('x'); sp.classList.add('on'); sx.classList.remove('on'); });
+  /* the expert half: every section after #work, up to the shared closing sections */
+  var work = document.getElementById('work');
+  if (work) {
+    var el = work.nextElementSibling;
+    while (el && !/^(take-part|wish)$/.test(el.id) && el.tagName !== 'FOOTER') { if (el.tagName === 'SECTION') el.classList.add('xonly'); el = el.nextElementSibling; }
+    work.classList.add('xonly');
   }
+  function view(expert) {
+    document.body.classList.toggle('x', expert);
+    if (sp && sx) { sx.classList.toggle('on', expert); sp.classList.toggle('on', !expert); }
+  }
+  window.zbView = view;
+  if (sp && sx) {
+    sx.addEventListener('click', function (e) { e.preventDefault(); view(true); document.getElementById('work').scrollIntoView(); history.replaceState(null, '', '#work'); });
+    sp.addEventListener('click', function (e) { e.preventDefault(); view(false); window.scrollTo(0, 0); history.replaceState(null, '', location.pathname); });
+  }
+  function hashView() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && (t.classList.contains('xonly') || t.closest('.xonly'))) { view(true); setTimeout(function () { t.scrollIntoView(); }, 0); }
+  }
+  hashView(); window.addEventListener('hashchange', hashView);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1));
+    if (t && (t.classList.contains('xonly') || t.closest('.xonly')) && !document.body.classList.contains('x')) view(true);
+  }, true);
 
   /* reveal on scroll */
   var els = document.querySelectorAll('.reveal');
@@ -89,7 +111,7 @@
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
     /* section list on wide screens */
     var secs = document.querySelectorAll('section[id], div.half[id]');
-    if (secs.length > 3) {
+    if (secs.length > 3 && document.getElementById('work')) {
       var toc = document.createElement('nav'); toc.id = 'toc'; toc.setAttribute('aria-label', 'Sections');
       secs.forEach(function (sec) {
         var h = sec.querySelector('h2'); if (!h) return;
@@ -109,7 +131,7 @@
       sec.classList.add('closed');
       var h = sec.querySelector('h2');
       var btn = document.createElement('button'); btn.className = 'foldbtn'; btn.type = 'button';
-      btn.textContent = 'Show the whole section' + (h ? ': ' + h.textContent : '');
+      btn.textContent = 'Open' + (h ? ': ' + h.textContent : ' this section');
       btn.setAttribute('aria-expanded', 'false');
       btn.addEventListener('click', function () { sec.classList.remove('closed'); btn.remove(); });
       sec.appendChild(btn);

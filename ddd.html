@@ -23,7 +23,8 @@
 
 <header class="hero" id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <div class="wrap">
+  <div class="wrap herogrid">
+  <div class="herotext">
     <div class="kicker">The DDD hypothesis</div>
     <h1>How many worlds does <em>Earth</em> need?</h1>
     <p class="lede">Suppose we live in a simulation, and every time we die we simply carry on in another copy of reality. How many copies would it take to keep eight billion people going?</p>
@@ -31,13 +32,18 @@
       <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
       <a class="btn" href="#work">The work <small>for experts</small></a>
     </div>
-    <div class="honest"><b>●</b> A speculative model, not a tested hypothesis. Quantum immortality is a thought experiment, not established physics or evidence of surviving death.</div>
-  </div>
+    </div>
+  <div class="toy" id="toy"><div class="tcap" style="margin:0 0 6px">Drag the population. The realities behind this box redraw to match.</div>
+    <label for="hpN"><span>People</span><b id="hpNv">8 billion</b></label>
+    <input id="hpN" type="range" min="6" max="12" step="0.01" value="9.903">
+    <div style="display:flex;align-items:baseline;gap:12px;margin-top:14px"><span class="tbig" id="hpR">12</span><span class="dim">realities in the pool</span></div>
+    <div class="tcap" id="hpS">At 0.2 % a year over 80 years. For 8 billion this numeral is a theorem; other values come from the proved formula.</div></div>
+</div>
 </header>
 <div class="tldr"><div class="wrap"><div class="box">
   <div class="wow"><span>In seven runs over three days, AI wrote and machine-checked 704 of 709 statements, Blackwell's renewal theorem among them, and the lists it built to find its own limit never found one.</span><small>3 days · 7 runs</small></div>
   <div class="row"><div><b>The question</b>If every death sent a mind on into another copy of reality, how few realities would Earth's 8 billion people need?</div><div><b>The model's answer</b>9 to 12 under its six rules and placeholder inputs; under my later rules, only an upper bound.</div><div><b>What's proven</b>Theorems about the model, resting on 17 to 20 assumptions and 5 undefined terms. Nothing shows the model is true.</div><div><b>Status</b>A speculative model, not a tested hypothesis. No prediction that could fail has met data yet.</div></div>
-  <div class="sure"><span><i style="background:var(--proved)"></i>machine-checked: the Lean theorems</span><span><i style="background:var(--assumed)"></i>AI-generated: statements, proofs, records and audits, all by one model family</span><span><i style="background:var(--open)"></i>not yet independently reproduced or reviewed by a human expert</span></div>
+  <div class="sure"><span><i style="background:var(--proved)"></i>machine-checked: the Lean theorems</span><span><i style="background:var(--assumed)"></i>AI-generated: statements, proofs, records and audits, all by one model family</span><span><i style="background:var(--open)"></i>not yet independently reproduced or reviewed by a human expert</span><a class="stamp-link" href="./#how">how this site works</a></div>
 </div></div></div>
 
 <!-- ============================ PART ONE ============================ -->
@@ -86,7 +92,7 @@
   </div>
 </div></section>
 
-<section class="plain-only"><div class="wrap grid2 reveal">
+<section class="plain-only fold"><div class="wrap grid2 reveal">
   <div>
     <span class="num">03 · MINDS AS MODELS</span>
     <h2>A mind is the part that learns and is kept</h2>
@@ -109,7 +115,7 @@
   </div>
 </div></section>
 
-<section class="plain-only"><div class="wrap reveal">
+<section class="plain-only fold"><div class="wrap reveal">
   <span class="num">04 · THE JOB</span>
   <h2>Every mind is on a project</h2>
   <div class="grid2" style="align-items:start">
@@ -125,7 +131,7 @@
   <p class="note">"Needed", "project complete", "dormant" and "reset" are words for the model's bookkeeping. They never say anything about a real person's worth or a real death, and no reading of this model makes dying safe.</p>
 </div></section>
 
-<section class="plain-only"><div class="wrap grid2 reveal">
+<section class="plain-only fold"><div class="wrap grid2 reveal">
   <div>
     <span class="num">05 · TRACES</span>
     <h2>Would we notice a jump?</h2>
@@ -169,7 +175,7 @@
   </div>
 </div></section>
 
-<section class="plain-only"><div class="wrap reveal">
+<section class="plain-only fold"><div class="wrap reveal">
   <span class="num">07 · THE WORDS</span>
   <h2>The whole picture, one card each</h2>
   <div class="cards">
@@ -188,7 +194,7 @@
   </div>
 </div></section>
 
-<section class="plain-only"><div class="wrap grid2 reveal">
+<section class="plain-only fold"><div class="wrap grid2 reveal">
   <div>
     <span class="num">08 · STRAIGHT TALK</span>
     <h2>What this is, and what it is not</h2>
@@ -482,6 +488,7 @@
   var L = 12, bodies = [], mind = {l: 5, i: 0, t: 1, from: null}, last = 0;
   function size(){ W = c.clientWidth; H = c.clientHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
   function layerY(l){ return H*0.22 + l*(H*0.62/(L-1)); }
+  window.ddL = function(n){ L = Math.max(2, Math.min(40, n)); seed(); mind.l = Math.min(mind.l, L-1); mind.from = null; };
   function seed(){ bodies = []; for (var l=0;l<L;l++){ var row=[]; for (var i=0;i<26;i++) row.push({u: Math.random(), alive: true, f: 0}); bodies.push(row);} mind.i = 13; }
   function pos(l,b){ var y = layerY(l), w = W*0.55 + l*W*0.018, x0 = W*0.62 - w/2 + (l-L/2)*W*0.008; return [x0 + b.u*w, y + Math.sin(b.u*12 + l)*4]; }
   function frame(t){
@@ -509,6 +516,19 @@
     if (!reduce) requestAnimationFrame(frame);
   }
   size(); seed(); window.addEventListener('resize', size); requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+  var s=document.getElementById('hpN'); if(!s) return;
+  var q=1-Math.pow(0.998,80);
+  function fmt(n){ if(n>=1e12) return (n/1e12).toFixed(1).replace(/\.0$/,'')+' trillion'; if(n>=1e9) return (n/1e9).toFixed(n>=1e10?0:1).replace(/\.0$/,'')+' billion'; return Math.round(n/1e6)+' million'; }
+  function go(){ var N=Math.pow(10,+s.value); if(Math.abs(N-8e9)/8e9<0.02) N=8e9;
+    var R=Math.max(1,Math.ceil(Math.log(N)/Math.log(1/q)-1e-12));
+    document.getElementById('hpNv').textContent=fmt(N); document.getElementById('hpR').textContent=R;
+    document.getElementById('hpS').textContent= N===8e9 ? 'At 0.2 % a year over 80 years. For 8 billion this numeral is a theorem; other values come from the proved formula.' : 'At 0.2 % a year over 80 years, from the proved formula (this numeral itself is computed).';
+    if(window.ddL) window.ddL(R); }
+  s.addEventListener('input',go);
 })();
 </script>
 <script src="site.js"></script>

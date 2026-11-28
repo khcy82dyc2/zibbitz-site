@@ -22,7 +22,8 @@
 
 <header class="hero" id="top">
   <canvas id="sky" data-mode="drift" data-hue="79,224,160" aria-hidden="true"></canvas>
-  <div class="wrap">
+  <div class="wrap herogrid">
+  <div class="herotext">
     <div class="where a"><i></i>At the answer edge</div>
     <div class="kicker">The toy-picking robot</div>
     <h1>The Tidy <em>Tortoise</em>.</h1>
@@ -31,13 +32,15 @@
       <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
       <a class="btn" href="#work">The work <small>for experts</small></a>
     </div>
-    <div class="honest"><b>●</b> A design study. No robot has been built yet; every result here is from simulation.</div>
-  </div>
+    </div>
+  <div class="toy" id="toy"><video id="tvid" src="img/toypick/best_run.mp4" poster="img/toypick/poster.jpg" preload="none" controls muted playsinline style="width:100%;border-radius:12px;display:block" aria-label="Simulation replay: the tortoise robot tidies 13 toys into the toy box, at 4x speed."></video>
+    <div class="tcap">The real simulation replay of the best room: 13 of 13 toys in the box, at 4× speed. It's the best room of the set, not a typical one. 13.7 MB, loads when you press play.</div></div>
+</div>
 </header>
 <div class="tldr"><div class="wrap"><div class="box">
   <div class="wow"><span>In one overnight session, a simulate-break-fix loop took the robot from 88.2 % to 93.3 % of toys delivered and cut spills from 9.2 % to 0.7 %.</span><small>one night</small></div>
   <div class="row"><div><b>The question</b>Can a cheap home robot tidy toys by swallowing them into its own shell and tipping them into the toy box?</div><div><b>Fresh rooms</b>95.9 % over the 36 rooms never used in tuning that finished; the 60-room test is incomplete.</div><div><b>What's proven</b>Nothing on hardware. No robot has been built; the camera's detector is simulated too.</div><div><b>Status</b>A design study. Printable parts and a costed parts list exist; nothing is printed yet.</div></div>
-  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: design and code by AI models</span><span><i style="background:var(--computed)"></i>simulated physics only</span><span><i style="background:var(--open)"></i>not built, reproduced or reviewed by a human expert</span></div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: design and code by AI models</span><span><i style="background:var(--computed)"></i>simulated physics only</span><span><i style="background:var(--open)"></i>not built, reproduced or reviewed by a human expert</span><a class="stamp-link" href="./#how">how this site works</a></div>
 </div></div></div>
 
 <div class="half plain-only" id="idea"><div class="wrap">
@@ -73,7 +76,7 @@
   </svg>
 </div></section>
 
-<section class="plain-only"><div class="wrap grid2 reveal">
+<section class="plain-only fold"><div class="wrap grid2 reveal">
   <div>
     <span class="num">03 · BREAK IT IN SIMULATION</span>
     <h2>Find the failure, fix the design</h2>
@@ -90,7 +93,7 @@
   </div>
 </div></section>
 
-<section class="plain-only"><div class="wrap reveal">
+<section class="plain-only fold"><div class="wrap reveal">
   <span class="num">04 · WHERE IT STANDS</span>
   <h2>Honest progress</h2>
   <div class="cards">

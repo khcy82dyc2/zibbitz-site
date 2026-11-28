@@ -175,3 +175,21 @@ section.fold.closed>.wrap{max-height:300px;overflow:hidden;-webkit-mask-image:li
 .wishbox{border-radius:22px;padding:34px;border:1px solid rgba(124,212,255,.35);background:radial-gradient(120% 140% at 100% 0%,rgba(124,212,255,.12),transparent 55%),var(--bg2)}
 .wishbox h2{margin-top:4px}
 .wishbox p{max-width:68ch}
+
+/* next-gen pass */
+body:not(.x) .xonly{display:none !important}
+body.x .plain-only{display:none !important}
+section.fold.closed>.wrap{max-height:150px}
+.tldr .sure{font-size:13px;padding-top:10px}
+.tldr .sure span{margin-right:10px}
+.stamp-link{font-size:13px;color:var(--faint);border-bottom:1px dotted var(--faint)}
+
+.herogrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.herogrid>*{min-width:0}
+@media (max-width:900px){.herogrid{grid-template-columns:1fr}}
+.toy{position:relative;border:1px solid var(--line);border-radius:20px;background:rgba(9,11,18,.82);padding:16px;backdrop-filter:blur(6px)}
+.toy canvas{width:100%;display:block;border-radius:12px}
+.toy .tcap{font-size:13px;color:var(--faint);margin-top:8px}
+.toy .tbig{font-size:46px;font-weight:760;line-height:1;letter-spacing:-.03em}
+.toy label{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin:10px 0 6px}
+.toy input[type=range]{width:100%;accent-color:#7cd4ff}
