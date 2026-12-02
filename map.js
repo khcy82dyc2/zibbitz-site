@@ -1,7 +1,7 @@
 /* The moving-edge map: every part answers a hover or a tap. The blue is what we know (its deep core, the dwellers),
    the strip just inside its edge the gaps (gap-fillers), its outline the answer edge, the red band open questions,
    its outline the question edge, the dots outside path-openers; and the project dots. Past the question edge, the hunt
-   for the unseen: each search flies out, scans and comes back known, leaving a crossed ring; one amber lead stays out. */
+   for the unseen: each search flies out, scans and comes back known, leaving a crossed ring. */
 (function(){
   var c=document.getElementById('edge'),x=c.getContext('2d'),tip=document.getElementById('tip');
   var dpr=Math.min(2,window.devicePixelRatio||1),W,H,S,cx,cy,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,8 +34,8 @@
    {n:'Things with no word yet',w:'A detector for ideas that are real but have no name. 76 candidates hunted down.',r:'0 of 76: each had a name or close neighbours',a:-.95,d:.54},
    {n:'Where yes-or-no breaks',w:'Looked for a blind spot where two-way thinking wobbles and can\'t decide.',r:'undecided: two AIs seeing differently, not the unseen',a:-.5,d:.46},
    {n:'Holes in science',w:'11,990 research summaries read for things that "cannot be accounted for", the way missing mass came before dark matter.',r:'2,168 leftovers, nearly all known kinds',a:.95,d:.5},
-   {n:'Bets on the future',w:'80 sealed predictions about what science asks or finds next.',r:'opened 2028 to 2031',a:1.45,d:.44}];
-  var LIVE={n:'A gap in our DNA',w:'Short repeated stretches of DNA break up in a way theory does not predict. Reported in 2003, never named, never tested since.',r:'under test now · no verdict',a:.3,d:.4};
+   {n:'Bets on the future',w:'80 sealed predictions about what science asks or finds next.',r:'opened 2028 to 2031',a:1.45,d:.44},
+   {n:'A gap in our DNA',w:'Short repeated stretches of DNA break up with shorter middles than a 2003 model predicted. Tested fairly, the gap is real but smaller, and known DNA slippage makes as much.',r:'known slippage: not clearly more',a:.3,d:.48}];
   var PER=4.6,cap=document.getElementById('probecap'),lastCap=-1,probePos=[];
   var col={q:'255,107,74',a:'159,180,255',c:'255,255,255'},hot=null,pinned=null;
   function wob(th,t,amp){var v=0;for(var i=0;i<Hm.length;i++)v+=Hm[i][0]*Math.cos(Hm[i][2]*th+Hm[i][1]+Hm[i][3]*t)/Hm[i][2];return v*amp}
@@ -104,19 +104,12 @@
       var on=hov||i===ai;x.strokeStyle=on?'rgba(233,236,244,.9)':'rgba(154,161,181,.45)';x.lineWidth=1.2;x.beginPath();x.arc(p[0],p[1],on?7:5,0,7);x.stroke();
       var m=on?3.6:2.6;x.beginPath();x.moveTo(p[0]-m,p[1]-m);x.lineTo(p[0]+m,p[1]+m);x.moveTo(p[0]+m,p[1]-m);x.lineTo(p[0]-m,p[1]+m);x.stroke();
     }
-    // the one lead still out there
-    var l=pAt(W<820?{a:1.02,d:LIVE.d}:LIVE,1);if(W<820)l[0]=Math.max(40,Math.min(W-40,l[0]));var pu=.5+.5*Math.sin(T*2.4),lh=h&&h.pr==='live';probePos.push(l);
-    var lg=x.createRadialGradient(l[0],l[1],0,l[0],l[1],22);lg.addColorStop(0,'rgba(255,214,102,.95)');lg.addColorStop(.3,'rgba(255,190,85,.55)');lg.addColorStop(1,'rgba(255,190,85,0)');
-    x.fillStyle=lg;x.beginPath();x.arc(l[0],l[1],(lh?24:16)+5*pu,0,7);x.fill();
-    x.strokeStyle='rgba(255,214,102,'+(.3+.5*pu)+')';x.setLineDash([2,3]);x.beginPath();x.arc(l[0],l[1],13+4*pu,0,7);x.stroke();x.setLineDash([]);
-    x.font='700 13px system-ui,sans-serif';x.fillStyle='#0b0d16';x.fillText('?',l[0],l[1]+4.5);
-    x.font='600 12px system-ui,sans-serif';x.lineWidth=4;x.strokeStyle='rgba(6,7,11,.85)';var uy=W<820?l[1]-26:l[1]+32;x.strokeText('under test',l[0],uy);x.fillStyle='#ffd666';x.fillText('under test',l[0],uy);
   }
   function what(ev){ // which part of the map is under the pointer
     var b=c.getBoundingClientRect(),mx=ev.clientX-b.left,my=ev.clientY-b.top,i,best=-1,bd=34*34,dx,dy,dd;
     for(i=0;i<pos.length;i++){dx=pos[i][0]-mx;dy=pos[i][1]-my;dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=i}}
     if(best>=0)return{p:best,x:mx,y:my};
-    for(i=0;i<probePos.length;i++){dx=probePos[i][0]-mx;dy=probePos[i][1]-my;if(dx*dx+dy*dy<18*18)return{pr:i<PR.length?i:'live',x:mx,y:my}}
+    for(i=0;i<probePos.length;i++){dx=probePos[i][0]-mx;dy=probePos[i][1]-my;if(dx*dx+dy*dy<18*18)return{pr:i,x:mx,y:my}}
     for(i=0;i<pinPos.length;i++){dx=pinPos[i][0]-mx;dy=pinPos[i][1]-my;if(dx*dx+dy*dy<16*16)return{r:'pins',x:mx,y:my}}
     var th=Math.atan2(my-cy,mx-cx),r=Math.hypot(mx-cx,my-cy),e=W<600?10:7,o={x:mx,y:my};
     if(Math.abs(r-bGap(th))<e)o.r='aedge';else if(Math.abs(r-bQ(th))<e)o.r='qedge';
@@ -127,7 +120,7 @@
     tip.textContent='';function el(t,txt){var e=document.createElement(t);e.textContent=txt;tip.appendChild(e);return e}
     var ax,ay;
     if(h.p!==undefined){var pr=P[h.p];el('b',pr.n);el('span',pr.w);el('small',pr.took);var a=el('a','Enter →');a.href=pr.h;ax=pos[h.p][0];ay=pos[h.p][1]}
-    else if(h.pr!==undefined){var o=h.pr==='live'?LIVE:PR[h.pr];el('b',o.n);el('span',o.w);el('small',(h.pr==='live'?'':'came back: ')+o.r);var a2=el('a','Looking for the Unseen →');a2.href='unseen.html';ax=h.x;ay=h.y}
+    else if(h.pr!==undefined){var o=PR[h.pr];el('b',o.n);el('span',o.w);el('small','came back: '+o.r);var a2=el('a','Looking for the Unseen →');a2.href='unseen.html';ax=h.x;ay=h.y}
     else{el('b',R[h.r][0]);el('span',R[h.r][1]);ax=h.x;ay=h.y}
     tip.hidden=false;var tw=tip.offsetWidth,th=tip.offsetHeight,lx=Math.min(W-tw-12,Math.max(12,ax-tw/2)),ly=ay-th-34;if(ly<70)ly=ay+44;tip.style.left=lx+'px';tip.style.top=ly+'px'}
   c.addEventListener('pointermove',function(ev){if(ev.pointerType!=='mouse')return;var h=what(ev);
