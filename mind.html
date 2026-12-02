@@ -172,22 +172,6 @@ nav.top .rule{font-size:11px;padding:5px 10px;letter-spacing:.06em}
   </ol>
 </div></section>
 
-<section class="plain-only"><div class="wrap grid2 reveal">
-  <div>
-    <span class="num">04 · TWO HARD CASES</span>
-    <h2>Where remote viewing and astral projection go</h2>
-    <p><b>Remote viewing</b> belongs in <a href="#board" data-box="1,2">ride · our world</a>: it gets information about this world by the mind alone, in order to use it. That's the same move as fortune-telling. On the pyramid it sits at "claimed".<br><br><b>Astral projection</b> sits in two boxes. Leaving your body and moving around this world is <a href="#board" data-box="1,2">ride · our world</a>; leaving for another plane is <a href="#board" data-box="1,3">ride · reality</a>. The experience itself is proven, since labs can switch it on. The travel is only claimed. And if you could change what you found out there, it would move down a row, into rewriting.</p>
-  </div>
-  <div class="card">
-    <svg class="fig" viewBox="0 0 400 200" role="img" aria-label="Two boxes in the ride row: ride our world holds remote viewing and out-of-body travel in this world; ride reality holds travel to other planes.">
-      <rect x="20" y="40" width="170" height="110" rx="12" fill="#0c0e15" stroke="#2a3350"/><rect x="210" y="40" width="170" height="110" rx="12" fill="#0c0e15" stroke="#2a3350"/>
-      <g font-size="13" fill="#e9ecf4" font-weight="600"><text x="34" y="64">ride · our world</text><text x="224" y="64">ride · reality</text></g>
-      <g font-size="12.5" fill="#9aa1b5"><text x="34" y="92">remote viewing</text><text x="34" y="114">out of body,</text><text x="34" y="130">around this world</text><text x="224" y="92">out of body,</text><text x="224" y="108">to another plane</text></g>
-      <g font-size="11" fill="#ff7a9c" font-family="ui-monospace,Consolas,monospace"><text x="34" y="176">CLAIMED</text><text x="224" y="176">EXPERIENCE PROVEN, TRAVEL CLAIMED</text></g>
-    </svg>
-  </div>
-</div></section>
-
 <!-- ============================ PART TWO ============================ -->
 <div class="half" id="work"><div class="wrap">
   <div class="tag">Part two</div>
@@ -288,7 +272,6 @@ function show(r,c,user){cur=[r,c];cells.forEach(function(row,i){row.forEach(func
   view.querySelectorAll('.tier.open').forEach(function(x){x.style.width='100%'});
   if(user&&window.innerWidth<960)view.scrollIntoView({behavior:'smooth',block:'start'})}
 show(2,1,false);
-document.querySelectorAll('a[data-box]').forEach(function(a){a.addEventListener('click',function(){var p=a.dataset.box.split(',');show(+p[0],+p[1],false)})});
 // hero: the mini board lights up row by row
 var mini=document.getElementById('mini'),mc=[],reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var COL={everyone:'79,224,160',many:'124,212,255',few:'169,139,255',start:'255,214,102',claimed:'255,122,156',none:'142,150,171'};
