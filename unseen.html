@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Looking for the Unseen · a hunt for what nobody has imagined yet</title>
+<meta name="description" content="Seven searches for something nobody has imagined yet, from a map of 6,551 works of imagination to holes in science's own accounts. Nothing unseen found so far; one lead in our DNA is under test.">
+<link rel="stylesheet" href="site.css">
+<style>
+.route{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.route li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:10px}
+@media (prefers-reduced-motion:no-preference){.route li{opacity:0;animation:rin .5s ease forwards;animation-delay:calc(var(--i)*.6s + .3s)}.route li.live{animation-delay:calc(var(--i)*.6s + 1s)}}
+@keyframes rin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.route li i{width:18px;height:18px;border-radius:50%;border:1.5px solid #9aa1b5;position:relative}
+.route li i::before,.route li i::after{content:'';position:absolute;left:3px;right:3px;top:7px;height:1.5px;background:#9aa1b5;transform:rotate(45deg)}
+.route li i::after{transform:rotate(-45deg)}
+.route li em{font-style:normal;color:var(--faint);font-size:12.5px;text-align:right}
+.route li.live{border-color:rgba(255,214,102,.55);background:rgba(255,214,102,.06)}
+.route li.live i{border:0;background:#ffd666;box-shadow:0 0 12px #ffd666}
+.route li.live i::before,.route li.live i::after{display:none}
+.route li.live em{color:#ffd666}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.tally b{display:block;font:700 24px/1 var(--mono)}
+.tally span{font-size:12.5px;color:var(--faint)}
+#atlas{width:100%;aspect-ratio:4/3;display:block;border-radius:14px;background:radial-gradient(60% 60% at 50% 50%,rgba(79,123,255,.08),transparent 70%),#080a10;border:1px solid var(--line);touch-action:none;cursor:grab}
+@media (max-width:700px){#atlas{aspect-ratio:1/1}}
+.abtns{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.abtns button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--dim);font:inherit;font-size:13.5px;padding:6px 12px;cursor:pointer}
+.abtns button.on{color:var(--ink);border-color:rgba(255,214,102,.6);background:rgba(255,214,102,.1)}
+#acap{font-size:14px;color:var(--dim);min-height:3em;margin:6px 0 0}
+#atip{position:absolute;pointer-events:none;background:rgba(9,11,18,.94);border:1px solid rgba(124,212,255,.45);border-radius:10px;padding:8px 10px;font-size:13px;max-width:260px;z-index:4}
+#atip small{display:block;color:var(--faint)}
+.akey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--dim);margin-top:8px}
+.akey span{display:inline-flex;align-items:center;gap:6px}.akey i{width:9px;height:9px;border-radius:50%}
+.steps{counter-reset:st;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.steps li{counter-increment:st;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px 58px;position:relative;background:var(--bg2)}
+.steps li::before{content:counter(st);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--mono);background:rgba(154,161,181,.14);color:#cfd4e2}
+.steps h4{margin:0 0 6px;font-size:16px}
+.steps .sd{margin:0;font-size:14px;color:var(--dim)}
+.steps .back{display:inline-block;margin-top:10px;font:600 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#cfd4e2;border:1px solid var(--line);border-radius:999px;padding:5px 9px}
+.steps li.live{border-color:rgba(255,214,102,.5)}
+.steps li.live::before{content:'?';background:#ffd666;color:#0b0d16}
+.steps li.live .back{color:#ffd666;border-color:rgba(255,214,102,.5)}
+.dna{width:100%;display:block}
+.bars .r{display:grid;grid-template-columns:70px 1fr 56px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.bars .tr{position:relative;height:20px;background:rgba(255,255,255,.03);border-radius:4px}
+.bars .tr .f{position:absolute;left:0;top:3px;bottom:3px;border-radius:3px;background:#7cd4ff}
+.bars .tr .one{position:absolute;top:-4px;bottom:-4px;width:2px;background:#e9ecf4}
+.bars .tr .band{position:absolute;top:0;bottom:0;background:rgba(255,214,102,.18);border-left:1px dashed #ffd666;border-right:1px dashed #ffd666}
+.bars b{font-family:var(--mono);text-align:right}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.herotext h1{font-size:clamp(38px,4.6vw,62px)}
+.stamp{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#ffd666;border:1.5px solid #ffd666;border-radius:6px;padding:5px 8px;transform:rotate(-2deg)}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="./"><i></i>Dds</a><span class="crumb">/ Looking for the Unseen</span>
+  <a class="l" href="#idea">The idea</a>
+  <a class="l" href="#the-map">The map</a>
+  <a class="l" href="#lead">The lead</a>
+  <span class="sp"></span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Expert</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" data-mode="drift" data-hue="255,214,102" aria-hidden="true"></canvas>
+  <div class="wrap herogrid">
+  <div class="herotext">
+    <div class="where q"><i></i>Past the question edge</div>
+    <div class="kicker">Looking for the Unseen</div>
+    <h1>Is there anything nobody has <em>imagined</em> yet?</h1>
+    <p class="lede">Try explaining electricity to an early human: it isn't a missing word, it's a kind of thing their world had no place for. I went looking for ideas like that, first in everything people have imagined, then where science's own sums don't add up.</p>
+    <div class="cta">
+      <a class="btn p" href="#idea">What I tried <small>for everyone</small></a>
+      <a class="btn" href="#lead">The one lead <small>a gap in our DNA</small></a>
+    </div>
+  </div>
+  <div class="toy" id="toy">
+    <ol class="route" id="route">
+      <li style="--i:0"><i></i><span>Map everything people have imagined</span><em>already imagined</em></li>
+      <li style="--i:1"><i></i><span>Write new ideas for its empty corners</span><em>0 of 24 new</em></li>
+      <li style="--i:2"><i></i><span>Look for a hidden fourth direction</span><em>none</em></li>
+      <li style="--i:3"><i></i><span>Hunt for things with no word yet</span><em>0 of 76 unseen</em></li>
+      <li style="--i:4"><i></i><span>Find where yes-or-no thinking breaks</span><em>undecided</em></li>
+      <li style="--i:5"><i></i><span>Read science for sums that don't add up</span><em>known kinds</em></li>
+      <li style="--i:6"><i></i><span>Bet on what science finds next</span><em>opens 2028–31</em></li>
+      <li style="--i:7" class="live"><i></i><span>Follow the one lead into our DNA</span><em>under test</em></li>
+    </ol>
+    <div class="tally"><div><b>7</b><span>searches came back</span></div><div><b>0</b><span>unseen found</span></div><div><b style="color:#ffd666">1</b><span>lead, no verdict</span></div></div>
+    <div class="tcap">Each search, in the order I ran it, and what it came back with.</div>
+  </div>
+  </div>
+</header>
+<div class="tldr"><div class="wrap"><div class="box">
+  <div class="wow"><span>Seven searches for something nobody has imagined yet each came back with something already known. The one lead left is a small, unnamed gap in how our DNA repeats itself, reported in 2003 and never tested since. It's under test now, with no verdict.</span><small>9 rounds</small></div>
+  <div class="tiles"><details class="tile"><summary><b>0</b><span>unseen found</span></summary><p>Every candidate turned out to be already named, already described in pieces, or a mix of known things. That's an honest zero, not a failure to look.</p></details><details class="tile"><summary><b>6,551</b><span>works mapped</span></summary><p>Stories, myths, games, religions and real events, from cave-era practice to web novels, placed in one cube. <a href="#the-map">Turn it yourself</a>.</p></details><details class="tile"><summary><b>80</b><span>sealed bets</span></summary><p>Dated predictions about what science will ask or find next, written down before the answer exists. They can be checked from 2028 to 2031.</p></details><details class="tile"><summary><b>1</b><span>lead, under test</span></summary><p>The genome test's second part is paused and its key control run crashed. Nothing has been compared like for like yet, so there is no verdict either way.</p></details></div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: placements, searches and analysis were run and written by AI models</span><span><i style="background:var(--computed)"></i>real sources: published works, research abstracts, the complete human genome</span><span><i style="background:var(--open)"></i>no human expert has checked the placements or reviewed the work</span></div>
+</div></div></div>
+
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The hunt, in plain words</h2>
+  <p>Where I looked, what came back, and the one thread still out there. "Nothing yet" is a real answer when the looking is honest.</p>
+</div></div>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">01 · THE IDEA</span>
+    <h2>If all imagination sits in one space, look at the empty parts</h2>
+    <p>It started with a hand-made cube. Every story, myth or game can be placed by three questions: what does the hero run on (their own body, ordinary life, or a machine)? How big is their world (tiny, human-sized, or cosmic)? And are there other layers of reality, below (a dream, a simulation, a world they made) or above (gods, a higher plane)?</p>
+    <p>Put enough works in the cube and some corners stay empty. Maybe that's where the unseen lives: ideas nobody has had because nobody has walked there.</p>
+    <p class="note">The first cube held about 220 works placed by hand, and 4 of its 27 corners were empty. That turned out to measure one person's memory, not human imagination: once AI placed thousands more, all four were lived in.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 420 260" role="img" aria-label="Three questions make a cube: what the hero runs on, how big their world is, and which way other layers of reality lie.">
+      <g fill="none" stroke="#2a3350"><path d="M120 70 L280 70 L280 210 L120 210 Z"/><path d="M120 70 L180 30 L340 30 L280 70"/><path d="M340 30 L340 170 L280 210"/></g>
+      <g fill="none" stroke="#1d2438" stroke-dasharray="3 3"><path d="M173 70 V210 M227 70 V210 M120 117 H280 M120 163 H280"/></g>
+      <g font-size="12" fill="#9aa1b5"><text x="120" y="232">body</text><text x="186" y="232">ordinary</text><text x="246" y="232">machine</text>
+      <text x="58" y="96">cosmic</text><text x="58" y="144">human</text><text x="58" y="192">tiny</text>
+      <text x="350" y="40">up</text><text x="350" y="104">one world</text><text x="350" y="168">down</text></g>
+      <g fill="#e9ecf4" font-size="12.5" font-weight="600"><text x="150" y="252">what the hero runs on</text><text x="8" y="60">how big the world is</text><text x="300" y="14">other layers</text></g>
+      <circle cx="200" cy="140" r="16" fill="#3a56e0" opacity=".9"/><text x="200" y="144" text-anchor="middle" font-size="11" fill="#fff">48%</text>
+      <g fill="none" stroke="#ff6b4a" stroke-dasharray="2 2"><rect x="122" y="165" width="48" height="43"/></g>
+    </svg>
+    <p class="tcap">Almost half of all works sit in the very middle: ordinary people, human-sized worlds, one reality.</p>
+  </div>
+</div></section>
+
+<section class="plain-only" id="the-map"><div class="wrap reveal">
+  <span class="num">02 · THE MAP</span>
+  <h2>6,551 works of imagination, in one cube you can turn</h2>
+  <p>Each dot is one story, myth, game, belief or real event, placed by AI. Drag to turn it; hover or tap a dot to see what it is. The buttons light up the corners the hand-made cube thought were empty.</p>
+  <div style="position:relative"><canvas id="atlas" aria-label="A rotating cube of 6,551 dots, one per work of imagination, coloured by kind: fiction, real events, myth and religion, and thought."></canvas><div id="atip" hidden></div></div>
+  <div class="abtns" id="abtns"></div>
+  <div id="acap" aria-live="polite"></div>
+  <div class="akey"><span><i style="background:#7cd4ff"></i>fiction</span><span><i style="background:#4fe0a0"></i>real events</span><span><i style="background:#ffbe55"></i>myth &amp; religion</span><span><i style="background:#a98bff"></i>thought</span></div>
+  <p class="note">Placements come from AI models recalling each work, then fact-checking each other. No person has checked them, and two independent passes disagreed by about 0.8 on a 7-point scale on average. Read it as a sketch, not a measurement.</p>
+</div></section>
+
+<section class="plain-only"><div class="wrap reveal">
+  <span class="num">03 · WHAT I TRIED</span>
+  <h2>Seven ways out past the edge, seven trips back</h2>
+  <p>Each search was built to catch something the one before it couldn't. Each one came back with something already known.</p>
+  <ol class="steps">
+    <li><h4>Map everything people have imagined</h4><div class="sd">Thousands of works from every culture and medium, from ancient practice to web novels. The empty corners filled up as soon as the net was wide enough: Yoga Vasistha visions, Daoist inner alchemy, Dostoevsky's dream voyages.</div><span class="back">came back: already imagined</span></li>
+    <li><h4>Write new ideas for the empty corners</h4><div class="sd">AI wrote 120 ideas for the thin parts of the map. The best 24 were hunted across Chinese, Japanese, Korean and Russian story sites. Every one had been done, at least in part. The questions behind them were all being asked by science already.</div><span class="back">came back: 0 new</span></li>
+    <li><h4>Look for a hidden fourth direction</h4><div class="sd">Maybe something outside the cube's three questions shapes imagination, the way time was missing from it. No hidden direction showed up, and a later outside check undid the main pattern this search thought it saw.</div><span class="back">came back: none</span></li>
+    <li><h4>Hunt for things with no word yet</h4><div class="sd">A detector: show AI only examples of something, and ask whether any word fits and whether others can recognise it from one description. Nonsense fails; known things get named. Of 76 candidates, every one already had a name, was described in pieces, or had close neighbours.</div><span class="back">came back: 0 of 76 unseen</span></li>
+    <li><h4>Find where yes-or-no thinking breaks</h4><div class="sd">People and machines think in plus and minus. A blind spot might sit where that wobbles. 16 works never settled, but it looks like two AI models covering each other's blind spots, like two eyes, not something new. A blind spot both share would leave no trace at all.</div><span class="back">came back: undecided</span></li>
+    <li><h4>Read science for sums that don't add up</h4><div class="sd">Missing mass was noticed long before anyone said "dark matter". So I read 11,990 research summaries for phrases like "cannot be accounted for", and kept 2,168 leftovers. Of 81 old ones followed over time, about half got explained, a fifth were mistakes, and about 1 in 11 turned into something new.</div><span class="back">came back: known kinds</span></li>
+    <li><h4>Bet on what science finds next</h4><div class="sd">Where will new questions appear? A simple rule ("neighbouring fields already ask it") picked the cells that later filled about three times as often as chance. 80 predictions are now sealed with dates.</div><span class="back">came back: opens 2028 to 2031</span></li>
+    <li class="live"><h4>Follow the one lead</h4><div class="sd">Where three separate pointers came close, one thing was left: a gap in how our DNA repeats itself, never named and never tested in 23 years. <a href="#lead">The lead →</a></div><span class="back">under test · no verdict</span></li>
+  </ol>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">04 · THE TURN</span>
+    <h2>Why a hunt for imagination ended up in DNA</h2>
+    <p>Every search inside what people had imagined came back with the already-said. An outside reader saw why: I was only searching what humans had already written down, so I could only find mixes of it.</p>
+    <p>Electricity was in nature long before anyone could say it. So the hunt moved from people's stories to the places where nature's own accounts don't close: a measured whole that its known parts don't add up to, flagged by several groups, then gone quiet without a name. That's the shape dark matter had before it got its name.</p>
+    <p class="note">Whether a leftover found there counts as "new imagination" is itself still open. It might just be a detail nobody modelled.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 420 220" role="img" aria-label="Of 81 old leftovers in science followed over time: 39 explained by known parts, 15 errors, 19 still open, 7 became something new, 1 not real.">
+      <g font-size="13" fill="#e9ecf4">
+        <text x="10" y="34">explained by known parts</text><rect x="190" y="22" width="195" height="16" rx="3" fill="#6aa8ff"/><text x="392" y="35" fill="#9aa1b5">39</text>
+        <text x="10" y="74">a measuring mistake</text><rect x="190" y="62" width="75" height="16" rx="3" fill="#8b90a3"/><text x="272" y="75" fill="#9aa1b5">15</text>
+        <text x="10" y="114">still open</text><rect x="190" y="102" width="95" height="16" rx="3" fill="#ff7a9c"/><text x="292" y="115" fill="#9aa1b5">19</text>
+        <text x="10" y="154">became something new</text><rect x="190" y="142" width="35" height="16" rx="3" fill="#ffd666"/><text x="232" y="155" fill="#9aa1b5">7</text>
+        <text x="10" y="194">not a real leftover</text><rect x="190" y="182" width="5" height="16" rx="2" fill="#8b90a3"/><text x="202" y="195" fill="#9aa1b5">1</text>
+      </g>
+    </svg>
+    <p class="tcap">What 81 old leftovers in physics, astronomy and chemistry turned into. Labels are one AI's guesses, mostly at low confidence.</p>
+  </div>
+</div></section>
+
+<section class="plain-only" id="lead"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">05 · THE LEAD</span>
+    <h2>A stutter in our DNA that nobody has named</h2>
+    <p>Our DNA has short stretches that repeat, like <b>ACACACAC</b>. Sometimes a stray letter breaks one into pieces. The usual theory of how these repeats grow and shrink says what lengths the pieces should have. A 2003 study found the inner pieces come out shorter than that, and long broken-up stretches are rarer than expected. Nobody named it, and nobody went back to test it.</p>
+    <p>An earlier count of my own on the complete human genome agreed: inner pieces 8 to 22% shorter. But my counting rules could have made that up. So the real test asks one question: <b>does the genome do this, or does the counting?</b> Run the same counting on made-up DNA that has no such effect and see if the "gap" still appears.</p>
+    <p class="note r">Where it stands: the first part of the test is done; the second is paused, and its key control run crashed. The first look used different rules from the earlier count, so the two can't be compared yet. There is no verdict.</p>
+  </div>
+  <div class="card">
+    <svg class="dna" viewBox="0 0 360 196" role="img" aria-label="A repeat broken into three pieces by two stray letters; the middle piece is shorter than the outer two.">
+      <g font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="700">
+        <text x="14" y="60" fill="#7cd4ff">ACACACACAC</text><text x="122" y="60" fill="#ff7a9c">T</text><text x="136" y="60" fill="#ffd666">ACACAC</text><text x="200" y="60" fill="#ff7a9c">G</text><text x="214" y="60" fill="#7cd4ff">ACACACACACAC</text>
+      </g>
+      <g stroke="#7cd4ff" stroke-width="2"><path d="M14 74 H116"/><path d="M214 74 H346"/></g><path d="M136 74 H196" stroke="#ffd666" stroke-width="2"/>
+      <g font-size="12" fill="#9aa1b5"><text x="40" y="94">outer piece</text><text x="138" y="94" fill="#ffd666">inner piece</text><text x="250" y="94">outer piece</text>
+      <text x="14" y="134">Theory: inner pieces about as long as outer ones.</text>
+      <text x="14" y="156" fill="#ffd666">Seen: inner pieces shorter. Long broken stretches rarer.</text>
+      <text x="14" y="184" fill="#e9ecf4">Test: is it the genome, or the counting?</text></g>
+    </svg>
+    <p class="tcap"><span class="stamp">no verdict</span> &nbsp;A drawing of the pattern; real stretches are counted across the whole genome.</p>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">06 · THE CATCH</span>
+    <h2>A test the AI can't fail is a test that can't find it</h2>
+    <p>Every search above asked an AI, in the end, whether something was new. And an AI always finds a way to describe it: it never says "I can't put this into words." Its strength makes the test impossible. If the unseen came along, it would get described as a mix of known things and filed away.</p>
+    <p>So I stopped asking for proof. Every case that was ever suspicious, 2,612 of them, now sits in one list for me to go through by hand. Most were never tested at all.</p>
+  </div>
+  <div class="card">
+    <div class="tally" style="grid-template-columns:repeat(2,1fr);gap:16px;margin:0">
+      <div><b>2,612</b><span>suspicious cases collected</span></div>
+      <div><b>2,004</b><span>never tested at all</span></div>
+      <div><b>167</b><span>called "known" only by an AI's words</span></div>
+      <div><b>0</b><span>new checks run on them</span></div>
+    </div>
+    <p class="tcap" style="margin-top:14px">The list proves nothing. It's for human eyes, the one kind of eye this hunt hasn't used yet.</p>
+  </div>
+</div></section>
+
+<!-- ============================ PART TWO ============================ -->
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>The work, for experts</h2>
+  <p>Nine rounds, each a station on one path: what it asked, what it found, and what a later step corrected. Recorded up to 2026-12-02.</p>
+</div></div>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">A · THE ATLAS AND ITS RUBRIC</span>
+    <ul class="tight">
+      <li>Three axes, each scored −3 to +3: what the self runs on (body − / ordinary 0 / machine +), the arena (micro − / human / cosmic +), and the other layers of reality (down −: made, dreamed, simulated or held by the home world; up +: above it). 27 boxes at band edges ±1.</li>
+      <li>Round 1: 40 segments by culture and medium, 4,837 placements (4,835 kept after fact-checking). Round 2: 17 sparse boxes hunted (435 found, 423 kept), 10 fill batches (860 works). Now 6,551 works; the centre box holds 48%.</li>
+      <li>The layers axis flipped sign in only 5 of 265 twice-placed works, but it was patched in every round: 57 strict sign flips under rubric changes, 16 more by fixes.</li>
+      <li>489 works placed independently by two or more teams: mean disagreement 0.76 (339 within 0.5, 84 at 2 or more).</li>
+    </ul>
+  </div>
+  <div>
+    <p class="note r">Placements are model recall plus model fact-checking. No human has checked them. A 1.53 M-record catalogue arrived later and is used only for densities; its tags see layers and micro scale badly.</p>
+    <table><thead><tr><th>box the hand-made cube found empty</th><th class="n">hand cube</th><th class="n">atlas now</th></tr></thead><tbody>
+      <tr><td>body × micro × down</td><td class="n">0</td><td class="n">6</td></tr>
+      <tr><td>body × micro × one reality</td><td class="n">0</td><td class="n">40</td></tr>
+      <tr><td>body × cosmic × down</td><td class="n">0</td><td class="n">8</td></tr>
+      <tr><td>ordinary × cosmic × down</td><td class="n">0</td><td class="n">27</td></tr>
+    </tbody></table>
+    <p class="dim" style="font-size:14px">Counts at band edges ±1; the hand cube used ±0.75.</p>
+  </div>
+</div></section>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">B · THE EMPTY BOXES AND A FOURTH AXIS</span>
+    <ul class="tight">
+      <li>Eight lens generators wrote 120 ideas (93 distinct after folding duplicates); the top 24 were searched in 2–3 passes on Qidian, Jinjiang, Narou, Kakuyomu, Naver and FantLab. 22 partly done, 2 already done, 0 new. The underlying questions: 12 open in science, 12 partly answered. "Empty of stories, not of questions."</li>
+      <li>Withdrawn on the way: "parent-layer stories stay short" (Jinjiang alone has over 10,000 book-transmigration titles; Narou 28,000 villainess titles).</li>
+      <li>Small boxes are mostly thin columns (machine 10%, micro 8% of works). Against independent axes, three boxes read as avoided: ordinary × micro × down, ordinary × micro × up, machine × human × up. Weighting cultures equally keeps all three avoided; per box, ordinary × micro × up holds, while the other two are weakened (by band jitter, and by reading the layers axis from inside made worlds).</li>
+      <li>The fourth-axis side branch found no hidden axis. An independent audit later overturned its three structural claims: the tilt "only where a layer has power" (−0.58 / +0.05 became −0.40 / −0.24), its replication on 1.53 M works (it re-measured our own tag dictionary), and a machine-checked "not derivable" proof (trivial).</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">C · THE UNSAYABILITY DETECTOR</span>
+    <p class="dim" style="font-size:15px">A candidate is shown only by examples. Four describers in three languages name it and rate the closest word's fit (0–10); four rebuilders get one description and must pick held-out true examples from decoys (stability). "Outside" = low fit, high stability.</p>
+    <table><thead><tr><th>calibration group</th><th class="n">n</th><th class="n">fit</th><th class="n">stability</th></tr></thead><tbody>
+      <tr><td>named concepts, examples only</td><td class="n">10</td><td class="n">9.55</td><td class="n">0.88</td></tr>
+      <tr><td>historical, pre-name examples</td><td class="n">5</td><td class="n">9.05</td><td class="n">0.89</td></tr>
+      <tr><td>obscure one-language words</td><td class="n">10</td><td class="n">7.90</td><td class="n">0.91</td></tr>
+      <tr><td>scrambled nonsense</td><td class="n">10</td><td class="n">2.85</td><td class="n">0.16</td></tr>
+      <tr><td>candidates, all routes</td><td class="n">126</td><td class="n">4.56</td><td class="n">0.78</td></tr>
+    </tbody></table>
+    <p class="dim" style="font-size:14px">Of 76 hunted: 9 already named, 53 described in pieces, 14 only neighbours found; 0 unseen. Survivors are joins across fields, not new objects (strongest: "method-seam tension", that tensions such as the neutron lifetime and H₀ split along whole-versus-part methods; its sign test was never run). Dark matter, given only pre-name examples, came back as "Missing Mass Evidence" (fit 8.25). Blind spot: 2 of 10 obscure words scored "outside", so it measures what the models lack words for, not what people lack.</p>
+  </div>
+</div></section>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">D · RESIDUES: BUDGETS THAT DON'T CLOSE</span>
+    <ul class="tight">
+      <li>A pre-registered phrase census ("cannot be accounted for", "remains unexplained", "missing heritability"…) over Europe PMC and arXiv: 11,990 abstracts, 2,168 residues, each with a verbatim quote checked against its abstract by code.</li>
+      <li>1,281 residue families, 126 with 3+ papers, at one similarity threshold; the sweep gives 877–1,588 families and 92–167 with 3+ papers.</li>
+      <li>Base rate over 81 old residues (first flagged before 2005): 39 reduced to known parts, 15 measurement or modelling error, 19 still open, 7 new entity or effect, 1 not a real residue. The partition moves with the threshold and the labels are one model's, mostly at confidence 1–2 of 3.</li>
+    </ul>
+    <p class="note r">18 of 80 extraction batches, mostly biomedical, were stopped by model safeguards, so the life sciences are thin. The "orphan" score (old, independent, quiet) put the Pioneer anomaly on top, which went quiet because it was explained. It never surfaced the candidate chosen later.</p>
+  </div>
+  <div>
+    <span class="num">E · TESTS AGAINST THE FUTURE</span>
+    <ul class="tight">
+      <li>Wikipedia open-problem lists for 11 fields, 2015 vs 2026, cut into 40 question shapes: 350 problems in 2015, 789 added since. 345 field × shape cells were empty in 2015; 50 filled by 2026 (base fill 14.5%).</li>
+      <li>Ranking empty cells by "neighbouring fields already ask it": AUC 0.708 against 0.577, the 95th percentile of shuffled rankings. Top-10 cells filled 40%, top-20 45%. Only 6 added problems copy another field's 2015 entry.</li>
+      <li>26 residue gaps followed through dated measurements: 12 hold as precision improves (24 of 26 are physics or astronomy).</li>
+      <li>Dead ends: word requests (all 26 long-asked lacks had a word somewhere; 20 were not real lacks) and audience folds (cube distance weight −0.056 against tags +0.75).</li>
+      <li>80 sealed calls, 79 distinct, checkable 2028–2031.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">F · THE CANDIDATE: INTERRUPTED MICROSATELLITES</span>
+    <ul class="tight">
+      <li>Census family 653 (Sibly et al. 2003): in interrupted AC microsatellites, internal segments are shorter than slippage theory predicts, and multi-segment arrays are too rare. No established name in any language found; no follow-up in 23 years.</li>
+      <li>Why it was picked: the strict overlap of the three pointers (a residue that holds, in a cell predicted to fill, with no name) was empty: holding was tested on physics and astronomy, the predicted cells sit in biology, neuroscience, maths and chemistry, and holding needs a name. This family is the nearest miss, and the pointers are not independent.</li>
+      <li>Round-8 recount on T2T-CHM13: internal segments 8–22% shorter (round-8 parser, raw repeats, all arrays, no block bootstrap). In the earlier trajectory test this family was "too few measurements", not holding.</li>
+      <li>The genome test: primary measure now complete repeat units (in base pairs, terminal segments get an open-end bonus of the same sign as the residue). The new code reproduces round 8 exactly under its old rules (0 mismatches). 91,129 duplicates identified (largest family 21,084 arrays); the first look predates their removal.</li>
+    </ul>
+  </div>
+  <div>
+    <p class="dim" style="font-size:15px;margin-top:0">First look (C1): internal ÷ terminal segment length, arrays of 3 segments, complete units, all arrays. Below 1 = internal shorter. Shaded: the pre-registered expected range for AC.</p>
+    <div class="bars">
+      <div class="r"><span>AC</span><div class="tr"><div class="band" style="left:56.7%;width:6.7%"></div><div class="f" style="width:63.5%"></div><div class="one" style="left:66.7%"></div></div><b>0.953</b></div>
+      <div class="r"><span>A</span><div class="tr"><div class="f" style="width:44.9%;background:#a98bff"></div><div class="one" style="left:66.7%"></div></div><b>0.674</b></div>
+      <div class="r"><span>AAAT</span><div class="tr"><div class="f" style="width:76.6%;background:#4fe0a0"></div><div class="one" style="left:66.7%"></div></div><b>1.149</b></div>
+    </div>
+    <p class="dim" style="font-size:14px">Scale 0 to 1.5; the white line is 1. AC sits just outside its expected range (0.85–0.95). Plain slippage simulations don't reproduce AC; adding clustered substitutions comes close. The sign flips across motifs.</p>
+    <p class="note r">Not a verdict. The first look changes the rule set, the array set and the unit at once, so it is not comparable with the 8–22% figure; it reads about 5%. Next on resuming: a 2 × 2 × 2 recount (parser × unit × array set) from the existing output to separate each change's share. Part A is done; part B is paused; the main control run (the replay null) crashed. The pre-registration ledger was frozen on 2026-12-01 with its outcome column empty.</p>
+  </div>
+</div></section>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">G · WHERE TWO-WAY ANSWERS BREAK</span>
+    <ul class="tight">
+      <li>A blind spot as the place where plus-and-minus thinking fails, wobbles or can't decide. Units re-asked on fresh answers in every sayable form.</li>
+      <li>Stage 2: 16 of 78 breaking units (layers 12, arena 4) got no steady answer, against 1 of 32 stable controls. Undecided by the pre-registered lines: "known kinds only" needed 80% calmed and got 79.5%; an outline needed an interval clear of 1 and its lower end was 0.91.</li>
+      <li>Stage 3: 64 more controls, 0 unsettled (1 of 96 in all); ratio 13.5 [2.6, 70.0]. The verdict stays undecided because the other clauses still fail.</li>
+      <li>Two eyes: 6 of the 16 have one model steady and the other flat (Opus steady on 3, Sonnet on 3), against 4 of 16 repaired and 1 of 47 stable units, exactly at the bar (≥ 1.5 × 4/16). 7 lean the same way in both, 1 is a clash, 2 undetermined, 0 shared wobble.</li>
+    </ul>
+  </div>
+  <div>
+    <p class="note r">Out of reach: a blind spot shared by people and models (every human source was made by two-way sorters, and reaches the question through Claude placers), and one shared by all Claude models (Haiku is one of the family). No forced-choice or many-annotator human data covers any survivor, so every survivor result is models-only.</p>
+    <span class="num" style="margin-top:28px">H · WHAT THE PROJECT CORRECTED ABOUT ITSELF</span>
+    <ul class="tight">
+      <li>"Nobody has been here yet" measured one person's memory: all four empty boxes were inhabited.</li>
+      <li>Scoring 364 made worlds from inside moves the self × layers tilt from −0.30 to −0.17: "the machine goes down" is largely our rule; "the body goes up" survives.</li>
+      <li>The cube is a lens: the data's own top three components each explain under 2% of tag variation.</li>
+      <li>An earlier "1,025 blind re-checks agreed 97–99%" has no file behind it and is dropped; so is a "93% / 83% named within a day".</li>
+      <li>Every claim lives in one ledger; a replaced row stays, marked history, pointing to what replaced it.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="wish"><div class="wrap reveal">
+  <div class="wishbox">
+    <span class="num">YOUR TURN</span>
+    <h2>Seen something that doesn't fit?</h2>
+    <p>The hunt's own catch is that an AI can always describe what it's shown. A person can still say "I can't put this into words." If you've ever met an idea, a feeling or a pattern that no word fits and no story has told, that's exactly what this is looking for. Hold on to it.</p>
+    <p><a href="air.html">Another hunt for the unexplained, in the sky →</a></p>
+  </div>
+</div></section>
+<section><div class="wrap reveal">
+  <span class="num">MORE</span>
+  <h2>The other paths</h2>
+  <div class="next">
+    <a href="./">The map <small>why, and where each project sits</small></a>
+    <a href="vision.html">Vision <small>the question edge</small></a>
+    <a href="ddd.html">DDD <small>the question edge</small></a>
+    <a href="air.html">Beings in the air <small>the question edge</small></a>
+    <a href="swell.html">SWELL <small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot <small>the answer edge</small></a>
+    <a href="console.html">The game console <small>inside the circle</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Looking for the Unseen · an independent search · page built with AI from the project's records of 2026-12-02 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script>
+(function(){ /* the atlas: 6,551 works in the cube; drag to turn, hover to name */
+  var c=document.getElementById('atlas'),x=c.getContext('2d'),tip=document.getElementById('atip'),cap=document.getElementById('acap'),bx=document.getElementById('abtns');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,dpr=Math.min(2,window.devicePixelRatio||1),W,H,D=null,P=[],yaw=-.6,pitch=.35,drag=null,hot=-1,mode=0,auto=!reduce,seen=false;
+  var KC=['124,212,255','79,224,160','255,190,85','169,139,255'];
+  function band(v){return v<-1?0:v>1?2:1}
+  var M=[{n:'Everything',t:'All 6,551 works. Almost half sit in the middle box: ordinary people, human-sized worlds, one reality.'},
+    {n:'body · tiny · down',b:[0,0,0],t:'Empty in the hand-made cube. Now: Yoga Vasistha and Markandeya visions, and a web novel with a universe inside one of the hero\'s cells.'},
+    {n:'body · tiny · one world',b:[0,0,1],t:'Empty in the hand-made cube. Now: Daoist inner alchemy, yoga, tummo: the body worked from inside.'},
+    {n:'body · cosmic · down',b:[0,2,0],t:'Empty in the hand-made cube. Now: cosmic bodies in dreamed worlds.'},
+    {n:'ordinary · cosmic · down',b:[1,2,0],t:'Empty in the hand-made cube. Now: dream voyages, from Sor Juana to Dostoevsky and Wells.'}];
+  M.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m.n;if(!i)b.className='on';b.onclick=function(){mode=i;[].forEach.call(bx.children,function(e,j){e.classList.toggle('on',j===i)});say();draw()};bx.appendChild(b)});
+  function inBox(w,b){return band(w[4])===b[0]&&band(w[5])===b[1]&&band(w[6])===b[2]}
+  function say(){var m=M[mode],n=D?(m.b?D.w.filter(function(w){return inBox(w,m.b)}).length:D.w.length):0;cap.innerHTML=(m.b?'<b>'+n+' works.</b> ':'')+m.t}
+  function size(){var b=c.getBoundingClientRect();W=b.width;H=b.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);draw()}
+  function pr(X,Y,Z){var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);var a=X*cy-Z*sy,z1=X*sy+Z*cy,b=Y*cp-z1*sp,z2=Y*sp+z1*cp,s=Math.min(W,H)/11.5,f=12/(12+z2);return[W/2+a*s*f,H/2-b*s*f,z2]}
+  // x: self (body - .. machine +), y: layers (down - .. up +) drawn up, z: arena (micro - .. cosmic +)
+  function P3(w){return pr(w[4],w[6],w[5])}
+  function line(a,b,s){var p=pr(a[0],a[1],a[2]),q=pr(b[0],b[1],b[2]);x.strokeStyle=s;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}
+  function label(t,v,col){var p=pr(v[0],v[1],v[2]);x.fillStyle=col||'#9aa1b5';x.fillText(t,p[0],p[1])}
+  function draw(){if(!W)return;x.clearRect(0,0,W,H);x.lineWidth=1;x.font='12px system-ui,sans-serif';x.textAlign='center';
+    var e=3,g=[-3,-1,1,3];
+    for(var i=0;i<4;i++)for(var j=0;j<4;j++){var st=(i%3===0&&j%3===0)?'rgba(154,161,181,.35)':'rgba(154,161,181,.08)';line([-e,g[i],g[j]],[e,g[i],g[j]],st);line([g[i],-e,g[j]],[g[i],e,g[j]],st);line([g[i],g[j],-e],[g[i],g[j],e],st)}
+    var m=M[mode];
+    if(m.b){var lo=function(k){return[-3,-1,1][k]},hi=function(k){return[-1,1,3][k]};var X0=lo(m.b[0]),X1=hi(m.b[0]),Z0=lo(m.b[1]),Z1=hi(m.b[1]),Y0=lo(m.b[2]),Y1=hi(m.b[2]),s='rgba(255,214,102,.75)';
+      [[X0,Y0,Z0,X1,Y0,Z0],[X0,Y1,Z0,X1,Y1,Z0],[X0,Y0,Z1,X1,Y0,Z1],[X0,Y1,Z1,X1,Y1,Z1],[X0,Y0,Z0,X0,Y1,Z0],[X1,Y0,Z0,X1,Y1,Z0],[X0,Y0,Z1,X0,Y1,Z1],[X1,Y0,Z1,X1,Y1,Z1],[X0,Y0,Z0,X0,Y0,Z1],[X1,Y0,Z0,X1,Y0,Z1],[X0,Y1,Z0,X0,Y1,Z1],[X1,Y1,Z0,X1,Y1,Z1]].forEach(function(q){line([q[0],q[1],q[2]],[q[3],q[4],q[5]],s)})}
+    label('body',[-3.6,-3,-3]);label('machine',[3.6,-3,-3]);label('ordinary',[0,-3.5,-3]);
+    label('tiny',[-3,-3.5,-3.3]);label('cosmic',[-3,-3.5,3.3]);
+    label('up: higher layers',[-3.2,3.4,3]);label('down: worlds within',[-3.2,-3.9,3.2]);
+    if(!D){x.fillStyle='#9aa1b5';x.fillText('Loading 6,551 works…',W/2,H/2);return}
+    P=[];for(var k=0;k<D.w.length;k++){var w=D.w[k],q=P3([0,0,0,0,w[4]+(((k*7919)%97)/97-.5)*.22,w[5]+(((k*104729)%89)/89-.5)*.22,w[6]+(((k*31)%83)/83-.5)*.22]);P.push(q)}
+    var ord=P.map(function(_,k){return k}).sort(function(a,b){return P[b][2]-P[a][2]});
+    for(var n=0;n<ord.length;n++){var k2=ord[n],w2=D.w[k2],on=!m.b||inBox(w2,m.b),pp=P[k2];
+      x.fillStyle='rgba('+KC[w2[1]]+','+(on?(m.b?.95:.55):.06)+')';x.beginPath();x.arc(pp[0],pp[1],k2===hot?4.5:(on&&m.b?2.6:1.5),0,7);x.fill()}
+  }
+  function tick(){if(auto&&!drag){yaw+=.0022;draw()}if(!reduce)requestAnimationFrame(tick)}
+  c.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY,yaw,pitch];auto=false;c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'});
+  c.addEventListener('pointerup',function(e){var moved=drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>4;drag=null;c.style.cursor='grab';if(!moved)pick(e,true)});
+  c.addEventListener('pointermove',function(e){if(drag){yaw=drag[2]+(e.clientX-drag[0])*.008;pitch=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.006));draw();return}if(e.pointerType==='mouse')pick(e,false)});
+  c.addEventListener('pointerleave',function(){if(!drag){hot=-1;tip.hidden=true;draw()}});
+  function pick(e,tap){if(!D)return;var b=c.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top,best=-1,bd=tap?196:64,m=M[mode];
+    for(var k=0;k<P.length;k++){if(m.b&&!inBox(D.w[k],m.b))continue;var dx=P[k][0]-mx,dy=P[k][1]-my,dd=dx*dx+dy*dy;if(dd<bd&&D.w[k][0]){bd=dd;best=k}}
+    hot=best;if(best<0){tip.hidden=true;draw();return}
+    var w=D.w[best],yr=w[2]==null?'':(w[2]<0?(-w[2])+' BCE':w[2]);tip.innerHTML='';var t=document.createElement('b');t.textContent=w[0];tip.appendChild(t);var s=document.createElement('small');s.textContent=[D.kinds[w[1]],w[3],yr].filter(Boolean).join(' · ');tip.appendChild(s);
+    tip.hidden=false;tip.style.left=Math.min(W-tip.offsetWidth-6,Math.max(6,P[best][0]+12))+'px';tip.style.top=Math.max(6,P[best][1]-tip.offsetHeight-10)+'px';draw()}
+  function load(){if(seen)return;seen=true;fetch('data/atlas.json').then(function(r){return r.json()}).then(function(d){D=d;say();draw()}).catch(function(){cap.textContent='The atlas could not load.'})}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)load()})},{rootMargin:'400px'}).observe(c)}else load();
+  say();size();window.addEventListener('resize',size);requestAnimationFrame(tick);
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
