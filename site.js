@@ -153,7 +153,7 @@
       sec.appendChild(btn);
     });
     document.querySelectorAll('a.ev, #toc a').forEach(function (l) {
-      l.addEventListener('click', function () { var t = document.getElementById(l.getAttribute('href').slice(1)); if (t && t.classList.contains('closed')) { t.classList.remove('closed'); var b = t.querySelector('.foldbtn'); if (b) b.remove(); } });
+      l.addEventListener('click', function () { var t = document.getElementById(l.getAttribute('href').slice(1)); if (t && t.tagName !== 'SECTION') t = t.closest('section'); if (t && t.classList.contains('closed')) { t.classList.remove('closed'); var b = t.querySelector('.foldbtn'); if (b) b.remove(); } });
     });
     /* back to the map, on project pages */
     var home = document.querySelector('nav.top a.home');

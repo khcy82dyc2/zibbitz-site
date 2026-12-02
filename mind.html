@@ -63,6 +63,7 @@ nav.top .rule{font-size:11px;padding:5px 10px;letter-spacing:.06em}
 .mini .mc{display:flex;flex-direction:column;justify-content:space-between;padding:5px 6px;font-size:10.5px;line-height:1.15;color:var(--ink)}
 .mini .mc i{font-style:normal;font:600 9.5px/1.1 var(--mono);text-transform:uppercase;position:relative;z-index:1}
 .mini .mc span{position:relative;z-index:1}
+@media (max-width:560px){.mini{grid-template-columns:40px repeat(4,1fr);gap:4px}.mini .mh{font-size:8.5px;letter-spacing:0}.mini .mc{padding:4px;aspect-ratio:1.2/1}.mini .mc span{display:none}.mini .mc i{font-size:8.5px;align-self:flex-end;margin-top:auto}}
 .mini div{aspect-ratio:1.5/1;border-radius:8px;border:1px solid var(--line);position:relative;overflow:hidden;opacity:.25;transition:opacity .6s}
 .mini div.lit{opacity:1}
 .mini div.ai::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(124,212,255,.25) 0 3px,transparent 3px 9px)}

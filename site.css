@@ -157,6 +157,8 @@ a.ev:hover{background:rgba(124,212,255,.12)}
  nav.top .crumb{display:none}
  nav.top .sp{display:none}
 }
+.switch a{white-space:nowrap}
+@media (max-width:560px){nav.top .wrap:has(.switch) a.l{display:none !important}nav.top .wrap:has(.switch) .switch{margin-left:auto}}
 .backmap{position:fixed;right:16px;bottom:16px;z-index:25;border:1px solid var(--line);background:rgba(12,14,21,.92);color:var(--ink);padding:10px 14px;border-radius:999px;font-size:14px}
 .backmap:hover{border-color:var(--a)}
 

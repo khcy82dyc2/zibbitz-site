@@ -45,7 +45,9 @@
   function bGap(th){return(G+.09+wob(th,T*.8,.08))*S}
   function bQ(th){return(G+.32+wob(th+1,T,.12))*S}
   function size(){var b=c.getBoundingClientRect();W=b.width;H=b.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-    if(W>=820){S=Math.min(W*.27,H*.38);cx=W*.7;cy=H*.53}else{S=Math.min(W*.4,H*.25);cx=W*.5;cy=H*.73}}
+    if(W>=820){S=Math.min(W*.27,H*.38);cx=W*.7;cy=H*.53}else{ /* phone: the map sits under the text, never behind it */
+      var hd=c.parentNode,ov=hd.querySelector('.over'),top=ov?ov.getBoundingClientRect().bottom-hd.getBoundingClientRect().top:H*.45;
+      S=Math.min(W*.34,150);cx=W*.5;cy=top+S*1.4;var need=Math.ceil(cy+S*1.55+70);if(Math.abs((parseFloat(hd.style.minHeight)||0)-need)>2)hd.style.minHeight=need+'px'}}
   var pat=null;(function(){var h=document.createElement('canvas');h.width=h.height=8;var g=h.getContext('2d');g.fillStyle='#2a1512';g.fillRect(0,0,8,8);g.strokeStyle='rgba(255,107,74,.6)';g.lineWidth=1.5;g.beginPath();g.moveTo(-2,10);g.lineTo(10,-2);g.stroke();pat=x.createPattern(h,'repeat')})();
   function loopPath(f,rev){for(var i=0;i<=N;i++){var j=rev?N-i:i,th=j/N*6.2832,r=f(th);i?x.lineTo(cx+Math.cos(th)*r,cy+Math.sin(th)*r):x.moveTo(cx+Math.cos(th)*r,cy+Math.sin(th)*r)}x.closePath()}
   function fillBand(inner,outer,style){x.beginPath();loopPath(outer,false);if(inner)loopPath(inner,true);x.fillStyle=style;x.fill('evenodd')}
@@ -75,7 +77,10 @@
       pos.push([px2,py2]);
       var gl=x.createRadialGradient(px2,py2,0,px2,py2,26*big);gl.addColorStop(0,'rgba(255,255,255,1)');gl.addColorStop(.18,'rgba('+col[pr.z]+',.9)');gl.addColorStop(1,'rgba('+col[pr.z]+',0)');
       x.fillStyle=gl;x.beginPath();x.arc(px2,py2,(20+6*pulse)*big,0,7);x.fill();
-      x.font='600 13px system-ui,sans-serif';x.textAlign='center';x.lineWidth=4;x.strokeStyle='rgba(6,7,11,.85)';x.strokeText(pr.n,px2,py2+30*big);x.fillStyle='#fff';x.fillText(pr.n,px2,py2+30*big);
+      var lx=px2,ly=py2+30*big,ta='center';
+      if(W<820){ /* phone: edge labels point outward so they don't collide */
+        if(pr.z!=='c'){var co=Math.cos(th2),si=Math.sin(th2);lx=px2+co*20*big;ly=py2+si*20*big+4;ta=co>.3?'left':co<-.3?'right':'center';if(si<-.7)ly-=8;if(si>.7)ly+=10}else ly=py2+24*big}
+      x.font='600 '+(W<820?12:13)+'px system-ui,sans-serif';x.textAlign=ta;x.lineWidth=4;x.strokeStyle='rgba(6,7,11,.85)';x.strokeText(pr.n,lx,ly);x.fillStyle='#fff';x.fillText(pr.n,lx,ly);
     }
     if(!reduce)requestAnimationFrame(frame);
   }
@@ -100,12 +105,12 @@
       var m=on?3.6:2.6;x.beginPath();x.moveTo(p[0]-m,p[1]-m);x.lineTo(p[0]+m,p[1]+m);x.moveTo(p[0]+m,p[1]-m);x.lineTo(p[0]-m,p[1]+m);x.stroke();
     }
     // the one lead still out there
-    var l=pAt(LIVE,1),pu=.5+.5*Math.sin(T*2.4),lh=h&&h.pr==='live';probePos.push(l);
+    var l=pAt(W<820?{a:1.02,d:LIVE.d}:LIVE,1);if(W<820)l[0]=Math.max(40,Math.min(W-40,l[0]));var pu=.5+.5*Math.sin(T*2.4),lh=h&&h.pr==='live';probePos.push(l);
     var lg=x.createRadialGradient(l[0],l[1],0,l[0],l[1],22);lg.addColorStop(0,'rgba(255,214,102,.95)');lg.addColorStop(.3,'rgba(255,190,85,.55)');lg.addColorStop(1,'rgba(255,190,85,0)');
     x.fillStyle=lg;x.beginPath();x.arc(l[0],l[1],(lh?24:16)+5*pu,0,7);x.fill();
     x.strokeStyle='rgba(255,214,102,'+(.3+.5*pu)+')';x.setLineDash([2,3]);x.beginPath();x.arc(l[0],l[1],13+4*pu,0,7);x.stroke();x.setLineDash([]);
     x.font='700 13px system-ui,sans-serif';x.fillStyle='#0b0d16';x.fillText('?',l[0],l[1]+4.5);
-    x.font='600 12px system-ui,sans-serif';x.lineWidth=4;x.strokeStyle='rgba(6,7,11,.85)';x.strokeText('under test',l[0],l[1]+32);x.fillStyle='#ffd666';x.fillText('under test',l[0],l[1]+32);
+    x.font='600 12px system-ui,sans-serif';x.lineWidth=4;x.strokeStyle='rgba(6,7,11,.85)';var uy=W<820?l[1]-26:l[1]+32;x.strokeText('under test',l[0],uy);x.fillStyle='#ffd666';x.fillText('under test',l[0],uy);
   }
   function what(ev){ // which part of the map is under the pointer
     var b=c.getBoundingClientRect(),mx=ev.clientX-b.left,my=ev.clientY-b.top,i,best=-1,bd=34*34,dx,dy,dd;
