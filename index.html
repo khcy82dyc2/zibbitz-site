@@ -78,6 +78,10 @@ a.pc .go{display:inline-block;margin-top:12px;color:var(--a);font-size:14px}
 #compass .grid2{align-items:center}
 #compassc{aspect-ratio:1/1;max-width:560px;margin:0 auto;background:radial-gradient(60% 60% at 50% 45%,rgba(79,224,160,.08),transparent 70%),#080a10}
 #ccap b{color:#4fe0a0}
+.nextdir{margin-top:26px;border-left:2px solid rgba(79,224,160,.55);padding:2px 0 2px 16px}
+.nextdir .hk{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#4fe0a0}
+.nextdir p{margin:8px 0 12px;font-size:16px;color:var(--dim);line-height:1.5;max-width:52ch}
+.nextdir .btn{padding:11px 16px}
 #ccap span,.ecap span{color:var(--ink)}
 footer{text-align:center}
 </style>
@@ -125,6 +129,11 @@ footer{text-align:center}
       <p class="line">Every floret is the whole again, smaller: made by the one above, maker of the one below, and free to grow past its maker.</p>
       <p id="ccap" class="ecap" aria-live="polite">The needle points to surprise, where nobody has an answer yet. I make things there and give them away.</p>
       <div id="levels" class="chips"><button type="button">Creator</button><button type="button">People</button><button type="button">Machines</button><button type="button">New life</button></div>
+      <div class="nextdir">
+        <span class="hk">Where the needle turns next</span>
+        <p>Inward, to the mind itself. I don't know yet what we can do better than AI, so my next project digs into what a human brain can do on its own, with no tools and no other people. The sea is wide; this map is how I find my way across it.</p>
+        <a class="btn" href="mind.html"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><g fill="none" stroke="#4fe0a0" stroke-opacity=".7"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="8" y="1" width="6" height="6" rx="1"/><rect x="15" y="1" width="6" height="6" rx="1"/><rect x="22" y="1" width="5" height="6" rx="1"/><rect x="1" y="8" width="6" height="6" rx="1"/><rect x="8" y="8" width="6" height="6" rx="1"/><rect x="15" y="8" width="6" height="6" rx="1"/><rect x="22" y="8" width="5" height="6" rx="1"/><rect x="1" y="16" width="6" height="5" rx="1"/><rect x="8" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><rect x="22" y="16" width="5" height="5" rx="1"/><rect x="1" y="22" width="6" height="5" rx="1"/><rect x="8" y="22" width="6" height="5" rx="1"/><rect x="15" y="22" width="6" height="5" rx="1"/><rect x="22" y="22" width="5" height="5" rx="1"/></g><path d="M0 15 H28" stroke="#ffd666" stroke-dasharray="2 1.5"/></svg>The mind ladder → <small>what a mind can do alone, in 16 boxes</small></a>
+      </div>
     </div>
     <canvas id="compassc" role="img" aria-label="A broccoli made of florets, each a smaller copy of the whole, in four levels: creator, people, machines, and the new life we make. Around it a compass ring; its needle points to a spark marked surprise, which keeps moving."></canvas>
   </div>

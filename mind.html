@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The mind ladder · what can a human mind do on its own?</title>
+<meta name="description" content="A 4 × 4 map of what a human mind can do by itself, with no tools and no other people: read, ride, rewrite and create, across machines, people, our world and reality's rules. Every box runs from common sense to imagination only.">
+<link rel="stylesheet" href="site.css">
+<style>
+.rule{display:inline-flex;align-items:center;gap:10px;font:600 12.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#4fe0a0;border:1px solid rgba(79,224,160,.45);background:rgba(79,224,160,.07);border-radius:999px;padding:8px 14px}
+.rule i{width:8px;height:8px;border-radius:50%;background:#4fe0a0;box-shadow:0 0 10px #4fe0a0;flex:none}
+nav.top .rule{font-size:11px;padding:5px 10px;letter-spacing:.06em}
+@media (max-width:900px){nav.top .rule{display:none}}
+/* the board */
+.boardwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start;margin-top:22px}
+@media (max-width:960px){.boardwrap{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:92px repeat(4,minmax(0,1fr));gap:6px;position:relative}
+.board .ch,.board .rh{font-size:13px;color:var(--dim);line-height:1.25}
+.board .ch{text-align:center;padding:0 2px 6px}
+.board .ch b,.board .rh b{display:block;color:var(--ink);font-size:15px}
+.herotext h1{font-size:clamp(38px,4.6vw,62px)}
+.board .rh{display:flex;flex-direction:column;justify-content:center;padding-right:4px}
+.cell{position:relative;min-height:92px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink);font:inherit;text-align:left;padding:9px 10px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cell:hover{border-color:rgba(124,212,255,.6)}
+.cell.on{border-color:#ffd666;box-shadow:0 0 0 1px #ffd666,0 0 24px rgba(255,214,102,.2)}
+.cell .nm{font-size:13.5px;font-weight:650;line-height:1.2;position:relative;z-index:1}
+.cell .who{font:600 10.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;position:relative;z-index:1}
+.cell.ai::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(124,212,255,.13) 0 3px,transparent 3px 10px);pointer-events:none}
+.cell .tri{position:absolute;right:7px;top:8px;width:18px;height:15px;opacity:.7}
+@media (max-width:600px){.cell .tri{display:none}.board{grid-template-columns:64px repeat(4,minmax(0,1fr));gap:4px}.cell{min-height:78px;padding:7px 6px}.cell .nm{font-size:12px}.cell .who{font-size:9px}.board .ch b,.board .rh b{font-size:13px}.board .ch,.board .rh{font-size:10.5px}}
+.w-everyone{color:#4fe0a0}.w-many{color:#7cd4ff}.w-few{color:#a98bff}.w-start{color:#ffd666}.w-claimed{color:#ff7a9c}.w-none{color:#8e96ab}
+.bline{grid-column:2/-1;position:relative;height:0;border-top:2px dashed #ffd666;margin:4px 0}
+.bline span{position:absolute;right:0;top:-11px;transform:translateY(-100%);font:600 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ffd666;background:var(--bg);padding:0 0 0 8px}
+.lineL{font:600 10px/1.2 var(--mono);color:#ffd666;text-transform:uppercase;letter-spacing:.05em;align-self:center}
+.bkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--dim);margin-top:12px}
+.bkey span{display:inline-flex;align-items:center;gap:6px}
+.bkey i{width:14px;height:10px;border-radius:2px;display:inline-block}
+/* the box view */
+.bview{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.008));position:sticky;top:76px}
+@media (max-width:960px){.bview{position:static}}
+.bview h3{margin:2px 0 4px;font-size:24px}
+.bview .dfn{color:var(--ink);font-size:15.5px;margin:10px 0 0}
+.bview .dfn small,.bview .far small{display:block;font:600 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.bview .far{color:var(--dim);font-size:15px;margin:12px 0 14px}
+.pyr{display:grid;gap:5px}
+.tier{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;margin:0 auto;border-radius:8px;padding:8px 12px;width:100%;transition:width .35s ease,background .2s}
+.tier b{display:block;font:600 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tier .tx{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--ink);display:none}
+.tier.open .tx{display:block}
+.tier:not(.open){text-align:center}
+.t3{background:rgba(169,139,255,.13)}.t3 b{color:#a98bff}
+.t2{background:rgba(255,122,156,.12)}.t2 b{color:#ff7a9c}
+.t1{background:rgba(124,212,255,.12)}.t1 b{color:#7cd4ff}
+.t0{background:rgba(79,224,160,.12)}.t0 b{color:#4fe0a0}
+.edge{display:flex;align-items:center;gap:8px;font:600 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#ffd666;margin:1px 0}
+.edge::before,.edge::after{content:'';flex:1;border-top:1.5px dashed rgba(255,214,102,.7)}
+.pyrcap{font-size:12.5px;color:var(--faint);margin-top:10px}
+/* hero mini board */
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mini div{aspect-ratio:1.5/1;border-radius:8px;border:1px solid var(--line);position:relative;overflow:hidden;opacity:.25;transition:opacity .6s}
+.mini div.lit{opacity:1}
+.mini div.ai::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(124,212,255,.25) 0 3px,transparent 3px 9px)}
+.mini .sep{grid-column:1/-1;aspect-ratio:auto;height:0;border:0;border-top:2px dashed #ffd666;opacity:1;margin:2px 0}
+.says{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.says li{counter-increment:s;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px 58px;position:relative;background:var(--bg2)}
+.says li::before{content:counter(s);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--mono);background:rgba(255,214,102,.14);color:#ffd666}
+.says h4{margin:0 0 6px;font-size:16px}
+.says .sd{margin:0;font-size:14px;color:var(--dim)}
+.full{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:16px}
+@media (max-width:520px){.full{grid-template-columns:1fr}}
+.full article{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg2)}
+.full h4{margin:0 0 2px;font-size:17px}
+.full dl{margin:8px 0 0;font-size:14.5px}
+.full dt{font:600 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:10px}
+.full dd{margin:3px 0 0;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="./"><i></i>Dds</a><span class="crumb">/ The mind ladder</span>
+  <a class="l" href="#board">The board</a>
+  <a class="l" href="#says">What it says</a>
+  <span class="sp"></span>
+  <span class="rule"><i></i>Mind alone</span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Every box</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" data-mode="drift" data-hue="79,224,160" aria-hidden="true"></canvas>
+  <div class="wrap herogrid">
+  <div class="herotext">
+    <div class="where q"><i></i>A new direction</div>
+    <div class="kicker">The mind ladder</div>
+    <h1>What can a human mind do <em>on its own</em>?</h1>
+    <p class="lede">I don't know yet what we can do that AI can't. So I drew a map of what a mind might do, read literally rather than as a metaphor: four things it can work on, four ways to work on them, and in every box, how far it has really gone.</p>
+    <p style="margin:18px 0 22px"><span class="rule"><i></i>The rule: the mind alone. No tools, no other people.</span></p>
+    <div class="cta">
+      <a class="btn p" href="#board">Explore the board <small>16 boxes</small></a>
+      <a class="btn" href="#says">What it says <small>six readings</small></a>
+    </div>
+  </div>
+  <div class="toy">
+    <div class="mini" id="mini" aria-label="A small 4 by 4 board. Five boxes in the top two rows are hatched: AI hands those to everyone. A dashed line runs between the second and third rows."></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center">
+      <div><div style="font:700 24px/1 var(--mono);color:#7cd4ff">5</div><div class="tcap" style="margin:4px 0 0">boxes AI now hands to everyone</div></div>
+      <div><div style="font:700 24px/1 var(--mono);color:#ff7a9c">3</div><div class="tcap" style="margin:4px 0 0">boxes only claimed</div></div>
+      <div><div style="font:700 24px/1 var(--mono);color:#8e96ab">3</div><div class="tcap" style="margin:4px 0 0">boxes nobody has reached</div></div>
+    </div>
+    <div class="tcap">Below the dashed line, a mind needs rewiring before it can even start.</div>
+  </div>
+  </div>
+</header>
+<div class="tldr"><div class="wrap"><div class="box">
+  <div class="wow"><span>"Clever" used to mean reading the world: how machines, people, the weather and physics work. AI now hands that to everyone. What's left for a human mind lies further down the board, and the first step is rewiring your own brain.</span><small>a map, not a finding</small></div>
+  <div class="tiles"><details class="tile"><summary><b>16</b><span>boxes</span></summary><p>Four things a mind can work on (machines, people, our world, reality's rules) times four ways to work on them (read, ride, rewrite, create).</p></details><details class="tile"><summary><b>4</b><span>steps in every box</span></summary><p>From the base up: common sense, proven but rare, claimed, and imagination only.</p></details><details class="tile"><summary><b>1</b><span>line</span></summary><p>It runs between riding and rewriting. Below it, a mind needs senses or reflexes it doesn't have yet.</p></details><details class="tile"><summary><b>0</b><span>tools allowed</span></summary><p>Only what a mind does by itself counts: no tools and no other people. Every box depends on this rule.</p></details></div>
+  <div class="sure"><span><i style="background:var(--proved)"></i>the board and its definitions are mine</span><span><i style="background:var(--assumed)"></i>the examples were gathered with AI from published reports, films, books and myths</span><span><i style="background:var(--open)"></i>a map for finding my way, not a result: nothing here has been tested</span></div>
+</div></div></div>
+
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The board, in plain words</h2>
+  <p>Tap any box to open it. Inside every box is a small pyramid, from what everyone can do up to what exists only in stories.</p>
+</div></div>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">01 · HOW TO READ IT</span>
+    <h2>Four things to work on, four ways to work on them</h2>
+    <p>Across the top: <b>machines</b> (anything humans made), <b>people</b>, <b>our world</b> (everything inside our reality: the weather, the Earth, the stars) and <b>reality's rules</b> (physics, whoever or whatever made it, other realities).<br><br>Down the side, each step containing the ones above it: <b>read</b> (understand the pattern), <b>ride</b> (use the pattern for your own ends), <b>rewrite</b> (change the thing's structure directly) and <b>create</b> (make a new kind of thing).</p>
+    <p class="note g">One rule holds the whole board up: it counts only what a mind does by itself. No tools, no other people. A dam can stop a river; that doesn't put "stop the river" in a box. Where the examples below mention tools, they're there to show how far tools have got without the mind.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 400 250" role="img" aria-label="A pyramid in four steps: common sense at the base, then proven but rare, then claimed, then imagination only at the tip. A dashed line between proven and claimed is marked as the live edge.">
+      <polygon points="200,18 250,78 150,78" fill="rgba(169,139,255,.25)"/><polygon points="150,82 250,82 290,136 110,136" fill="rgba(255,122,156,.22)"/>
+      <polygon points="108,146 292,146 332,196 68,196" fill="rgba(124,212,255,.2)"/><polygon points="66,200 334,200 374,246 26,246" fill="rgba(79,224,160,.2)"/>
+      <path d="M40 141 H360" stroke="#ffd666" stroke-dasharray="5 4" stroke-width="1.6"/>
+      <g font-size="13" text-anchor="middle" fill="#e9ecf4"><text x="200" y="66">imagination</text><text x="200" y="114">claimed</text><text x="200" y="176">proven, but rare</text><text x="200" y="228">common sense</text></g>
+      <text x="364" y="136" font-size="11" text-anchor="end" fill="#ffd666">the live edge</text>
+    </svg>
+    <p class="tcap">Inside every box. Things move across the live edge when someone finds a way to test them.</p>
+  </div>
+</div></section>
+
+<section class="plain-only" id="board"><div class="wrap reveal">
+  <span class="num">02 · THE BOARD</span>
+  <h2>The whole board</h2>
+  <div class="boardwrap">
+    <div>
+      <div class="board" id="grid" role="grid" aria-label="The mind ladder: 4 rows by 4 columns"></div>
+      <div class="bkey">
+        <span><i style="background:repeating-linear-gradient(135deg,rgba(124,212,255,.5) 0 2px,transparent 2px 5px);border:1px solid var(--line)"></i>AI now hands this to everyone</span>
+        <span><i style="border-top:2px dashed #ffd666;height:0;width:18px"></i>below it, a rewired brain</span>
+      </div>
+      <div class="bkey" style="margin-top:6px">Who can do it today: <span class="w-everyone">everyone</span><span class="w-many">many</span><span class="w-few">few</span><span class="w-start">just starting</span><span class="w-claimed">claimed only</span><span class="w-none">nobody yet</span></div>
+    </div>
+    <div class="bview" id="view" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="plain-only" id="says"><div class="wrap reveal">
+  <span class="num">03 · WHAT THE BOARD SAYS</span>
+  <h2>Six things the board tells me</h2>
+  <ol class="says">
+    <li><h4>"Clever" is the top row</h4><div class="sd">AI gives everyone the manual for machines, the personality chart for people, the weather and stars for our world and the physics for reality. Once reading the world is no longer rare, the old word "clever" sinks with it.</div></li>
+    <li><h4>Rewiring your own brain is the ticket</h4><div class="sd">Every box below the line needs a sense or a reflex you don't have yet, and you can't ride a pattern you can't perceive. So the climb starts with rewriting people, aimed at yourself.</div></li>
+    <li><h4>Every box has a live edge</h4><div class="sd">The edge runs between "proven, but rare" and "claimed". Things cross it when someone finds a test: stones falling from the sky, hypnosis and lucid dreaming were all only claims once. Towards the bottom right the boxes grow top-heavy: reading machines is nearly all base, creating a reality nearly all tip.</div></li>
+    <li><h4>Tools got there first</h4><div class="sd">I said rewriting our world would mean stopping the rain, summoning a meteor, causing an earthquake. Tools already have a first version of all three: nudging rain, shaking the ground, moving a rock in space. By the mind alone, that step is still empty. The same gap shows when creating a world or creating people.</div></li>
+    <li><h4>Our world moves things; reality's rules move the rules</h4><div class="sd">Rewriting our world stops the rain; rewriting reality changes what rain is. Creating a world makes a planet; creating a reality makes the physics that planets obey.</div></li>
+    <li><h4>The bottom row can be walked sideways</h4><div class="sd">Build a world as a machine, then grow minds in it. For those minds, you have made their world and their reality's rules. So creating a reality may be reached from the left, not from above.</div></li>
+  </ol>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">04 · TWO HARD CASES</span>
+    <h2>Where remote viewing and astral projection go</h2>
+    <p><b>Remote viewing</b> belongs in <a href="#board" data-box="1,2">ride · our world</a>: it gets information about this world by the mind alone, in order to use it. That's the same move as fortune-telling. On the pyramid it sits at "claimed".<br><br><b>Astral projection</b> sits in two boxes. Leaving your body and moving around this world is <a href="#board" data-box="1,2">ride · our world</a>; leaving for another plane is <a href="#board" data-box="1,3">ride · reality</a>. The experience itself is proven, since labs can switch it on. The travel is only claimed. And if you could change what you found out there, it would move down a row, into rewriting.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 400 200" role="img" aria-label="Two boxes in the ride row: ride our world holds remote viewing and out-of-body travel in this world; ride reality holds travel to other planes.">
+      <rect x="20" y="40" width="170" height="110" rx="12" fill="#0c0e15" stroke="#2a3350"/><rect x="210" y="40" width="170" height="110" rx="12" fill="#0c0e15" stroke="#2a3350"/>
+      <g font-size="13" fill="#e9ecf4" font-weight="600"><text x="34" y="64">ride · our world</text><text x="224" y="64">ride · reality</text></g>
+      <g font-size="12.5" fill="#9aa1b5"><text x="34" y="92">remote viewing</text><text x="34" y="114">out of body,</text><text x="34" y="130">around this world</text><text x="224" y="92">out of body,</text><text x="224" y="108">to another plane</text></g>
+      <g font-size="11" fill="#ff7a9c" font-family="ui-monospace,Consolas,monospace"><text x="34" y="176">CLAIMED</text><text x="224" y="176">EXPERIENCE PROVEN, TRAVEL CLAIMED</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<!-- ============================ PART TWO ============================ -->
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>Every box, in full</h2>
+  <p>All sixteen boxes written out, row by row: my definition, the far end taken literally, and the four steps from common sense to imagination.</p>
+</div></div>
+<div id="fullrows"></div>
+
+<section id="wish"><div class="wrap reveal">
+  <div class="wishbox">
+    <span class="num">YOUR TURN</span>
+    <h2>Which box would you climb?</h2>
+    <p>Pick one box and one step above where you stand. If it's on the live edge, think about what test would move it across. That's how stones from the sky, hypnosis and lucid dreaming stopped being only claims.</p>
+    <p><a href="./#compass">Back to my compass →</a></p>
+  </div>
+</div></section>
+<section><div class="wrap reveal">
+  <span class="num">MORE</span>
+  <h2>The other paths</h2>
+  <div class="next">
+    <a href="./">The map <small>why, and where each project sits</small></a>
+    <a href="unseen.html">Looking for the Unseen <small>past the question edge</small></a>
+    <a href="vision.html">Vision <small>the question edge</small></a>
+    <a href="ddd.html">DDD <small>the question edge</small></a>
+    <a href="air.html">Beings in the air <small>the question edge</small></a>
+    <a href="swell.html">SWELL <small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot <small>the answer edge</small></a>
+    <a href="console.html">The game console <small>inside the circle</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">The mind ladder · my map of a human mind's potential · page built with AI from my notes of 2026-12-02 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+
+<script>
+(function(){
+var COLS=[['Machines','anything humans made'],['People','minds and hearts'],['Our world','weather, Earth, stars'],['Reality\'s rules','physics, the maker, other realities']];
+var ROWS=[['Read','understand the pattern'],['Ride','use it for your ends'],['Rewrite','change its structure'],['Create','make a new kind']];
+var WHO={everyone:['everyone','w-everyone'],many:['many','w-many'],few:['few','w-few'],start:['just starting','w-start'],claimed:['claimed only','w-claimed'],none:['nobody yet','w-none']};
+var TIERS=['Common sense','Proven, but rare','Claimed','Imagination only'];
+// [row][col]: who, AI hands it out, definition, far end, [common, proven, claimed, imagination]
+var B=[[
+ ['everyone',1,'You have the user manual: you know how a human-made thing works.','You read any machine from its behaviour alone (its sound, its heat, its timing). No manual, no taking it apart.',
+  ['Reading the manual. Knowing roughly how a car, a phone or a kettle works.','Mechanics who diagnose an engine by ear; railway wheel-tappers who heard cracks in a wheel; engineers who hold a whole chip or codebase in their head.','Psychometry: touching an object and knowing its history. People who say machines "talk" to them.','Comic-book technopaths who understand any machine at a glance; skills downloaded in seconds in The Matrix.']],
+ ['many',1,'Understanding what people are like and what moves them: personality types, star signs, what people like and how they behave.','From one minute of watching, you know how someone makes decisions, where they are wounded and what their price is, and you see their next move before they make it.',
+  ['Reading faces, tone and mood. Knowing your friends\' habits. Personality types and star signs as a shared way of talking about people.','Personality tests that predict behaviour a little; poker players, negotiators and therapists who read people fast. Software that judges personality from social-media likes better than friends do.','Star signs, Chinese birth charts, face and palm reading as real predictors (astrologers failed a controlled double-blind test). Telepathy, reading auras, the Buddhist power of knowing other minds.','Telepaths who hear every thought in the room; mind reading; mind-melds.']],
+ ['many',1,'Everything inside our reality: how the weather works, what makes it rain, the sun, the stars, the galaxy.','You hold the whole planet and sky as one model you can feel (pressure, wind, tide, the sun\'s cycle) with no instruments, the way you feel your own body.',
+  ['School science: why it rains, why there are seasons, what stars and galaxies are.','By the mind alone: Pacific navigators crossing open ocean by reading the swell and the stars; peoples whose language keeps them always aware of north; blind people who learned to echolocate with tongue clicks.','Feng shui, dragon veins and ley lines; the Earth as one living, aware being; living beings inside storms; water dowsing (it failed controlled trials).','Feeling every footstep for miles through the ground; a cultivator\'s spirit sense sweeping across mountains; planets that think, as in Solaris.']],
+ ['few',1,'Not why it rains but how the universe works: the physics, the deepest laws. As I see it, the universe is a simulation made by a creator, and we are its creations.','Reading the source code directly: luck, tipping points, jump points and the logic of whatever hands things out, seen without instruments.',
+  ['School physics: gravity, atoms, light, the Big Bang.','Things that are true but that few minds truly take in: particles linked across any distance (Nobel Prize, 2022); time running slower the faster you move (your phone\'s GPS corrects for it); the universe\'s expansion speeding up.','That we live in a simulation; that a creator made us (most of humanity believes some version); many parallel worlds (physicists still argue); synchronicity; heaven and humans echoing each other; the third eye; a record of every thought ever had.','Seeing the world as falling code; grasping the laws of heaven in cultivation novels; a being who sees all of time at once.']]
+],[
+ ['everyone',1,'Using a tool\'s pattern for your own ends: a hammer drives in the nail.','Tools become limbs. You drive a fleet of machines as easily as your own hand, and the line between body and tool disappears.',
+  ['Hammers, bikes, phones, cars: tools everyone uses without thinking.','Paralysed people moving cursors and robot arms by thought through brain implants. A blind person\'s cane becoming part of their sense of their own body. One person directing a fleet of AI agents.','Dowsing rods and pendulums that "answer" questions. People who say streetlights go out when they walk past.','Flying on a sword in cultivation novels; pilots wired into giant robots; using the Force to fly a starfighter.']],
+ ['few',0,'Using what moves people to get what you want: charm, politics, seduction. You can\'t change their thoughts directly, but you can predict how they\'ll react, so they are in your hands.','You steer crowds, markets and nations by placing the right trigger at the right moment, and nobody feels steered.',
+  ['Persuasion, charm, flattery, parenting, selling, haggling.','Propaganda, advertising and feeds built to hold attention, working on millions at once. Con artists, cult recruiters, great negotiators.','Covert persuasion systems and seduction "methods" sold as mind control; subliminal ads (the famous 1957 popcorn study was made up); love spells and curses.','The Jedi mind trick; the Voice in Dune; a succubus\'s charm; puppet magic that controls a person outright.']],
+ ['few',0,'Seeing what\'s coming without a forecast: you know rain is on its way and bring the washing in. Fortune-telling is the same move.','You feel an earthquake days ahead and a storm weeks ahead, and time every journey and harvest to them, from the mind alone.',
+  ['Weather lore: smelling rain, reading clouds, bringing the washing in. Farming calendars like the Chinese 24 solar terms. Tide times kept in your head.','Sea peoples of the Andaman coast who read the water and moved to high ground before the 2004 tsunami. Ocean navigators timing whole voyages by sky and swell.','Fortune-telling, the I Ching, Qimen Dunjia divination, picking lucky dates; dreams that see the future; people who "feel" earthquakes coming. Remote viewing: a government programme ran for over twenty years and was shut down after a review found nothing usable. Leaving your body to travel around this world.','Zhuge Liang summoning the east wind; the precogs of Minority Report; prescience in Dune; master diviners who read heaven\'s secrets.']],
+ ['claimed',0,'This is where people start calling you mad: travelling between realities, once you know how to create the conditions that trigger the "jump".','You travel between realities on purpose, when you choose, and come back with something you couldn\'t otherwise have had.',
+  ['Everyone leaves this world for a dream every night and comes back. Everyone uses the laws of nature on purpose: throwing, timing, planning.','Lucid dreamers sending signals from inside a dream with agreed eye movements, and answering questions from the lab. Out-of-body experiences switched on by stimulating one part of the brain, or with VR. Proven as experiences, not as travel.','Astral travel to other planes; the spirit leaving the body and wandering; "reality shifting"; the Mandela effect read as jumping timelines; quantum immortality; shamanic journeys; a 1983 US Army report that took a consciousness-travel technique seriously.','Hopping between universes in films and cartoons; novels where people cross into other worlds, and isekai; breaking through the void and ascending in cultivation stories.']]
+],[
+ ['many',0,'Reaching inside a thing and changing its structure: modding a computer, reprogramming its code.','Rewriting a system while it runs, with no restart: reprogramming any device the moment you touch it.',
+  ['Fixing, modding, reprogramming: repairing a bike, upgrading a PC, patching some code.','Hackers who find flaws nobody has documented; patching a system while it runs. A trained singer shattering a wine glass with the bare voice, on camera.','Bending spoons by thought (it never passed a controlled test). The "Pauli effect": equipment breaking whenever a certain person walks in. Minds nudging random-number machines: small effects reported, but an independent repeat failed.','Technomancers rewriting machines by will; metal reshaped by thought in superhero films; forging magic artefacts in cultivation stories.']],
+ ['few',0,'Reprogramming another person\'s brain: hypnosis, or taking over someone\'s body.','Editing a mind\'s beliefs, memories or sense of self; a body takeover swaps who lives inside. Aimed at yourself, it means rewiring your own brain until it no longer thinks like a human one.',
+  ['Teaching, parenting, therapy, habit training. Coffee and alcohol.','Hypnosis strong enough to dull pain during surgery in people who respond well to suggestion. False memories planted in about a quarter of volunteers. Sounds replayed during sleep strengthening chosen memories. Breathing and cold training shown to damp down the immune response.','Body takeovers, possession and "walk-ins"; past-life regression; the perfectly programmed agent (a real Cold War programme tried and failed); enlightenment that lasts forever.','Planting an idea in a dream (Inception); body swaps; memory wipes; body-seizing in cultivation stories; minds moved between bodies.']],
+ ['claimed',0,'Literally: you can stop the rain, call down a meteor, cause an earthquake.','Weather, ground and sky obey your intent, at any scale you can hold in your mind.',
+  ['With hands and tools, it\'s ordinary: canals, dams, fire, planted forests. By the mind alone: nothing.','With tools, all three of my examples have a first version: cloud seeding nudges rain a little; pumping waste water underground has set off real earthquakes; a spacecraft shifted an asteroid\'s orbit in 2022. By the mind alone: nothing confirmed.','Rain dances and rain prayers; Taoist masters summoning wind and rain; prayers that turn storms; qigong masters said to part the clouds; group meditation said to calm a whole city.','Mutants who control the weather; people who bend the elements; moving mountains and filling seas; calling down a meteor as a spell in games.']],
+ ['claimed',0,'Not just jumping to another reality: changing it directly, adjusting the details until they suit you.','Editing the world you stand in (a probability, a law, even the past) from the inside, like an admin editing a save file.',
+  ['Changing how reality lands on you: attention, mood, seeing things differently. What you believe changes what you do, and what you do changes what happens.','Placebos changing real symptoms, even when people are told it\'s a placebo. In quantum experiments, measuring changes the outcome, though a detector does that just as well as a mind.','Manifesting and the law of attraction; rewriting your fate, changing your luck; sigils and spells; healing by prayer (a large trial found no benefit); consciousness collapsing the quantum wave (a minority view); crowds of minds shifting random-number machines.','Reality-warpers in comics; stopping bullets in The Matrix; words that become law the moment they\'re spoken; remaking heaven and earth; an admin console for the world.']]
+],[
+ ['start',0,'One step beyond inventing: a machine that can make its own tools.','Tools give rise to life: a family of machines that designs, builds and improves its own tools without you, and in the end its own descendants.',
+  ['Inventing a tool. Factories where machines build machines.','3D printers that print most of their own parts; AI that writes its own tools and code and helps design the chips it runs on.','People who say today\'s AI is already awake. Objects that gain a spirit: consecrated statues, haunted dolls, the old household things of Japanese folklore that come alive.','Self-copying probes that fill a galaxy; grey goo; machine cities that breed their own machines; weapons with a soul of their own.']],
+ ['none',0,'Creating a living, intelligent being like a human, but not by having a child.','A new kind of mind, built from scratch, that thinks in ways no human could. To it, its maker is what we wonder about when we look up.',
+  ['Breeding: turning wolves into dogs made a new kind of mind over many generations. (Raising a child doesn\'t count under my rule.)','Cloned sheep and monkeys; a cell running on a genome written in a lab; "living robots" built from frog cells; dishes of neurons that learned to play Pong. The parts exist; no new intelligent being yet.','Tulpas: people who say they\'ve grown a second mind inside their own. Golems; the alchemists\' tiny artificial man. Gods shaping people from clay, like the goddess Nüwa. A 2002 claim of a cloned human baby, never shown.','Frankenstein\'s creature; replicants; android hosts who wake up; second bodies and clones in cultivation stories.']],
+ ['none',0,'Creating new planets and the like.','Gathering dust into a world and setting its orbit, its seasons and its first weather, by intent alone.',
+  ['Small made worlds: gardens, ponds, terrariums, reservoirs. New land won from the sea.','With tools: artificial islands; a sealed mini-Earth people lived in for two years (it struggled to keep its air breathable); fusion fuel that burned for an instant like a tiny star in 2022. No planet. By the mind alone: nothing.','Making objects appear by thought; things appearing from nowhere at séances; creation stories taken as fact, from Pangu splitting heaven from earth to Genesis.','Planet-builders taking orders in The Hitchhiker\'s Guide to the Galaxy; a terraformed Mars; Dyson spheres; hidden paradises a cultivator opens for themselves.']],
+ ['none',0,'Literally creating another universe: too far beyond what we can do, at least for now.','A world with its own laws and its own minds, which one day wonder about you. In that world, jumping and editing are simply admin actions.',
+  ['Small worlds with their own rules: stories, games, a child\'s make-believe. Your brain builds a whole world with people in it every night.','Computer universes that grow realistic galaxies from physics alone; game worlds millions of people live in; towns of AI characters that make plans and gossip on their own. Physicists have asked, on paper, whether a universe could be started in a lab.','Creator gods in every culture; this world as someone else\'s simulation; black holes giving birth to baby universes (a hypothesis); a whole world in a single flower, a Buddha\'s realm in the palm of a hand.','A world of one\'s own held in a cultivator\'s palm; a universe kept in a box to power a car; simulated cities whose people don\'t know; a mind that restarts the cosmos.']]
+]];
+var grid=document.getElementById('grid'),view=document.getElementById('view'),cur=[2,1],cells=[];
+function nm(r,c){return ROWS[r][0]+' · '+COLS[c][0].toLowerCase()}
+grid.appendChild(document.createElement('div'));
+COLS.forEach(function(c){var d=document.createElement('div');d.className='ch';d.innerHTML='<b>'+c[0]+'</b>'+c[1];grid.appendChild(d)});
+for(var r=0;r<4;r++){
+  if(r===2){var lL=document.createElement('div');lL.className='lineL';lL.textContent='the line: below it, a rewired brain';grid.appendChild(lL);var ln=document.createElement('div');ln.className='bline';grid.appendChild(ln)}
+  var h=document.createElement('div');h.className='rh';h.innerHTML='<b>'+ROWS[r][0]+'</b>'+ROWS[r][1];grid.appendChild(h);cells[r]=[];
+  for(var c=0;c<4;c++){(function(r,c){var b=B[r][c],w=WHO[b[0]],e=document.createElement('button');e.type='button';e.className='cell'+(b[1]?' ai':'');
+    e.setAttribute('aria-label',nm(r,c)+', who can do it today: '+w[0]+(b[1]?', AI hands this to everyone':''));
+    e.innerHTML='<span class="nm">'+ROWS[r][0]+'<br>'+COLS[c][0].toLowerCase()+'</span><span class="who '+w[1]+'">'+w[0]+'</span><svg class="tri" viewBox="0 0 26 22" aria-hidden="true"><path d="M13 1 L25 21 H1 Z" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M5.5 14.5 H20.5" stroke="#ffd666" stroke-dasharray="2 1.5"/></svg>';
+    e.onclick=function(){show(r,c,true)};grid.appendChild(e);cells[r][c]=e})(r,c)}
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function show(r,c,user){cur=[r,c];cells.forEach(function(row,i){row.forEach(function(e,j){e.classList.toggle('on',i===r&&j===c)})});
+  var b=B[r][c],w=WHO[b[0]],h='<span class="num" style="margin-bottom:6px">'+ROWS[r][0].toUpperCase()+' × '+COLS[c][0].toUpperCase()+'</span><h3>'+nm(r,c)+'</h3>'+
+   '<div class="who '+w[1]+'" style="font:600 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em">who can do it today: '+w[0]+(b[1]?' · AI hands it to everyone':'')+'</div>'+
+   '<div class="dfn"><small>My definition</small>'+esc(b[2])+'</div><div class="far"><small>The far end, taken literally</small>'+esc(b[3])+'</div><div class="pyr">';
+  for(var t=3;t>=0;t--){h+='<button type="button" class="tier t'+t+(t===1||t===2?' open':'')+'" style="width:'+(58+t*14)+'%" data-t="'+t+'"><b>'+TIERS[t]+'</b><span class="tx">'+esc(b[4][t])+'</span></button>';if(t===2)h+='<div class="edge">the live edge</div>'}
+  h+='</div><div class="pyrcap">Tap a step to open it. Mind alone: no tools, no other people.</div>';view.innerHTML=h;
+  view.querySelectorAll('.tier').forEach(function(x){x.onclick=function(){var o=x.classList.contains('open');view.querySelectorAll('.tier').forEach(function(y){y.classList.remove('open');y.style.width=(58+ +y.dataset.t*14)+'%'});if(!o){x.classList.add('open');x.style.width='100%'}}});
+  view.querySelectorAll('.tier.open').forEach(function(x){x.style.width='100%'});
+  if(user&&window.innerWidth<960)view.scrollIntoView({behavior:'smooth',block:'start'})}
+show(2,1,false);
+document.querySelectorAll('a[data-box]').forEach(function(a){a.addEventListener('click',function(){var p=a.dataset.box.split(',');show(+p[0],+p[1],false)})});
+// hero: the mini board lights up row by row
+var mini=document.getElementById('mini'),mc=[],reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var COL={everyone:'79,224,160',many:'124,212,255',few:'169,139,255',start:'255,214,102',claimed:'255,122,156',none:'142,150,171'};
+for(var r2=0;r2<4;r2++){if(r2===2){var s=document.createElement('div');s.className='sep';mini.appendChild(s)}
+  for(var c2=0;c2<4;c2++){var d=document.createElement('div'),b2=B[r2][c2];if(b2[1])d.className='ai';d.style.background='rgba('+COL[b2[0]]+',.22)';d.style.borderColor='rgba('+COL[b2[0]]+',.5)';mini.appendChild(d);mc.push(d)}}
+if(reduce)mc.forEach(function(d){d.classList.add('lit')});else{var i=0;(function step(){if(i<mc.length){mc[i++].classList.add('lit');setTimeout(step,i%4?180:520)}})()}
+// part two: every box, row by row
+var full=document.getElementById('fullrows'),after=document.getElementById('work');
+ROWS.forEach(function(rw,r){var sec=document.createElement('section');sec.className='fold';
+  var h='<div class="wrap reveal"><span class="num">'+String.fromCharCode(65+r)+' · '+rw[0].toUpperCase()+': '+rw[1].toUpperCase()+'</span><h2>'+rw[0]+'</h2><div class="full">';
+  for(var c=0;c<4;c++){var b=B[r][c];h+='<article><h4>'+nm(r,c)+'</h4><div class="who '+WHO[b[0]][1]+'" style="font:600 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em">who can do it today: '+WHO[b[0]][0]+(b[1]?' · AI hands it to everyone':'')+'</div><dl><dt>My definition</dt><dd>'+esc(b[2])+'</dd><dt>The far end, taken literally</dt><dd>'+esc(b[3])+'</dd>';
+    for(var t=0;t<4;t++)h+='<dt>'+TIERS[t]+'</dt><dd>'+esc(b[4][t])+'</dd>';h+='</dl></article>'}
+  sec.innerHTML=h+'</div></div>';full.parentNode.insertBefore(sec,full)});
+full.remove();
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
