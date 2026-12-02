@@ -15,7 +15,9 @@
    {h:'air.html',n:'Beings in the air',z:'q',a:2.25,took:'3 days · nothing unexplained beyond chance',w:'The net heard a Starship launch 2,041 km away and caught Tonga in airport barometers 9,000 km away.'},
    {h:'swell.html',n:'SWELL',z:'a',a:0.45,took:'4 days · paper design',w:'Supermarket chicken as a nanoscale ruler: each fibre read to within 0.15 to 0.18 % on synthetic gels.'},
    {h:'toypick.html',n:'Tidy Tortoise',z:'a',a:1.55,took:'one night · simulation only',w:'Overnight, toy delivery went from 88 % to 93 % and spills from 9.2 % to 0.7 %, in simulation.'},
-   {h:'console.html',n:'Game console',z:'c',a:-1.3,took:'41 days · one device',w:'A real action game on a cheap handheld, built only by describing it to an AI.'}];
+   {h:'console.html',n:'Game console',z:'c',a:-1.3,took:'41 days · one device',w:'A real action game on a cheap handheld, built only by describing it to an AI.'},
+   {h:'village.html',n:'Real village',z:'c',a:.9,took:'3 days · private',w:'A whole real village rebuilt from open map and laser-scan data, alive with the real weather, buses and planes.'},
+   {h:'knightless.html',n:'Knightless',z:'c',a:3.0,took:'211 commits · not public',w:'An online RPG on six laws, where the hardest fight is won by lowering your weapon.'}];
   var R={
    dwell:['Dwellers','Most of us live deep inside what is known. Real lives are what AI learns from; fed only its own output, it goes bland.'],
    known:['What we know','Everything humanity has worked out. AI is mostly this, squeezed into one model and handed back when you ask.'],

@@ -57,11 +57,16 @@ nav.top .rule{font-size:11px;padding:5px 10px;letter-spacing:.06em}
 .edge::before,.edge::after{content:'';flex:1;border-top:1.5px dashed rgba(255,214,102,.7)}
 .pyrcap{font-size:12.5px;color:var(--faint);margin-top:10px}
 /* hero mini board */
-.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mini{display:grid;grid-template-columns:58px repeat(4,1fr);gap:5px}
+.mini .mh{aspect-ratio:auto;border:0;opacity:1;font:600 11px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--dim);display:flex;align-items:flex-end;justify-content:center;text-align:center;padding-bottom:2px;overflow:visible}
+.mini .mr{justify-content:flex-start;align-items:center;padding:0;color:var(--ink)}
+.mini .mc{display:flex;flex-direction:column;justify-content:space-between;padding:5px 6px;font-size:10.5px;line-height:1.15;color:var(--ink)}
+.mini .mc i{font-style:normal;font:600 9.5px/1.1 var(--mono);text-transform:uppercase;position:relative;z-index:1}
+.mini .mc span{position:relative;z-index:1}
 .mini div{aspect-ratio:1.5/1;border-radius:8px;border:1px solid var(--line);position:relative;overflow:hidden;opacity:.25;transition:opacity .6s}
 .mini div.lit{opacity:1}
 .mini div.ai::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(124,212,255,.25) 0 3px,transparent 3px 9px)}
-.mini .sep{grid-column:1/-1;aspect-ratio:auto;height:0;border:0;border-top:2px dashed #ffd666;opacity:1;margin:2px 0}
+.mini .sep{grid-column:2/-1;aspect-ratio:auto;height:0;border:0;border-top:2px dashed #ffd666;opacity:1;margin:2px 0}
 .says{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .says li{counter-increment:s;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px 58px;position:relative;background:var(--bg2)}
 .says li::before{content:counter(s);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--mono);background:rgba(255,214,102,.14);color:#ffd666}
@@ -98,7 +103,7 @@ nav.top .rule{font-size:11px;padding:5px 10px;letter-spacing:.06em}
     <p style="margin:18px 0 22px"><span class="rule"><i></i>The rule: the mind alone. No tools, no other people.</span></p>
     <div class="cta">
       <a class="btn p" href="#board">Explore the board <small>16 boxes</small></a>
-      <a class="btn" href="#says">What it says <small>six readings</small></a>
+      <a class="btn" href="#says">What it says <small>seven readings</small></a>
     </div>
   </div>
   <div class="toy">
@@ -161,7 +166,7 @@ nav.top .rule{font-size:11px;padding:5px 10px;letter-spacing:.06em}
 
 <section class="plain-only" id="says"><div class="wrap reveal">
   <span class="num">03 · WHAT THE BOARD SAYS</span>
-  <h2>Six things the board tells me</h2>
+  <h2>Seven things the board tells me</h2>
   <ol class="says">
     <li><h4>"Clever" is the top row</h4><div class="sd">AI gives everyone the manual for machines, the personality chart for people, the weather and stars for our world and the physics for reality. Once reading the world is no longer rare, the old word "clever" sinks with it.</div></li>
     <li><h4>Rewiring your own brain is the ticket</h4><div class="sd">Every box below the line needs a sense or a reflex you don't have yet, and you can't ride a pattern you can't perceive. So the climb starts with rewriting people, aimed at yourself.</div></li>
@@ -169,6 +174,7 @@ nav.top .rule{font-size:11px;padding:5px 10px;letter-spacing:.06em}
     <li><h4>Tools got there first</h4><div class="sd">I said rewriting our world would mean stopping the rain, summoning a meteor, causing an earthquake. Tools already have a first version of all three: nudging rain, shaking the ground, moving a rock in space. By the mind alone, that step is still empty. The same gap shows when creating a world or creating people.</div></li>
     <li><h4>Our world moves things; reality's rules move the rules</h4><div class="sd">Rewriting our world stops the rain; rewriting reality changes what rain is. Creating a world makes a planet; creating a reality makes the physics that planets obey.</div></li>
     <li><h4>The bottom row can be walked sideways</h4><div class="sd">Build a world as a machine, then grow minds in it. For those minds, you have made their world and their reality's rules. So creating a reality may be reached from the left, not from above.</div></li>
+    <li><h4>The word is still open</h4><div class="sd">There's no word yet for the people below the line, perhaps 0.01% of everyone. "Awakened", "ascended" and "higher-dimensional" sound best so far, but none is settled, so the line has no name.</div></li>
   </ol>
 </div></section>
 
@@ -200,6 +206,8 @@ nav.top .rule{font-size:11px;padding:5px 10px;letter-spacing:.06em}
     <a href="swell.html">SWELL <small>the answer edge</small></a>
     <a href="toypick.html">The toy-picking robot <small>the answer edge</small></a>
     <a href="console.html">The game console <small>inside the circle</small></a>
+    <a href="village.html">A real village, rebuilt <small>inside the circle</small></a>
+    <a href="knightless.html">Knightless <small>inside the circle</small></a>
   </div>
 </div></section>
 
@@ -211,6 +219,7 @@ var COLS=[['Machines','anything humans made'],['People','minds and hearts'],['Ou
 var ROWS=[['Read','understand the pattern'],['Ride','use it for your ends'],['Rewrite','change its structure'],['Create','make a new kind']];
 var WHO={everyone:['everyone','w-everyone'],many:['many','w-many'],few:['few','w-few'],start:['just starting','w-start'],claimed:['claimed only','w-claimed'],none:['nobody yet','w-none']};
 var TIERS=['Common sense','Proven, but rare','Claimed','Imagination only'];
+var TSUB=['everyone knows it or does it','documented; few can do it','many say it is true; not shown','novels, films, games, myth'];
 // [row][col]: who, AI hands it out, definition, far end, [common, proven, claimed, imagination]
 var B=[[
  ['everyone',1,'You have the user manual: you know how a human-made thing works.','You read any machine from its behaviour alone (its sound, its heat, its timing). No manual, no taking it apart.',
@@ -249,24 +258,25 @@ var B=[[
  ['none',0,'Literally creating another universe: too far beyond what we can do, at least for now.','A world with its own laws and its own minds, which one day wonder about you. In that world, jumping and editing are simply admin actions.',
   ['Small worlds with their own rules: stories, games, a child\'s make-believe. Your brain builds a whole world with people in it every night.','Computer universes that grow realistic galaxies from physics alone; game worlds millions of people live in; towns of AI characters that make plans and gossip on their own. Physicists have asked, on paper, whether a universe could be started in a lab.','Creator gods in every culture; this world as someone else\'s simulation; black holes giving birth to baby universes (a hypothesis); a whole world in a single flower, a Buddha\'s realm in the palm of a hand.','A world of one\'s own held in a cultivator\'s palm; a universe kept in a box to power a car; simulated cities whose people don\'t know; a mind that restarts the cosmos.']]
 ]];
+var CC=['211,154,74','236,106,88','60,196,173','111,151,255'],DEPTH=[.07,.13,.21,.32];
 var grid=document.getElementById('grid'),view=document.getElementById('view'),cur=[2,1],cells=[];
 function nm(r,c){return ROWS[r][0]+' · '+COLS[c][0].toLowerCase()}
 grid.appendChild(document.createElement('div'));
-COLS.forEach(function(c){var d=document.createElement('div');d.className='ch';d.innerHTML='<b>'+c[0]+'</b>'+c[1];grid.appendChild(d)});
+COLS.forEach(function(c,i){var d=document.createElement('div');d.className='ch';d.innerHTML='<b style="color:rgb('+CC[i]+')">'+c[0]+'</b>'+c[1];grid.appendChild(d)});
 for(var r=0;r<4;r++){
   if(r===2){var lL=document.createElement('div');lL.className='lineL';lL.textContent='the line: below it, a rewired brain';grid.appendChild(lL);var ln=document.createElement('div');ln.className='bline';grid.appendChild(ln)}
   var h=document.createElement('div');h.className='rh';h.innerHTML='<b>'+ROWS[r][0]+'</b>'+ROWS[r][1];grid.appendChild(h);cells[r]=[];
   for(var c=0;c<4;c++){(function(r,c){var b=B[r][c],w=WHO[b[0]],e=document.createElement('button');e.type='button';e.className='cell'+(b[1]?' ai':'');
     e.setAttribute('aria-label',nm(r,c)+', who can do it today: '+w[0]+(b[1]?', AI hands this to everyone':''));
     e.innerHTML='<span class="nm">'+ROWS[r][0]+'<br>'+COLS[c][0].toLowerCase()+'</span><span class="who '+w[1]+'">'+w[0]+'</span><svg class="tri" viewBox="0 0 26 22" aria-hidden="true"><path d="M13 1 L25 21 H1 Z" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M5.5 14.5 H20.5" stroke="#ffd666" stroke-dasharray="2 1.5"/></svg>';
-    e.onclick=function(){show(r,c,true)};grid.appendChild(e);cells[r][c]=e})(r,c)}
+    e.style.background='rgba('+CC[c]+','+DEPTH[r]+')';e.style.borderColor='rgba('+CC[c]+',.38)';e.onclick=function(){show(r,c,true)};grid.appendChild(e);cells[r][c]=e})(r,c)}
 }
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function show(r,c,user){cur=[r,c];cells.forEach(function(row,i){row.forEach(function(e,j){e.classList.toggle('on',i===r&&j===c)})});
   var b=B[r][c],w=WHO[b[0]],h='<span class="num" style="margin-bottom:6px">'+ROWS[r][0].toUpperCase()+' × '+COLS[c][0].toUpperCase()+'</span><h3>'+nm(r,c)+'</h3>'+
    '<div class="who '+w[1]+'" style="font:600 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em">who can do it today: '+w[0]+(b[1]?' · AI hands it to everyone':'')+'</div>'+
    '<div class="dfn"><small>My definition</small>'+esc(b[2])+'</div><div class="far"><small>The far end, taken literally</small>'+esc(b[3])+'</div><div class="pyr">';
-  for(var t=3;t>=0;t--){h+='<button type="button" class="tier t'+t+(t===1||t===2?' open':'')+'" style="width:'+(58+t*14)+'%" data-t="'+t+'"><b>'+TIERS[t]+'</b><span class="tx">'+esc(b[4][t])+'</span></button>';if(t===2)h+='<div class="edge">the live edge</div>'}
+  for(var t=3;t>=0;t--){h+='<button type="button" class="tier t'+t+(t===1||t===2?' open':'')+'" style="width:'+(58+t*14)+'%" data-t="'+t+'"><b>'+TIERS[t]+' <small style="text-transform:none;letter-spacing:0;font-weight:400;opacity:.8">· '+TSUB[t]+'</small></b><span class="tx">'+esc(b[4][t])+'</span></button>';if(t===2)h+='<div class="edge">the live edge</div>'}
   h+='</div><div class="pyrcap">Tap a step to open it. Mind alone: no tools, no other people.</div>';view.innerHTML=h;
   view.querySelectorAll('.tier').forEach(function(x){x.onclick=function(){var o=x.classList.contains('open');view.querySelectorAll('.tier').forEach(function(y){y.classList.remove('open');y.style.width=(58+ +y.dataset.t*14)+'%'});if(!o){x.classList.add('open');x.style.width='100%'}}});
   view.querySelectorAll('.tier.open').forEach(function(x){x.style.width='100%'});
@@ -275,15 +285,20 @@ show(2,1,false);
 // hero: the mini board lights up row by row
 var mini=document.getElementById('mini'),mc=[],reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var COL={everyone:'79,224,160',many:'124,212,255',few:'169,139,255',start:'255,214,102',claimed:'255,122,156',none:'142,150,171'};
-for(var r2=0;r2<4;r2++){if(r2===2){var s=document.createElement('div');s.className='sep';mini.appendChild(s)}
-  for(var c2=0;c2<4;c2++){var d=document.createElement('div'),b2=B[r2][c2];if(b2[1])d.className='ai';d.style.background='rgba('+COL[b2[0]]+',.22)';d.style.borderColor='rgba('+COL[b2[0]]+',.5)';mini.appendChild(d);mc.push(d)}}
+var MH=['Machines','People','Our world','Rules'],ROWC={everyone:'#4fe0a0',many:'#7cd4ff',few:'#a98bff',start:'#ffd666',claimed:'#ff7a9c',none:'#8e96ab'};
+var e0=document.createElement('div');e0.className='mh';mini.appendChild(e0);
+MH.forEach(function(t,i){var d=document.createElement('div');d.className='mh';d.style.color='rgb('+CC[i]+')';d.textContent=t;mini.appendChild(d)});
+for(var r2=0;r2<4;r2++){if(r2===2){var s0=document.createElement('div');s0.className='mh';s0.style.height='0';mini.appendChild(s0);var s=document.createElement('div');s.className='sep';mini.appendChild(s)}
+  var rh=document.createElement('div');rh.className='mh mr';rh.textContent=ROWS[r2][0];mini.appendChild(rh);
+  for(var c2=0;c2<4;c2++){var d=document.createElement('div'),b2=B[r2][c2];d.className='mc'+(b2[1]?' ai':'');d.style.background='rgba('+CC[c2]+','+(DEPTH[r2]+.05)+')';d.style.borderColor='rgba('+CC[c2]+',.45)';
+    d.innerHTML='<span>'+ROWS[r2][0].toLowerCase()+' '+MH[c2].toLowerCase()+'</span><i style="color:'+ROWC[b2[0]]+'">'+WHO[b2[0]][0]+'</i>';mini.appendChild(d);mc.push(d)}}
 if(reduce)mc.forEach(function(d){d.classList.add('lit')});else{var i=0;(function step(){if(i<mc.length){mc[i++].classList.add('lit');setTimeout(step,i%4?180:520)}})()}
 // part two: every box, row by row
 var full=document.getElementById('fullrows'),after=document.getElementById('work');
 ROWS.forEach(function(rw,r){var sec=document.createElement('section');sec.className='fold';
   var h='<div class="wrap reveal"><span class="num">'+String.fromCharCode(65+r)+' · '+rw[0].toUpperCase()+': '+rw[1].toUpperCase()+'</span><h2>'+rw[0]+'</h2><div class="full">';
   for(var c=0;c<4;c++){var b=B[r][c];h+='<article><h4>'+nm(r,c)+'</h4><div class="who '+WHO[b[0]][1]+'" style="font:600 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em">who can do it today: '+WHO[b[0]][0]+(b[1]?' · AI hands it to everyone':'')+'</div><dl><dt>My definition</dt><dd>'+esc(b[2])+'</dd><dt>The far end, taken literally</dt><dd>'+esc(b[3])+'</dd>';
-    for(var t=0;t<4;t++)h+='<dt>'+TIERS[t]+'</dt><dd>'+esc(b[4][t])+'</dd>';h+='</dl></article>'}
+    for(var t=0;t<4;t++)h+='<dt>'+TIERS[t]+' · '+TSUB[t]+'</dt><dd>'+esc(b[4][t])+'</dd>';h+='</dl></article>'}
   sec.innerHTML=h+'</div></div>';full.parentNode.insertBefore(sec,full)});
 full.remove();
 })();

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A real village, rebuilt · a sandbox from open map and building data</title>
+<meta name="description" content="A whole real village rebuilt one-to-one in Roblox from open map, height and building data, with live weather, buses, planes and the space station overhead. Private, built in three days.">
+<link rel="stylesheet" href="site.css">
+<style>
+#vil{width:100%;aspect-ratio:16/11;display:block;border-radius:12px;background:#0a0f0c}
+.feeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:18px}
+.feeds div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2);font-size:14px;color:var(--dim)}
+.feeds b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="./"><i></i>Dds</a><span class="crumb">/ A real village</span>
+  <a class="l" href="#idea">The idea</a>
+  <a class="l" href="#alive">Alive</a>
+  <span class="sp"></span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Expert</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" data-mode="drift" data-hue="159,180,255" aria-hidden="true"></canvas>
+  <div class="wrap herogrid">
+  <div class="herotext">
+    <div class="where c"><i></i>Inside the circle</div>
+    <div class="kicker">A sandbox from real data</div>
+    <h1>A real village, <em>rebuilt</em> one to one</h1>
+    <p class="lede">Every house, roof, tree and hedge of a real village, rebuilt in Roblox from open map, height and building records. Walk in, and it looks like home. Then it comes alive: the real weather, the real buses, the real planes and the space station passing overhead.</p>
+    <div class="cta">
+      <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
+      <a class="btn" href="#alive">What makes it alive <small>live data</small></a>
+    </div>
+  </div>
+  <div class="toy">
+    <canvas id="vil" width="560" height="385" aria-label="A drawing of a made-up village seen from above: houses, trees and a road. A bus moves along the road, a plane crosses the sky, rain falls when the weather turns, and windows light up at dusk."></canvas>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center">
+      <div><div style="font:700 22px/1 var(--mono)">3,323</div><div class="tcap" style="margin:4px 0 0">buildings</div></div>
+      <div><div style="font:700 22px/1 var(--mono)">6,966</div><div class="tcap" style="margin:4px 0 0">trees from laser scans</div></div>
+      <div><div style="font:700 22px/1 var(--mono)">3 days</div><div class="tcap" style="margin:4px 0 0">to build</div></div>
+    </div>
+    <div class="tcap">A made-up village, drawn to show how it works. The real map isn't shown here, on purpose.</div>
+  </div>
+  </div>
+</header>
+<div class="tldr"><div class="wrap"><div class="box">
+  <div class="wow"><span>In three days, AI turned open map and building records into a whole real village you can walk through, go inside and ride a bike around, where the wind moves the washing lines because it's really windy outside.</span><small>3 days</small></div>
+  <div class="tiles"><details class="tile"><summary><b>3,323</b><span>buildings</span></summary><p>Each one with its real roof and outline. 2,776 homes have furnished interiors, built only when you step through the door.</p></details><details class="tile"><summary><b>60 fps</b><span>on a tablet</span></summary><p>The whole village streams in around you, so it runs smoothly on a mid-range tablet, measured with the tablet's budget forced on.</p></details><details class="tile"><summary><b>0</b><span>real people in it</span></summary><p>Nothing about any real person or household: no names, no labels, no house details, no typed chat. Homes are just homes.</p></details><details class="tile"><summary><b>private</b><span>status</span></summary><p>A friends-only game, never public and never sold. That's why this page shows no screenshots and no name.</p></details></div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-built: code, world and checks were made by AI models</span><span><i style="background:var(--computed)"></i>open data only: maps, laser height scans, land and heritage records</span><span><i style="background:var(--open)"></i>tested on one tablet and a PC; frame rates measured in the editor</span></div>
+</div></div></div>
+
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The idea, in plain words</h2>
+  <p>Most Roblox games make up a world. This one copies a real one, then lets you do everything other games let you do, all in one place.</p>
+</div></div>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">01 · THE MAGIC IS RECOGNITION</span>
+    <h2>Walk around, and everything is where it really is</h2>
+    <p>The ground comes from laser height scans, so every slope, ditch and pond edge is real. The roofs, footprints and garden plots come from open map and land records, and each of the 6,966 trees stands where a scan found one.</p>
+    <p>Old churches and other listed buildings were modelled from public records and photos. 178 house fronts were drawn from blurred public photos; the rest follow templates for the era each house was built in. Photos were only ever used as reference, never pasted on as textures.</p>
+    <p class="note">The quality bar was the village green and its pond: if that didn't look right, nothing else counted.</p>
+  </div>
+  <div class="card">
+    <div class="feeds" style="margin:0">
+      <div><b>Laser height scans</b>the ground, hedges and every tree</div>
+      <div><b>Open street maps</b>roads, paths, footprints, roofs, shops</div>
+      <div><b>Land records</b>where each garden ends</div>
+      <div><b>Heritage records</b>which buildings are old and special</div>
+      <div><b>Open photos</b>reference only, never textures</div>
+      <div><b>Free models</b>props and furniture, every script stripped out</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div class="card">
+    <div class="feeds" style="margin:0;grid-template-columns:1fr 1fr">
+      <div><b>Doors that open</b>walk into homes, shops and the school</div>
+      <div><b>Your own home</b>claim a house and paint it; a private copy only you enter</div>
+      <div><b>Ride</b>bikes, scooters, skateboards, a go-kart, a space hopper</div>
+      <div><b>Grow</b>plant veg; a robin turns up when you dig</div>
+      <div><b>Play</b>footballs, balloons, a piano, dressing up</div>
+      <div><b>Shops</b>fitted out by kind, open only in their real hours</div>
+    </div>
+  </div>
+  <div>
+    <span class="num">02 · DO ANYTHING</span>
+    <h2>Every little game, in one real place</h2>
+    <p>Sit on a bench, switch on a TV, ride a bike to the shop, plant carrots, throw a snowball, play the piano. Nothing is required and nothing connects: no money, no jobs, no levels. Curiosity is the only reason to go anywhere.</p>
+    <p>All of it runs on one engine, where each activity is a single line of data. Adding a new one takes a line, not a new script.</p>
+  </div>
+</div></section>
+
+<section class="plain-only" id="alive"><div class="wrap reveal">
+  <span class="num">03 · ALIVE</span>
+  <h2>It's raining in the game because it's raining outside</h2>
+  <p>The village listens to the real world, quietly. If a feed fails, the village just carries on without it.</p>
+  <div class="feeds">
+    <div><b>Weather</b>real wind moves washing lines and balloons; rain, snow, mist, a salt truck when it freezes</div>
+    <div><b>Sun and moon</b>real sunrise and sunset; the moon in its real phase</div>
+    <div><b>Buses and trains</b>buses at their real positions; the real departure board</div>
+    <div><b>Planes overhead</b>at their real bearing and height, with contrails up high</div>
+    <div><b>The space station</b>a bright point crossing the dark evening sky when it really passes</div>
+    <div><b>Northern lights</b>when they're really out, low in the north</div>
+    <div><b>A stream's level</b>a gauge board reads low, normal or high</div>
+    <div><b>Wildlife</b>"spotted near here this week" cards from real sightings</div>
+    <div><b>Bin day</b>bins out on the real day</div>
+    <div><b>Snow days</b>enough real snow on a school morning, and the schools close</div>
+  </div>
+  <p class="note r">What it never fetches: anything about a real person or household. Food hygiene stickers show the number only, never the business's name, and signs summarise things in our own words.</p>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">04 · SAFE BY DESIGN</span>
+    <h2>A real place, with nobody's real life in it</h2>
+    <p>It's made for children, so the rules come first. Nothing about real people: no names, no labels, no details of anyone's house. No typed text from players anywhere. No alcohol, no brand names or logos. Visitors to a claimed home look exactly like its owner, so nobody can tell whose house it is.</p>
+    <p>It stays private, friends only, and nothing is sold.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 400 200" role="img" aria-label="Four rules: no real people, no typed text, no brands or alcohol, private and never sold.">
+      <g font-size="14" fill="#e9ecf4">
+        <rect x="10" y="14" width="185" height="78" rx="12" fill="#0c0e15" stroke="#2a3350"/><text x="26" y="48">no real people</text><text x="26" y="70" fill="#9aa1b5" font-size="12">no names, no house details</text>
+        <rect x="205" y="14" width="185" height="78" rx="12" fill="#0c0e15" stroke="#2a3350"/><text x="221" y="48">no typed text</text><text x="221" y="70" fill="#9aa1b5" font-size="12">kind words, not names</text>
+        <rect x="10" y="106" width="185" height="78" rx="12" fill="#0c0e15" stroke="#2a3350"/><text x="26" y="140">no brands, no alcohol</text><text x="26" y="162" fill="#9aa1b5" font-size="12">a bar becomes a food fair</text>
+        <rect x="205" y="106" width="185" height="78" rx="12" fill="#0c0e15" stroke="#2a3350"/><text x="221" y="140">private, never sold</text><text x="221" y="162" fill="#9aa1b5" font-size="12">friends only</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<!-- ============================ PART TWO ============================ -->
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>The work, for experts</h2>
+  <p>A Rojo project built from files, AI build sessions working through a fixed plan, and a publish gate. Records from 2026-10-13 to 2026-10-15.</p>
+</div></div>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">A · THE WORLD FROM DATA</span>
+    <ul class="tight">
+      <li>Terrain from open LiDAR, 6,966 trees placed from the canopy model; buildings, roads and roof shapes from OpenStreetMap, garden plots from open land-record polygons, listed buildings from heritage records.</li>
+      <li>The village is cut into mesh tiles (210 uploaded, 259 placed): 2.66 M triangles after porches, bays, sash glazing, chimneys and front walls were added (+24%), the biggest tile 43.1 k.</li>
+      <li>Facade attributes for all 3,323 buildings: 178 from blurred public photos, the rest era templates. Interiors for 2,776 homes, generated only on the player's own screen, one building at a time (a two-storey house is about 330 parts while you're inside, nothing otherwise).</li>
+      <li>Creator Store meshes only: every script stripped and every asset audited; each asset id and licence credited.</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">B · PERFORMANCE</span>
+    <table><thead><tr><th>spot, tablet budget forced</th><th class="n">fps</th><th class="n">worst frame</th><th class="n">parts</th></tr></thead><tbody>
+      <tr><td>the green</td><td class="n">60</td><td class="n">32 ms</td><td class="n">7,620</td></tr>
+      <tr><td>the main street</td><td class="n">60</td><td class="n">32 ms</td><td class="n">8,481</td></tr>
+    </tbody></table>
+    <p class="note r">Measured in a Studio playtest on the PC with the tablet's budget (scale 0.55) forced; Studio's memory figure includes the editor. The tablet's own numbers come from its console and aren't recorded here. Graphics mesh memory: 304 MB.</p>
+  </div>
+</div></section>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">C · LIVE AND SYNCED DATA</span>
+    <ul class="tight">
+      <li>Live feeds are fetched server-side only, cached, and drawn by clients: weather (open forecast API), aircraft (an open flight-tracking network), the space station's position, bus positions (an open government bus-data service, reports older than 5 minutes dropped), rail departures, river gauge, aurora status, weather warnings, recent wildlife sightings within 5 km.</li>
+      <li>At most about 5 requests a minute per server. A failing feed keeps its last good value or falls back to nothing; it never blocks the game. Keys live only in the experience's secrets.</li>
+      <li>Synced data is snapshotted into files by tools, never scraped at game time: bin days, opening hours, hygiene ratings (number only), school terms, bus routes, the moon's phase.</li>
+      <li>Show nothing rather than something wrong or stale: every snapshot is dated and checked.</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">D · HOW IT WAS BUILT</span>
+    <ul class="tight">
+      <li>Files are the truth: code, world data and builders live in the repository, and one build command makes the whole place. The editor is only a view.</li>
+      <li>A runner starts fresh AI build sessions ("lives") that work through a fixed plan, one dated line per life; the plan and its guards can't be edited by the lives.</li>
+      <li>A publish gate runs the editor checks, the village QA and the placement checks (props on the real ground) before anything goes out. 94 commits in three days.</li>
+      <li>Simplest first: one activity engine with activities as data; a fiddly source gets the simple fallback and a note, not a new framework.</li>
+    </ul>
+    <p class="note r">Limits: tested on one tablet and a PC; most house fronts are templates, not the real fronts; the next step on record is a hands-on tablet pass (claim a house, walk its stairs, ride to a shop).</p>
+  </div>
+</div></section>
+
+<section id="wish"><div class="wrap reveal">
+  <div class="wishbox">
+    <span class="num">YOUR TURN</span>
+    <h2>Which real place would you rebuild?</h2>
+    <p>The data to rebuild almost anywhere is already open: maps, height scans, land records. What's new is that a description is now enough to turn it into a place you can walk into. Pick somewhere you love, and imagine it alive with today's real weather.</p>
+    <p><a href="console.html">Another game built only by describing it →</a></p>
+  </div>
+</div></section>
+<section><div class="wrap reveal">
+  <span class="num">MORE</span>
+  <h2>The other paths</h2>
+  <div class="next">
+    <a href="./">The map <small>why, and where each project sits</small></a>
+    <a href="mind.html">The mind ladder <small>a new direction</small></a>
+    <a href="unseen.html">Looking for the Unseen <small>past the question edge</small></a>
+    <a href="vision.html">Vision <small>the question edge</small></a>
+    <a href="ddd.html">DDD <small>the question edge</small></a>
+    <a href="air.html">Beings in the air <small>the question edge</small></a>
+    <a href="swell.html">SWELL <small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot <small>the answer edge</small></a>
+    <a href="console.html">The game console <small>inside the circle</small></a>
+    <a href="knightless.html">Knightless <small>inside the circle</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">A real village, rebuilt · a private sandbox · page built with AI from the project's records of 2026-10-15 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script>
+(function(){ /* a made-up village from above: day turns to dusk, rain comes and goes, a bus runs, a plane crosses */
+  var c=document.getElementById('vil'),x=c.getContext('2d'),W=c.width,H=c.height,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var s=7,R=function(){s=(s*16807)%2147483647;return s/2147483647};
+  var road=function(t){return [W*.04+t*W*.92,H*.55+Math.sin(t*5.2)*H*.12]};
+  var houses=[],trees=[],drops=[];
+  for(var i=0;i<46;i++){var t=R(),p=road(t),side=R()<.5?-1:1,d=22+R()*70;houses.push({x:p[0]+R()*14,y:p[1]+side*d,w:14+R()*16,h:10+R()*12,r:R()*.5-.25,c:R()})}
+  for(var j=0;j<120;j++)trees.push({x:R()*W,y:R()*H,r:3+R()*6});
+  for(var k=0;k<160;k++)drops.push({x:R()*W,y:R()*H,v:4+R()*3});
+  var t0=performance.now();
+  function f(ms){var T=(ms-t0)/1000,day=.5+.5*Math.cos(T/9),rain=Math.max(0,Math.sin(T/7-1)),bus=(T/14)%1,plane=(T/6)%1.6;
+    var g=Math.round(18+30*day);x.fillStyle='rgb('+(g-6)+','+(g+14)+','+(g-2)+')';x.fillRect(0,0,W,H);
+    x.fillStyle='rgba(40,80,120,.55)';x.beginPath();x.ellipse(W*.22,H*.24,34,20,0,0,7);x.fill();
+    x.strokeStyle='rgba(190,190,200,'+(.35+.3*day)+')';x.lineWidth=9;x.beginPath();for(var a=0;a<=60;a++){var q=road(a/60);a?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.stroke();
+    trees.forEach(function(e){x.fillStyle='rgba(30,'+(70+50*day)+',40,.85)';x.beginPath();x.arc(e.x,e.y,e.r,0,7);x.fill()});
+    houses.forEach(function(e){x.save();x.translate(e.x,e.y);x.rotate(e.r);x.fillStyle='rgb('+Math.round(90+60*day+e.c*30)+','+Math.round(60+40*day)+','+Math.round(50+30*day)+')';x.fillRect(-e.w/2,-e.h/2,e.w,e.h);
+      x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=1;x.beginPath();x.moveTo(-e.w/2,0);x.lineTo(e.w/2,0);x.stroke();
+      if(day<.4&&e.c>.3){x.fillStyle='rgba(255,214,102,'+(.9-day*2)+')';x.fillRect(-2,-2,4,4)}x.restore()});
+    var b=road(bus);x.fillStyle='#ff6b4a';x.fillRect(b[0]-7,b[1]-4,14,8);
+    if(plane<1){var px=-20+plane*(W+40),py=H*.9-plane*H*.75;x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(px-60,py+45);x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(px,py,2.5,0,7);x.fill()}
+    if(rain>.05){x.strokeStyle='rgba(180,200,255,'+(.35*rain)+')';x.lineWidth=1;drops.forEach(function(d){d.y+=d.v;d.x+=1;if(d.y>H){d.y=0;d.x=R()*W}x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y-8);x.stroke()})}
+    x.fillStyle='rgba(6,7,11,'+(.35*(1-day))+')';x.fillRect(0,0,W,H);
+    if(!reduce)requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>

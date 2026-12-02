@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Knightless · an online RPG where becoming is the reward</title>
+<meta name="description" content="Knightless: an online role-playing game on Roblox, silly on the surface and sincere underneath, built on six laws that put becoming over looping. The knights are gone; whoever chooses to act steps up.">
+<link rel="stylesheet" href="site.css">
+<style>
+#mirror{width:100%;aspect-ratio:16/10;display:block;border-radius:12px;background:#080a14;cursor:pointer}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mbtns button{background:none;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:10px;cursor:pointer}
+.mbtns button:hover{border-color:var(--a)}
+#mcap{min-height:2.8em;font-size:14px;color:var(--dim);margin-top:10px}
+#mcap b{color:#ffd666}
+.laws{counter-reset:l;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.laws li{counter-increment:l;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px 58px;position:relative;background:var(--bg2)}
+.laws li::before{content:counter(l);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--mono);background:rgba(169,139,255,.16);color:#a98bff}
+.laws h4{margin:0 0 6px;font-size:16px}
+.laws .sd{margin:0;font-size:14px;color:var(--dim)}
+.cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:16px}
+.cls div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2);font-size:13.5px;color:var(--dim)}
+.cls b{display:block;color:var(--ink);font-size:16px}
+.cls i{font-style:normal;font:600 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ffd666}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="./"><i></i>Dds</a><span class="crumb">/ Knightless</span>
+  <a class="l" href="#idea">The idea</a>
+  <a class="l" href="#laws">The six laws</a>
+  <span class="sp"></span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Expert</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" data-mode="drift" data-hue="169,139,255" aria-hidden="true"></canvas>
+  <div class="wrap herogrid">
+  <div class="herotext">
+    <div class="where c"><i></i>Inside the circle</div>
+    <div class="kicker">Knightless</div>
+    <h1>The knights are gone. <em>Who steps up?</em></h1>
+    <p class="lede">An online role-playing game on Roblox. Silly on the surface, sincere underneath: you fight sleepwalking monsters, find gear with ridiculous names, build a home and level up with friends. Under it runs one idea: hope used to come from effort that pays off later, and when that stops being predictable, becoming someone has to be its own reward.</p>
+    <div class="cta">
+      <a class="btn p" href="#idea">The idea <small>for everyone</small></a>
+      <a class="btn" href="#laws">The six laws <small>what every feature answers to</small></a>
+    </div>
+  </div>
+  <div class="toy">
+    <canvas id="mirror" width="560" height="350" aria-label="The Mirror Trial: you face your reflection by a still pool. It copies you a beat late and reflects every hit back at you."></canvas>
+    <div class="mbtns"><button type="button" id="hit">Attack</button><button type="button" id="lower">Lower your weapon</button></div>
+    <div id="mcap" aria-live="polite">The Mirror Trial. Your reflection wears your gear, copies your moves a beat late, and sends every hit back. Try to win.</div>
+  </div>
+  </div>
+</header>
+<div class="tldr"><div class="wrap"><div class="box">
+  <div class="wow"><span>A full online RPG with six classes, seven regions, nine chapters and a level-60 ending whose last page is written in your own hand, where the hardest fight is won by lowering your weapon.</span><small>211 commits</small></div>
+  <div class="tiles"><details class="tile"><summary><b>6</b><span>classes</span></summary><p>Warrior, Mage, Priest, Knight, Jester and the Snoozer, the class everyone laughs at, which grows by resting and fishes up gear every class can wear.</p></details><details class="tile"><summary><b>9</b><span>chapters</span></summary><p>Each one handed out and taken back by the Advice Crow, ending at level 60 with the last page of your journal.</p></details><details class="tile"><summary><b>6</b><span>laws</span></summary><p>Every system, zone, item and line of text answers to them. When a feature clashes with a law, the law wins.</p></details><details class="tile"><summary><b>not public</b><span>status</span></summary><p>Built and playtested, with a backlog of fairness fixes still open. It isn't released.</p></details></div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-built: code, art pipeline, story text and QA by AI models</span><span><i style="background:var(--computed)"></i>the world, story and laws are mine</span><span><i style="background:var(--open)"></i>balance is first-pass; some numbers unmeasured</span></div>
+</div></div></div>
+
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The idea, in plain words</h2>
+  <p>A game that hands out hope a different way: not "work now, get paid later", but "who you become is the prize".</p>
+</div></div>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">01 · THE WORLD</span>
+    <h2>Nobody is born for the job</h2>
+    <p>Long ago, the First Architects shaped the world of Zibbitz from three forces (Gold, Tide and Sky), then stepped back into the fabric of creation. Their knights went with them, to stand guard on the inside of the door. Since then the realms have been unguarded, and whoever shows up steps up.</p>
+    <p>You have no royal blood, no prophecy, no chosen homeland. You're simply someone who chooses to act. The monsters aren't evil: each one is a sleepwalker stuck in an old loop, and a fight is how you help it wake. One day you find a diary page written in your own handwriting.</p>
+    <p class="note">Three ways to read it: a younger player sees a funny adventure with cool gear; an older one sees that the creatures aren't really bad and the world is being put back together; an adult sees inherited beliefs, systems running outdated instructions, and whether creating beats destroying.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 400 230" role="img" aria-label="The spine of the game: know, then become, then create.">
+      <g font-size="16" font-weight="700" text-anchor="middle" fill="#e9ecf4"><text x="70" y="70">Know</text><text x="200" y="70">Become</text><text x="330" y="70">Create</text></g>
+      <g stroke="#a98bff" stroke-width="2" fill="none"><path d="M108 64 H160"/><path d="M240 64 H292"/><path d="M152 58 l8 6 -8 6"/><path d="M284 58 l8 6 -8 6"/></g>
+      <g font-size="12.5" text-anchor="middle" fill="#9aa1b5"><text x="70" y="96">how things work</text><text x="200" y="96">who you are</text><text x="330" y="96">something new</text></g>
+      <g font-size="12" fill="#9aa1b5"><text x="20" y="150">The question for every feature is never</text><text x="20" y="172" fill="#e9ecf4">"is this rewarding?" but</text><text x="20" y="196" fill="#ffd666" font-weight="700" font-size="14">"who does this make the player become?"</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="plain-only" id="laws"><div class="wrap reveal">
+  <span class="num">02 · THE SIX LAWS</span>
+  <h2>What every feature answers to</h2>
+  <ol class="laws">
+    <li><h4>Gravity over content</h4><div class="sd">Worlds are cheap and meaning is scarce. One item with a story beats ten with bigger numbers. Will a player still care about this a month from now?</div></li>
+    <li><h4>Stakes are real, loss is kind</h4><div class="sd">You can lose time, a run, a chance, never by accident. A full bag, a misclick, a crash or a disconnect never costs you anything, and a bad streak always ends.</div></li>
+    <li><h4>Becoming over looping</h4><div class="sd">A reward loop that changes nothing about who you are is a slot machine. A stuck loop is exactly what a monster is.</div></li>
+    <li><h4>Witness makes meaning</h4><div class="sd">Statues, home museums, titles earned by deeds, guestbooks. A monument records what someone did, never who is better.</div></li>
+    <li><h4>Others are a plus</h4><div class="sd">Another player nearby must never make your game worse: never cost you a drop, a kill or a spot. Every shared system is meant to be positive-sum.</div></li>
+    <li><h4>Bridge, not escape</h4><div class="sd">A session should end with you feeling stronger, not drained. Natural stopping points everywhere; leaving is never punished. Rest is part of growth.</div></li>
+  </ol>
+</div></section>
+
+<section class="plain-only"><div class="wrap reveal">
+  <span class="num">03 · WHO YOU CAN BE</span>
+  <h2>Six classes, six ways to wake the world</h2>
+  <p>Each class answers two questions: which force it draws on, and how it reconnects what came apart.</p>
+  <div class="cls">
+    <div><b>Warrior</b><i>gold · melee</i><br>Force: shakes stale loops loose.</div>
+    <div><b>Mage</b><i>sky · magic</i><br>Pattern: rewrites outdated instructions.</div>
+    <div><b>Priest</b><i>tide · support</i><br>Mending: gently re-ties broken links.</div>
+    <div><b>Knight</b><i>gold + tide · defence</i><br>Holding: a safe bubble for others to grow in.</div>
+    <div><b>Jester</b><i>sky + tide · utility</i><br>Surprise: humour that breaks predictable loops.</div>
+    <div><b>Snoozer</b><i>gold + sky · rest</i><br>Waking: the class everyone laughs at, and the closest to the truth.</div>
+  </div>
+  <p class="note" style="margin-top:22px">Gear is an everyday thing with a grand title: the Laundry-Day Warlord, the Endless Buffet Emperor, the Bubble-Bath Archmage. Its rarity says how vividly the Architect remembered that day.</p>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">04 · THE HIDDEN RANK</span>
+    <h2>The one rank nobody is told about</h2>
+    <p>There are 21 ranks, each a single word, and one more that stays hidden until someone earns it: the Awakarch. It goes to someone who no longer needs the world to give them hope, because they've learned to make it.</p>
+    <p>That's the game's north star: a player should leave a little more able to create meaning on their own. Its health is measured by players coming back by choice, playing together, making things and giving gifts, never by raw hours played.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 400 210" role="img" aria-label="Seven regions in a row, from Hearthward to the Endgame Crossings, with the Mirror Trial in the Lakelands.">
+      <g font-size="12" fill="#e9ecf4" text-anchor="middle">
+        <circle cx="40" cy="60" r="16" fill="#3a2f1a" stroke="#ffd666"/><text x="40" y="100">Hearthward</text>
+        <circle cx="95" cy="120" r="14" fill="#1d2a1a" stroke="#4fe0a0"/><text x="95" y="158">Meadows</text>
+        <circle cx="150" cy="50" r="14" fill="#1a2433" stroke="#9fb4ff"/><text x="150" y="88">Cold North</text>
+        <circle cx="205" cy="130" r="14" fill="#1d2a1a" stroke="#4fe0a0"/><text x="205" y="168">Western Wilds</text>
+        <circle cx="260" cy="60" r="16" fill="#14243a" stroke="#7cd4ff"/><text x="260" y="100">Lakelands</text>
+        <circle cx="315" cy="135" r="14" fill="#231a3a" stroke="#a98bff"/><text x="315" y="173">Dreamlands</text>
+        <circle cx="365" cy="60" r="16" fill="#3a1a22" stroke="#ff7a9c"/><text x="365" y="100">Crossings</text>
+      </g>
+      <path d="M56 64 L83 112 M106 112 L138 60 M162 58 L195 122 M216 122 L248 70 M274 70 L304 125 M326 126 L352 72" stroke="#2a3350" stroke-dasharray="3 3"/>
+      <text x="260" y="30" text-anchor="middle" font-size="11" fill="#ffd666">the Mirror Trial</text>
+    </svg>
+    <p class="tcap">Seven regions, each with one landmark that holds its whole myth.</p>
+  </div>
+</div></section>
+
+<!-- ============================ PART TWO ============================ -->
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>The work, for experts</h2>
+  <p>Luau on Roblox, a generated gear pipeline, a story bible and a foundation as canon, and a QA harness. 211 commits from 2026-10-02.</p>
+</div></div>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">A · CANON FIRST</span>
+    <ul class="tight">
+      <li>Two canon files rule everything: a foundation (why the world exists: the six laws, red lines, a feature test, the north star) and a story bible (what is true inside it). Both are mine; the game follows the closest reading while a question is open.</li>
+      <li>A feature test every change must pass: which realm it lives in, who it makes the player become, whether another player nearby makes it better or worse.</li>
+      <li>Canon questions found while building are logged for me to settle rather than decided in code (eight open: e.g. whether fishing EXP counts as a "drop", or what a Snoozer's kills drop).</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">B · WHAT'S BUILT</span>
+    <table><tbody>
+      <tr><td>classes</td><td class="n">6</td></tr>
+      <tr><td>regions</td><td class="n">7</td></tr>
+      <tr><td>story chapters</td><td class="n">9 (finales at Lv10 to Lv58)</td></tr>
+      <tr><td>ranks</td><td class="n">21 + 1 hidden</td></tr>
+      <tr><td>fishing gear tiers (Snoozer)</td><td class="n">19</td></tr>
+      <tr><td>commits</td><td class="n">211</td></tr>
+    </tbody></table>
+    <p class="dim" style="font-size:14.5px">Also built: pets with food-steered evolutions, homes with museums, likes and guestbooks, trading, enhancement with safe early steps, tales and landmarks, a dodge roll, presence poses, a world boss that wanders to you.</p>
+  </div>
+</div></section>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">C · HOW IT'S MADE</span>
+    <ul class="tight">
+      <li>Game code in Luau, organised by feature manifests and installed into the editor by one script; the files are the truth.</li>
+      <li>Gear sets are generated from written briefs by a pipeline (meshes, icons, names), each set a joke with a story.</li>
+      <li>Balance is simulated outside the game (kill times, damage taken per even fight, levelling pace per class) before it's tuned in play.</li>
+      <li>A QA harness with quick and full suites, static checks and data checks; failure patterns are kept as a living list.</li>
+    </ul>
+  </div>
+  <div>
+    <span class="num">D · WHAT'S STILL WRONG</span>
+    <p class="note r">The foundation audit ranks open fairness fixes by how many players they hurt: ground drops are first come, first served (Law 5); one drop per kill is shared by all fighters, so helping a stranger halves your own chance (Law 5); drops vanish after 25 seconds, so one missed mid-fight is lost by accident (Law 2); no movement anti-cheat beyond server distance checks. The Snoozer's balance is a first guess, and many polish items (animations, sounds, icons) are first-pass.</p>
+  </div>
+</div></section>
+
+<section id="wish"><div class="wrap reveal">
+  <div class="wishbox">
+    <span class="num">YOUR TURN</span>
+    <h2>What would you play to become?</h2>
+    <p>Most games are built around a reward you collect. Try designing one around who it turns you into: what would a player be able to do, at the dinner table, after a month of playing it?</p>
+    <p><a href="village.html">A different kind of game: a real village, rebuilt →</a></p>
+  </div>
+</div></section>
+<section><div class="wrap reveal">
+  <span class="num">MORE</span>
+  <h2>The other paths</h2>
+  <div class="next">
+    <a href="./">The map <small>why, and where each project sits</small></a>
+    <a href="mind.html">The mind ladder <small>a new direction</small></a>
+    <a href="unseen.html">Looking for the Unseen <small>past the question edge</small></a>
+    <a href="vision.html">Vision <small>the question edge</small></a>
+    <a href="ddd.html">DDD <small>the question edge</small></a>
+    <a href="air.html">Beings in the air <small>the question edge</small></a>
+    <a href="swell.html">SWELL <small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot <small>the answer edge</small></a>
+    <a href="console.html">The game console <small>inside the circle</small></a>
+    <a href="village.html">A real village, rebuilt <small>inside the circle</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Knightless · an online RPG in the making · page built with AI from the project's records of 2026-10-04 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script>
+(function(){ /* the Mirror Trial: attacking only hurts you; stand still five seconds and the reflection calms */
+  var c=document.getElementById('mirror'),x=c.getContext('2d'),W=c.width,H=c.height,cap=document.getElementById('mcap');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hp=100,still=-1,won=false,swing=0,echo=0,flash=0,t0=performance.now(),last=0,hits=0;
+  function fig(cx,flip,arm,col){x.strokeStyle=col;x.lineWidth=4;x.lineCap='round';var by=H*.62;
+    x.beginPath();x.arc(cx,by-78,13,0,7);x.stroke();x.beginPath();x.moveTo(cx,by-64);x.lineTo(cx,by-18);x.lineTo(cx-14,by+20);x.moveTo(cx,by-18);x.lineTo(cx+14,by+20);x.stroke();
+    var ang=arm?-1.1:.9,ax=cx+flip*Math.cos(ang)*30,ay=by-52+Math.sin(ang)*30;x.beginPath();x.moveTo(cx,by-52);x.lineTo(ax,ay);x.stroke();
+    x.strokeStyle='#e9ecf4';x.lineWidth=3;x.beginPath();x.moveTo(ax,ay);x.lineTo(ax+flip*Math.cos(ang-.5)*34,ay+Math.sin(ang-.5)*34*(arm?1:-1));x.stroke()}
+  function say(h){cap.innerHTML=h}
+  document.getElementById('hit').onclick=function(){if(won)return reset();still=-1;swing=1;echo=1.4;hits++;hp=Math.max(0,hp-18);flash=1;
+    say(hp>0?'It copies you a beat late and every hit comes back. <b>'+hp+' HP left.</b> Standard combat can\'t win this.':'Down. The reflection only ever matched you. Get up and try something else.');if(hp<=0)setTimeout(function(){hp=100;draw()},1600)};
+  document.getElementById('lower').onclick=function(){if(won)return reset();still=performance.now();say('You lower your weapon. The reflection mirrors your stance… stand still.')};
+  function reset(){won=false;hp=100;still=-1;hits=0;say('The Mirror Trial. Your reflection wears your gear, copies your moves a beat late, and sends every hit back. Try to win.')}
+  function draw(ms){ms=ms||performance.now();var T=(ms-t0)/1000,dt=(ms-last)/1000;last=ms;
+    swing=Math.max(0,swing-dt*3);echo=Math.max(0,echo-dt*3);flash=Math.max(0,flash-dt*2);
+    var calm=won?1:(still>0?Math.min(1,(ms-still)/5000):0);
+    if(!won&&still>0&&ms-still>=5000){won=true;say('<b>ZAPLOO!</b> The reflection calms and re-links. Epithet earned'+(hits?'':' for a zero-hit clear')+': <b>Who Stood Still</b>. Tap a button to try again.')}
+    x.fillStyle='#080a14';x.fillRect(0,0,W,H);
+    var g=x.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,'rgba(124,212,255,.18)');g.addColorStop(1,'rgba(124,212,255,.02)');x.fillStyle=g;x.fillRect(0,H*.72,W,H*.28);
+    x.strokeStyle='rgba(124,212,255,.35)';x.lineWidth=1;for(var i=0;i<5;i++){x.beginPath();x.ellipse(W/2,H*.82+i*9,60+i*40+6*Math.sin(T+i),3+i,0,0,7);x.stroke()}
+    var hot='rgba(255,107,74,'+(.6+.4*flash)+')',col=won?'#ffd666':'rgba(169,139,255,'+(.95-.5*calm)+')';
+    fig(W*.33,1,swing>.3&&still<0,'#e9ecf4');fig(W*.67,-1,echo>.3&&echo<1.1&&still<0,col);
+    if(still>0&&!won){x.strokeStyle='#ffd666';x.lineWidth=3;x.beginPath();x.arc(W/2,H*.2,18,-1.57,-1.57+6.283*calm);x.stroke();x.fillStyle='#ffd666';x.font='600 12px system-ui';x.textAlign='center';x.fillText(Math.ceil(5-calm*5)+'',W/2,H*.2+4)}
+    if(won){x.fillStyle='rgba(255,214,102,'+(.5+.5*Math.sin(T*4))+')';x.font='800 28px system-ui';x.textAlign='center';x.fillText('ZAPLOO!',W/2,H*.22)}
+    x.fillStyle='rgba(255,255,255,.08)';x.fillRect(20,18,160,8);x.fillStyle=hp>40?'#4fe0a0':hot;x.fillRect(20,18,1.6*hp,8);x.fillStyle='#9aa1b5';x.font='12px system-ui';x.textAlign='left';x.fillText('you',20,42);x.textAlign='right';x.fillText('your reflection',W-20,42);
+    if(!reduce)requestAnimationFrame(draw)}
+  requestAnimationFrame(draw);
+  if(reduce){document.getElementById('hit').addEventListener('click',function(){setTimeout(draw,0)});document.getElementById('lower').addEventListener('click',function(){var k=setInterval(function(){draw();if(won)clearInterval(k)},250)})}
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
