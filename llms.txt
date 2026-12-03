@@ -21,7 +21,8 @@ These files are never edited after they are posted. Changes are added underneath
 - [Vision](https://zibbitz.co/vision.html): waking a trained language model into something that changes its own design
 - [DDD](https://zibbitz.co/ddd.html): a speculative model, machine-checked in Lean
 - [Beings in the air](https://zibbitz.co/air.html): a cross-sensor search of public data
-- [Looking for the Unseen](https://zibbitz.co/unseen.html): eight searches for something nobody has imagined
-- [Sansheng](https://zibbitz.co/sansheng.html): rebuilding from three instead of two
+- [Looking for the Unseen](https://zibbitz.co/unseen.html): eight searches for something nobody has imagined, then single acts placed on the mind-ladder board
+- [Things worth a look](https://zibbitz.co/worth.html): 43 odd, striking or unexplained bits the hunt left, each tagged firm, weak or taken back
+- [Sansheng](https://zibbitz.co/sansheng.html): rebuilding from three instead of two; it left a toolkit (Touchstone, the third eye, a sharper board)
 - [The mind ladder](https://zibbitz.co/mind.html): what a person's brain can learn to do on its own
 - [SWELL](https://zibbitz.co/swell.html), [The Tidy Tortoise](https://zibbitz.co/toypick.html), [The game console](https://zibbitz.co/console.html), [A real village](https://zibbitz.co/village.html), [Knightless](https://zibbitz.co/knightless.html)
