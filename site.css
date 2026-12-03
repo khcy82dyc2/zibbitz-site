@@ -168,6 +168,7 @@ section.fold.closed>.wrap{max-height:300px;overflow:hidden;-webkit-mask-image:li
 
 /* purpose pass */
 .tldr .box .wow{grid-column:1/-1;font-size:clamp(20px,2.3vw,26px);line-height:1.35;font-weight:640;color:var(--ink);letter-spacing:-.01em;display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.chg{display:block;font:400 13.5px/1.5 var(--sans,inherit);color:var(--assumed);margin-top:10px;letter-spacing:0;text-transform:none}
 .tldr .box .wow small{flex:none;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--b);border:1px solid rgba(169,139,255,.4);border-radius:999px;padding:7px 11px;margin-top:4px}
 .tldr .box .row{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--line);padding-top:14px}
 @media (max-width:860px){.tldr .box .row{grid-template-columns:1fr 1fr}.tldr .box .wow{flex-direction:column}}

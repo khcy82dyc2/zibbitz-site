@@ -1,0 +1,11 @@
+# ZIBBITZ RECORD · LEDGER
+# Every file of the add-only record, in the order it was posted. Lines are only ever appended.
+# Columns: posted (UTC) · kind · SHA-256 of the file's bytes · file (or the sealed entry's name).
+# Check a file: compute its SHA-256 and compare. An outside date for each file is in record/<file>.ots
+# (OpenTimestamps; check with `ots verify <file>.ots`). A sealed line's text is published later as
+# record/<name>.txt and must hash to the same value.
+2026-12-03T17:04Z  bets       9a6f5d353a958695afe9bc0fa6abf42d16ae322b06f487ddd94f54b901db12ac  bets-2026-12-03.txt
+2026-12-03T17:04Z  questions  876d637ff7565ac761d86ec75d7f75be3cf75ae85aaafc2a3f4993c9793c6691  questions-2026-12-03.txt
+2026-12-03T17:04Z  review     9d73f9d6092d7c9c100cb653a9471e49aa866fe99c79d53ddbba947d929c0580  review-1.md
+2026-12-03T17:04Z  review     42485f0eaf935fdeaea984b2b93eb014fdd6019c5aa07923eb522654d80017a9  review-2.md
+2026-12-03T17:04Z  review     827b8289fa12c59e3c9357a3cff8e34ee15bad68fe87e8ced0e570c03a58e09e  review-3.md

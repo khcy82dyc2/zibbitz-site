@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bets, dated · Dds's predictions as a record built to be scored</title>
+<meta name="description" content="Dds's predictions, written as dated bets: what most people and the AIs of the day believed instead, what would prove each one wrong, and when to judge it. Dated questions beside them. Nothing is edited after it is posted, and misses stay.">
+<link rel="stylesheet" href="site.css">
+<style>
+.herotext h1{font-size:clamp(38px,4.6vw,62px)}
+#tl{width:100%;display:block}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.tally b{display:block;font:700 24px/1 var(--mono)}
+.tally span{font-size:12.5px;color:var(--faint)}
+.bets{display:grid;gap:14px;margin-top:22px}
+.bet{padding:20px 22px}
+.bet .bn{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ff7a9c;display:block;margin-bottom:8px}
+.bet.q .bn{color:#7cd4ff}
+.bet h3{margin:0 0 6px;font-size:20px;line-height:1.3}
+.bet .judge{margin:0 0 12px;font-size:14px;color:var(--faint)}
+.bet .judge b{color:var(--ink)}
+.bet dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:8px 16px;margin:0;font-size:15.5px}
+.bet dt{color:var(--faint);font:600 12px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding-top:2px}
+.bet dd{margin:0;color:var(--dim)}
+@media (max-width:640px){.bet dl{grid-template-columns:1fr;gap:2px}.bet dd{margin-bottom:8px}}
+.bet .src{margin:12px 0 0;font-size:13px;color:var(--faint)}
+.upd{margin-top:12px;border-left:3px solid #ffd666;padding:6px 12px;font-size:15px;color:var(--dim)}
+.upd b{color:#ffd666}
+.plainlist{margin:14px 0 0;padding-left:20px;color:var(--dim);font-size:15.5px}
+.plainlist li{margin:8px 0}
+.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.rules li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2);font-size:15.5px;color:var(--dim)}
+.rules li b{font:700 14px var(--mono);color:#ffd666;white-space:nowrap}
+code.h{font:12px var(--mono);word-break:break-all;color:var(--dim)}
+td.n{white-space:nowrap}
+pre.cmd{white-space:pre-wrap;font-size:13.5px}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="./"><i></i>Dds</a><span class="crumb">/ Bets</span>
+  <a class="l" href="#measured">What's measured</a>
+  <a class="l" href="#bets">The bets</a>
+  <a class="l" href="#questions">Questions</a>
+  <a class="l" href="#sealed">Sealed</a>
+  <span class="sp"></span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Expert</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" data-mode="drift" data-hue="255,122,156" aria-hidden="true"></canvas>
+  <div class="wrap herogrid">
+  <div class="herotext">
+    <div class="where q"><i></i>A record built to be scored</div>
+    <div class="kicker">Bets, dated</div>
+    <h1>What I bet, and when to judge it</h1>
+    <p class="lede">My predictions, written as dated bets. Each says what most people and the AIs of the day believed instead, what would prove me wrong, and when it can be judged. Nothing here is edited after it goes up. Misses stay.</p>
+    <div class="cta">
+      <a class="btn p" href="#bets">The bets <small>7 so far</small></a>
+      <a class="btn" href="#work">Check the record <small>fingerprints and dates</small></a>
+    </div>
+  </div>
+  <div class="toy">
+    <svg id="tl" viewBox="0 0 640 250" role="img" aria-label="A timeline from 2023 to 2036. Today, 3 December 2026, is marked. Each bet sits at the date it can be judged: Checking becomes cheap, 31 December 2028; AI does most of the reviewing, and one person runs the whole circle, 31 December 2030; Scientists gradually stop publishing papers, 31 January 2028; The useful human work moves to finding questions nobody has asked, 31 December 2030; The job coming for all of us is being a wisher, 31 December 2035; Memorised skills and knowledge stop being what counts, 31 December 2030; Opus 5.5 and Fable 5.2 are early AGI, 31 December 2036."><path d="M40 190 H600" stroke="#5d6479" stroke-width="2"/><path d="M40.0 190 v8" stroke="#5d6479" stroke-width="1.5"/><text x="40.0" y="222" text-anchor="middle" font-size="16" fill="#9aa1b5">2023</text><path d="M80.0 190 v8" stroke="#5d6479" stroke-width="1.5"/><path d="M120.0 190 v14" stroke="#5d6479" stroke-width="1.5"/><text x="120.0" y="222" text-anchor="middle" font-size="16" fill="#9aa1b5">2025</text><path d="M160.0 190 v8" stroke="#5d6479" stroke-width="1.5"/><path d="M200.0 190 v8" stroke="#5d6479" stroke-width="1.5"/><text x="200.0" y="222" text-anchor="middle" font-size="16" fill="#9aa1b5">2027</text><path d="M240.0 190 v8" stroke="#5d6479" stroke-width="1.5"/><path d="M280.0 190 v8" stroke="#5d6479" stroke-width="1.5"/><text x="280.0" y="222" text-anchor="middle" font-size="16" fill="#9aa1b5">2029</text><path d="M320.0 190 v14" stroke="#5d6479" stroke-width="1.5"/><path d="M360.0 190 v8" stroke="#5d6479" stroke-width="1.5"/><text x="360.0" y="222" text-anchor="middle" font-size="16" fill="#9aa1b5">2031</text><path d="M399.9 190 v8" stroke="#5d6479" stroke-width="1.5"/><path d="M440.0 190 v8" stroke="#5d6479" stroke-width="1.5"/><text x="440.0" y="222" text-anchor="middle" font-size="16" fill="#9aa1b5">2033</text><path d="M480.0 190 v8" stroke="#5d6479" stroke-width="1.5"/><path d="M520.0 190 v14" stroke="#5d6479" stroke-width="1.5"/><text x="520.0" y="222" text-anchor="middle" font-size="16" fill="#9aa1b5">2035</text><path d="M559.9 190 v8" stroke="#5d6479" stroke-width="1.5"/><path d="M196.8 30 V190" stroke="#ffd666" stroke-dasharray="3 4" stroke-width="1.5"/><text x="190.8" y="24" text-anchor="end" font-size="15" fill="#ffd666">posted 3 Dec 2026</text><path d="M41.5 190 V150" stroke="#a98bff" stroke-width="1.5"/><text x="41.5" y="142" font-size="14" fill="#a98bff">first said, Jan 2023</text><g><circle cx="279.9" cy="172" r="10" fill="#ff7a9c"/><text x="279.9" y="176.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0d16">1</text><title>Bet 1: Checking becomes cheap · judge on 31 December 2028</title></g><g><circle cx="359.9" cy="172" r="10" fill="#ff7a9c"/><text x="359.9" y="176.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0d16">2</text><title>Bet 2: AI does most of the reviewing, and one person runs the whole circle · judge on 31 December 2030</title></g><g><circle cx="243.2" cy="172" r="10" fill="#ff7a9c"/><text x="243.2" y="176.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0d16">3</text><title>Bet 3: Scientists gradually stop publishing papers · judge on 31 January 2028</title></g><g><circle cx="359.9" cy="146" r="10" fill="#ff7a9c"/><text x="359.9" y="150.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0d16">4</text><title>Bet 4: The useful human work moves to finding questions nobody has asked · judge on 31 December 2030</title></g><g><circle cx="559.8" cy="172" r="10" fill="#ff7a9c"/><text x="559.8" y="176.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0d16">5</text><title>Bet 5: The job coming for all of us is being a wisher · judge on 31 December 2035</title></g><g><circle cx="359.9" cy="120" r="10" fill="#ff7a9c"/><text x="359.9" y="124.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0d16">6</text><title>Bet 6: Memorised skills and knowledge stop being what counts · judge on 31 December 2030</title></g><g><circle cx="599.9" cy="172" r="10" fill="#ff7a9c"/><text x="599.9" y="176.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0d16">7</text><title>Bet 7: Opus 5.5 and Fable 5.2 are early AGI · judge on 31 December 2036</title></g></svg>
+    <div class="tcap">Each bet sits at the date it can be judged. The first falls due in January 2028.</div>
+    <div class="tally"><div><b style="color:#ff7a9c">7</b><span>bets</span></div><div><b style="color:#7cd4ff">5</b><span>dated questions</span></div><div><b>0</b><span>sealed</span></div></div>
+  </div>
+  </div>
+</header>
+<div class="tldr"><div class="wrap"><div class="box">
+  <div class="wow"><span>What this site measures: how far one person with AI can push toward the outside of what's known. Anything too easy, dead-ended or getting expensive is dropped on purpose. The bets below are the future that ruler comes from, written down so a later reader can score them.</span><small>add-only · since 3 Dec 2026</small></div>
+  <div class="sure"><span><i style="background:var(--computed)"></i>Every record file is listed with its SHA-256 in a ledger that only grows</span><span><i style="background:var(--assumed)"></i>Where a loose bet was made checkable, the bet says who sharpened it</span><span><i style="background:var(--open)"></i>5 of 5 files don't carry an outside timestamp yet; until they do, their dates are the site's own word.</span></div>
+</div></div></div>
+
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The bets, in plain words</h2>
+  <p>What's measured, the bets, the ones that can't be scored, the dated questions, and what's sealed. Each bet and question is written to stand alone if it's cut out of this page.</p>
+</div></div>
+
+<section class="plain-only" id="measured"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">01 · WHAT'S MEASURED</span>
+    <h2>One ruler, two exhibits</h2>
+    <p>This site measures how far one person with AI can push toward the outside of what's known. The first exhibit is the site itself: ten projects in two months, October to early December 2026, done by that ruler before any outside reader had judged them. The second exhibit is what three AI reviewers said about it on 3 December 2026, given the site cold. Their transcripts are on the <a href="answers.html#reviews">answers page</a>, word for word.</p>
+  </div>
+  <div class="card">
+    <span class="k" style="font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--b)">Three rules for dropping a thing</span>
+    <ul class="rules">
+      <li><b>Too easy?</b><span>Drop it. Easy means AI already has it.</span></li>
+      <li><b>Dead end?</b><span>Drop it, and write the zero down.</span></li>
+      <li><b>Getting expensive?</b><span>Drop it. What costs a lot today will cost little soon.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="plain-only" id="bets"><div class="wrap reveal">
+  <span class="num">02 · THE BETS</span>
+  <h2>7 bets, each with its own test and date</h2>
+  <div class="bets"><article class="card bet" id="bet-1"><span class="bn">Bet 1</span><h3>Checking becomes cheap</h3><p class="judge">Judge on <b>31 December 2028</b> · posted 2026-12-03</p><dl><dt>Posted</dt><dd>2026-12-03</dd><dt>Made by</dt><dd>Dds (zibbitz.co)</dd><dt>First said</dt><dd>3 December 2026, on zibbitz.co/answers.html: &quot;If checking stays expensive while AI grows, the review&#x27;s ruler wins and these answers were wrong.&quot;</dd><dt>Bet</dt><dd>As AI grows, checking work (reviewing it, rerunning its analysis, reading its proofs) becomes cheap and fast, so work left unchecked today can be checked later by anyone at little cost.</dd><dt>The view of the day</dt><dd>Checking stays the slow, costly step, and cheaper checking is not better checking. Two of three AI reviews of this site on 3 December 2026 said so in their own words: &quot;cheaper checking doesn&#x27;t automatically mean better checking&quot; (review 3) and &quot;the new ruler depends on the old one&quot; (review 2).</dd><dt>Why Dds thinks otherwise</dt><dd>Checking is the part AI is making cheap fastest, and reviewers are already buried under more AI-made work than people can read.</dd><dt>Wrong if</dt><dd>By the end of 2028, an independent check of one result like those on zibbitz.co (a strong AI model from a different family rerunning a project&#x27;s analysis from its records, or reading a proof library line by line and listing its faults) still costs more than one month of a consumer AI subscription, or still needs a week of a human specialist&#x27;s time.</dd><dt>Judge on</dt><dd>31 December 2028</dd><dt>Sharpened by</dt><dd>the AI that keeps this record (Claude Opus 5.5) wrote the test, the price line and the date.</dd></dl><p class="src">From <a href="record/bets-2026-12-03.txt">record/bets-2026-12-03.txt</a> · <a href="#bet-1">link to this bet</a></p></article><article class="card bet" id="bet-2"><span class="bn">Bet 2</span><h3>AI does most of the reviewing, and one person runs the whole circle</h3><p class="judge">Judge on <b>31 December 2030</b> · posted 2026-12-03</p><dl><dt>Posted</dt><dd>2026-12-03</dd><dt>Made by</dt><dd>Dds (zibbitz.co)</dd><dt>First said</dt><dd>3 December 2026, on zibbitz.co/answers.html: &quot;Reviewers are already buried under more AI-made work than people can read, so AI will end up doing most of the reviewing. After that, one person runs the whole circle: idea, build, review, landing.&quot;</dd><dt>Bet</dt><dd>Review moves to AI because people can no longer keep up with AI-made work, and one person with AI carries work from idea through review to landing.</dd><dt>The view of the day</dt><dd>Real review needs other people; one person with AI is a closed loop. Review 3 (3 December 2026): &quot;The author needs people who can genuinely disagree with the work.&quot; Review 2: &quot;One model family grades its own work ... Admitting this doesn&#x27;t fix it.&quot;</dd><dt>Why Dds thinks otherwise</dt><dd>People can&#x27;t read everything AI now makes, so the reviewing has to move to AI; working alone will grow its own rules for staying honest.</dd><dt>Wrong if</dt><dd>By the end of 2030 there is no major field of research in which most first-round reviews of submitted work are written by AI, with people at most signing them off.</dd><dt>Judge on</dt><dd>31 December 2030</dd><dt>Sharpened by</dt><dd>the AI that keeps this record (Claude Opus 5.5) wrote the test and the date.</dd></dl><p class="src">From <a href="record/bets-2026-12-03.txt">record/bets-2026-12-03.txt</a> · <a href="#bet-2">link to this bet</a></p></article><article class="card bet" id="bet-3"><span class="bn">Bet 3</span><h3>Scientists gradually stop publishing papers</h3><p class="judge">Judge on <b>31 January 2028</b> · posted 2026-12-03</p><dl><dt>Posted</dt><dd>2026-12-03</dd><dt>Made by</dt><dd>Dds (zibbitz.co)</dd><dt>First said</dt><dd>January 2023, by Dds&#x27;s own account, with five years given. No copy from 2023 is on this site; the earliest dated copy is zibbitz.co/answers.html of 3 December 2026: &quot;Scientists gradually stop publishing papers. I wrote that one in January 2023 and gave it five years.&quot;</dd><dt>Bet</dt><dd>Within five years of January 2023, scientists gradually stop publishing papers.</dd><dt>The view of the day</dt><dd>Papers stay the currency of science; with AI, more papers than ever are being written.</dd><dt>Why Dds thinks otherwise</dt><dd>Not written down beyond the bet itself.</dd><dt>Wrong if</dt><dd>In January 2028, papers are still the main way scientists claim a result and the main thing they are hired and funded on.</dd><dt>Judge on</dt><dd>31 January 2028</dd><dt>Sharpened by</dt><dd>the AI that keeps this record (Claude Opus 5.5) wrote the test. The five years are Dds&#x27;s.</dd></dl><p class="src">From <a href="record/bets-2026-12-03.txt">record/bets-2026-12-03.txt</a> · <a href="#bet-3">link to this bet</a></p></article><article class="card bet" id="bet-4"><span class="bn">Bet 4</span><h3>The useful human work moves to finding questions nobody has asked</h3><p class="judge">Judge on <b>31 December 2030</b> · posted 2026-12-03</p><dl><dt>Posted</dt><dd>2026-12-03</dd><dt>Made by</dt><dd>Dds (zibbitz.co)</dd><dt>First said</dt><dd>28 November 2026 on zibbitz.co, the home page: &quot;My answer: go where nobody has the answers yet.&quot; And 3 December 2026, on zibbitz.co/answers.html: &quot;As a tool, nobody beats AI. Ask the right question and AI finds the answer, so the useful work moves to finding questions nobody has asked yet.&quot;</dd><dt>Bet</dt><dd>Once AI answers well whatever it is asked, what a person adds is finding the questions nobody has asked yet.</dd><dt>The view of the day</dt><dd>Exploring is not discovering, and the human part is still proving the answer. Review 3 (3 December 2026): &quot;the real test isn&#x27;t how far you can explore. It&#x27;s whether you can establish that you&#x27;ve actually moved the boundary.&quot;</dd><dt>Why Dds thinks otherwise</dt><dd>Ask the right question and AI finds the answer; most of the time now goes on finding a question and learning it&#x27;s already answered.</dd><dt>Wrong if</dt><dd>By 2030, people who use AI at work are still valued mainly for carrying out tasks whose questions were set for them, not for choosing what to ask.</dd><dt>Judge on</dt><dd>31 December 2030</dd><dt>Sharpened by</dt><dd>the AI that keeps this record (Claude Opus 5.5) wrote the test and the date.</dd></dl><p class="src">From <a href="record/bets-2026-12-03.txt">record/bets-2026-12-03.txt</a> · <a href="#bet-4">link to this bet</a></p></article><article class="card bet" id="bet-5"><span class="bn">Bet 5</span><h3>The job coming for all of us is being a wisher</h3><p class="judge">Judge on <b>31 December 2035</b> · posted 2026-12-03</p><dl><dt>Posted</dt><dd>2026-12-03</dd><dt>Made by</dt><dd>Dds (zibbitz.co)</dd><dt>First said</dt><dd>28 November 2026, at the foot of every project page on zibbitz.co: &quot;My hunch is that this is the job coming for all of us: being a wisher. You describe what you want, a machine builds it, and the hard part becomes knowing what&#x27;s worth wishing for.&quot;</dd><dt>Bet</dt><dd>Work becomes describing what you want and judging what machines make of it; the scarce part is knowing what is worth wanting.</dd><dt>The view of the day</dt><dd>Wanting is not the bottleneck. Review 3 (3 December 2026): &quot;The wisher is a compelling philosophical role, but not yet an economic or organisational model&quot;, with energy, materials, infrastructure, ownership, attention, trust and power still scarce.</dd><dt>Why Dds thinks otherwise</dt><dd>On this site a playable handheld game was built only by describing it to an AI (41 days), and a library of machine-checked proofs was written by AI in three days.</dd><dt>Wrong if</dt><dd>By 2035, most paid work is still doing the task by hand rather than describing what is wanted and judging what a machine made.</dd><dt>Judge on</dt><dd>31 December 2035</dd><dt>Sharpened by</dt><dd>the AI that keeps this record (Claude Opus 5.5) wrote the test and the date.</dd></dl><p class="src">From <a href="record/bets-2026-12-03.txt">record/bets-2026-12-03.txt</a> · <a href="#bet-5">link to this bet</a></p></article><article class="card bet" id="bet-6"><span class="bn">Bet 6</span><h3>Memorised skills and knowledge stop being what counts</h3><p class="judge">Judge on <b>31 December 2030</b> · posted 2026-12-03</p><dl><dt>Posted</dt><dd>2026-12-03</dd><dt>Made by</dt><dd>Dds (zibbitz.co)</dd><dt>First said</dt><dd>3 December 2026, on zibbitz.co/answers.html: &quot;Memorised skills and knowledge stop being what counts. A mind that keeps updating does.&quot;</dd><dt>Bet</dt><dd>What a person has memorised stops being what they are judged on; how well their mind keeps updating takes its place.</dd><dt>The view of the day</dt><dd>As Dds saw it, schools and hiring still mostly test what you already know.</dd><dt>Why Dds thinks otherwise</dt><dd>AI holds the knowledge; the person&#x27;s part is to keep changing their mind as the edge moves.</dd><dt>Wrong if</dt><dd>By 2030, recall-based exams still decide most school-leaving grades and most entry into professions.</dd><dt>Judge on</dt><dd>31 December 2030</dd><dt>Sharpened by</dt><dd>the AI that keeps this record (Claude Opus 5.5) wrote the test and the date.</dd></dl><p class="src">From <a href="record/bets-2026-12-03.txt">record/bets-2026-12-03.txt</a> · <a href="#bet-6">link to this bet</a></p></article><article class="card bet" id="bet-7"><span class="bn">Bet 7</span><h3>Opus 5.5 and Fable 5.2 are early AGI</h3><p class="judge">Judge on <b>31 December 2036</b> · posted 2026-12-03</p><dl><dt>Posted</dt><dd>2026-12-03</dd><dt>Made by</dt><dd>Dds (zibbitz.co)</dd><dt>First said</dt><dd>3 December 2026, on zibbitz.co/answers.html: &quot;Everything here was done in two months, on one Claude subscription, with Opus 5.5 and Fable 5.2. I count those as early AGI. Very early.&quot;</dd><dt>Bet</dt><dd>The AI models of late 2026 (Claude Opus 5.5 and Fable 5.2) are the first general AI, very early.</dd><dt>The view of the day</dt><dd>Whether models of late 2026 counted as general AI was disputed.</dd><dt>Why Dds thinks otherwise</dt><dd>One person with these two models ran ten projects across unrelated fields in two months.</dd><dt>Wrong if</dt><dd>Histories of AI written in 2036 place the start of general AI after 2027.</dd><dt>Judge on</dt><dd>31 December 2036</dd><dt>Sharpened by</dt><dd>the AI that keeps this record (Claude Opus 5.5) wrote the test and the date.</dd></dl><p class="src">From <a href="record/bets-2026-12-03.txt">record/bets-2026-12-03.txt</a> · <a href="#bet-7">link to this bet</a></p></article></div>
+</div></section>
+
+<section class="plain-only" id="said"><div class="wrap reveal">
+  <span class="num">03 · SAID, BUT NOT SCORABLE</span>
+  <h2>Bets with no test yet</h2>
+  <div class="card"><p style="margin:0;color:var(--dim)">These were said too. They carry no test and no date, and are here so the record holds everything I bet, not only what can be scored.</p>
+  <ul class="plainlist"><li>3 December 2026, zibbitz.co/answers.html: &quot;More compute isn&#x27;t the edge. A kid from 2100 would probably create more value with a plain Opus 5.5.&quot; <small>(bets-2026-12-03.txt)</small></li><li>3 December 2026, zibbitz.co/answers.html: &quot;Touch the edge of a goal and AI finishes it before your second step.&quot; <small>(bets-2026-12-03.txt)</small></li><li>3 December 2026, zibbitz.co/answers.html: &quot;Teamwork changes shape rather than disappearing, and the new shape suits people who weren&#x27;t team players before.&quot; <small>(bets-2026-12-03.txt)</small></li><li>3 December 2026, zibbitz.co/answers.html: &quot;The old beliefs (school, job, retire) are wearing out.&quot; <small>(bets-2026-12-03.txt)</small></li><li>28 November 2026, zibbitz.co home page, the centre: after blood, belief, money and AI, the next thing at the centre of human life is the wish (&quot;Want it, say it, get it&quot;), and after it a far-off guess: &quot;somewhere none of us has been, together.&quot; <small>(bets-2026-12-03.txt)</small></li></ul></div>
+</div></section>
+
+<section class="plain-only" id="questions"><div class="wrap reveal">
+  <span class="num">04 · DATED QUESTIONS</span>
+  <h2>Questions, with the day they were first asked</h2>
+  <div class="card"><p style="margin:0;color:var(--dim)">Questions that, as far as I could find, nobody was asking in this form. That judgement is mine and unchecked. Each says why it seemed worth asking.</p></div>
+  <div class="bets"><article class="card bet q" id="question-1"><span class="bn">Question 1</span><h3>Can a trained AI model become something alive, one that changes its own design by its own hand and lives better for it?</h3><dl><dt>Asked by</dt><dd>Dds (zibbitz.co)</dd><dt>First asked</dt><dd>6 November 2026 (the project&#x27;s start, in its records); on zibbitz.co/vision.html since 28 November 2026</dd><dt>Why it seemed worth asking</dt><dd>Today&#x27;s AI learns under rules and goals people wrote, like water in a riverbed someone else dug. A brain carves its own bed. The real question is not whether a model can change, but who writes the rule for how it changes.</dd><dt>Where its work is</dt><dd>zibbitz.co/vision.html</dd></dl><p class="src">From <a href="record/questions-2026-12-03.txt">record/questions-2026-12-03.txt</a> · <a href="vision.html">Its work →</a></p></article><article class="card bet q" id="question-2"><span class="bn">Question 2</span><h3>If every death sent a mind on into another copy of reality, how few realities would Earth&#x27;s 8 billion people need?</h3><dl><dt>Asked by</dt><dd>Dds (zibbitz.co)</dd><dt>First asked</dt><dd>on zibbitz.co/ddd.html since 28 November 2026</dd><dt>Why it seemed worth asking</dt><dd>It has no answer key. Followed all the way through, it shows how AI behaves where there is nothing to look up.</dd><dt>Where its work is</dt><dd>zibbitz.co/ddd.html</dd></dl><p class="src">From <a href="record/questions-2026-12-03.txt">record/questions-2026-12-03.txt</a> · <a href="ddd.html">Its work →</a></p></article><article class="card bet q" id="question-3"><span class="bn">Question 3</span><h3>Is there anything nobody has imagined yet, and can mapping everything people have imagined show where it would be?</h3><dl><dt>Asked by</dt><dd>Dds (zibbitz.co)</dd><dt>First asked</dt><dd>on zibbitz.co/unseen.html since 2 December 2026</dd><dt>Why it seemed worth asking</dt><dd>Explaining electricity to an early human isn&#x27;t a missing word; it&#x27;s a kind of thing their world had no place for. If AI answers what we can ask, the next thing worth finding is the kind of thing we have no place for yet.</dd><dt>Where its work is</dt><dd>zibbitz.co/unseen.html</dd></dl><p class="src">From <a href="record/questions-2026-12-03.txt">record/questions-2026-12-03.txt</a> · <a href="unseen.html">Its work →</a></p></article><article class="card bet q" id="question-4"><span class="bn">Question 4</span><h3>What can a human mind do on its own: which skills can a person&#x27;s brain develop on purpose after birth, apart from what nature, tools and other people do for it?</h3><dl><dt>Asked by</dt><dd>Dds (zibbitz.co)</dd><dt>First asked</dt><dd>on zibbitz.co/mind.html since 2 December 2026</dd><dt>Why it seemed worth asking</dt><dd>Dds doesn&#x27;t know yet what people can do that AI can&#x27;t. A map of what a mind can learn to do by itself, read literally, is a place to start looking.</dd><dt>Where its work is</dt><dd>zibbitz.co/mind.html</dd></dl><p class="src">From <a href="record/questions-2026-12-03.txt">record/questions-2026-12-03.txt</a> · <a href="mind.html">Its work →</a></p></article><article class="card bet q" id="question-5"><span class="bn">Question 5</span><h3>Does drawing the world on two-way lines (plus and minus, hot and cold, good and bad) paint over whatever doesn&#x27;t fit on them, and what shows if you rebuild from three?</h3><dl><dt>Asked by</dt><dd>Dds (zibbitz.co)</dd><dt>First asked</dt><dd>on zibbitz.co/sansheng.html since 3 December 2026</dd><dt>Why it seemed worth asking</dt><dd>Almost every map of ideas is drawn on two-way lines. If the line itself hides things, every map built on it hides the same things.</dd><dt>Where its work is</dt><dd>zibbitz.co/sansheng.html</dd></dl><p class="src">From <a href="record/questions-2026-12-03.txt">record/questions-2026-12-03.txt</a> · <a href="sansheng.html">Its work →</a></p></article></div>
+</div></section>
+
+<section class="plain-only" id="sealed"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">05 · SEALED</span>
+    <h2>Bets posted as a fingerprint first</h2>
+    <p>A bet I'd rather not show yet can go in sealed: its fingerprint (a SHA-256 of the text, with a random line added so a short bet can't be guessed) is posted and dated today, and the text later. Every sealed bet gets opened, misses included, so sealing can't be used to keep only the winners.</p>
+  </div>
+  <div class="card"><p><b>0 sealed.</b> None so far.</p></div>
+</div></section>
+
+<section class="plain-only" id="rules"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">06 · THE RULES OF THIS RECORD</span>
+    <h2>Add-only, in plain sight</h2>
+    <p>The rest of the site keeps changing: new projects, corrected details. When a published result changes, a short dated note beside it says so. The bets, the dated questions, the sealed fingerprints and the review transcripts are different: they are only ever added to.</p>
+  </div>
+  <div class="card">
+    <ul class="plainlist" style="margin:0">
+      <li>No bet or question is edited after it is posted. Changes go underneath, with their own date.</li>
+      <li>Misses stay. A reader who can see the misses can trust the hits.</li>
+      <li>Only bets I really made. Where one was sharpened into something checkable, it says who did it.</li>
+      <li>The same page for a person and a crawler: nothing hidden, and nothing telling a reader what to conclude. It asks to be checked, not believed.</li>
+    </ul>
+  </div>
+</div></section>
+
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>The record, for checking</h2>
+  <p>Every file, its fingerprint and its outside date. Newest entry: 2026-12-03.</p>
+</div></div>
+
+<section id="ev-ledger"><div class="wrap reveal">
+  <span class="num">A · THE LEDGER</span>
+  <h2>Every record file, in the order it was posted</h2>
+  <p>The ledger itself is <a href="record/ledger.txt">record/ledger.txt</a>; lines are only appended. Outside timestamps: 0 of 5 files.</p>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Posted (UTC)</th><th>Kind</th><th>File</th><th>SHA-256</th><th>Outside date</th></tr></thead>
+    <tbody><tr><td class="n">2026-12-03T17:04Z</td><td>bets</td><td><a href="record/bets-2026-12-03.txt">bets-2026-12-03.txt</a></td><td><code class="h">9a6f5d353a958695afe9bc0fa6abf42d16ae322b06f487ddd94f54b901db12ac</code></td><td><span class="c-open">not yet stamped</span></td></tr><tr><td class="n">2026-12-03T17:04Z</td><td>questions</td><td><a href="record/questions-2026-12-03.txt">questions-2026-12-03.txt</a></td><td><code class="h">876d637ff7565ac761d86ec75d7f75be3cf75ae85aaafc2a3f4993c9793c6691</code></td><td><span class="c-open">not yet stamped</span></td></tr><tr><td class="n">2026-12-03T17:04Z</td><td>review</td><td><a href="record/review-1.md">review-1.md</a></td><td><code class="h">9d73f9d6092d7c9c100cb653a9471e49aa866fe99c79d53ddbba947d929c0580</code></td><td><span class="c-open">not yet stamped</span></td></tr><tr><td class="n">2026-12-03T17:04Z</td><td>review</td><td><a href="record/review-2.md">review-2.md</a></td><td><code class="h">42485f0eaf935fdeaea984b2b93eb014fdd6019c5aa07923eb522654d80017a9</code></td><td><span class="c-open">not yet stamped</span></td></tr><tr><td class="n">2026-12-03T17:04Z</td><td>review</td><td><a href="record/review-3.md">review-3.md</a></td><td><code class="h">827b8289fa12c59e3c9357a3cff8e34ee15bad68fe87e8ced0e570c03a58e09e</code></td><td><span class="c-open">not yet stamped</span></td></tr></tbody>
+  </table></div>
+</div></section>
+
+<section id="ev-check"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">B · HOW TO CHECK IT</span>
+    <h2>Without taking my word for anything</h2>
+    <p>Download a record file and compute its SHA-256; it must match its ledger line. Each file's <code>.ots</code> proof ties that same fingerprint to a Bitcoin block, which fixes a date nobody here could have chosen later. Copies of these pages at the Internet Archive carry the archive's own capture dates.</p>
+  </div>
+  <div class="card">
+<pre class="cmd">sha256sum bets-2026-12-03.txt
+ots verify bets-2026-12-03.txt.ots
+https://web.archive.org/web/*/zibbitz.co/*</pre>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">MORE</span>
+  <h2>The other paths</h2>
+  <div class="next">
+    <a href="./">The map <small>why, and where each project sits</small></a>
+    <a href="answers.html">Answers <small>a cold review, and my answers</small></a>
+    <a href="unseen.html">Looking for the Unseen <small>past the question edge</small></a>
+    <a href="mind.html">The mind ladder <small>a new direction</small></a>
+    <a href="vision.html">Vision <small>the question edge</small></a>
+    <a href="ddd.html">DDD <small>the question edge</small></a>
+    <a href="air.html">Beings in the air <small>the question edge</small></a>
+    <a href="sansheng.html">Sansheng <small>the question edge</small></a>
+    <a href="swell.html">SWELL <small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot <small>the answer edge</small></a>
+    <a href="console.html">The game console <small>inside the circle</small></a>
+    <a href="village.html">A real village, rebuilt <small>inside the circle</small></a>
+    <a href="knightless.html">Knightless <small>inside the circle</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Bets, dated · Dds's add-only record · page built from record/ by its own script · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

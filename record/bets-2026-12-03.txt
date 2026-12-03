@@ -1,0 +1,96 @@
+ZIBBITZ RECORD · BETS · posted 3 December 2026
+Source: zibbitz.co/bets.html. Made by Dds, an independent researcher who works with AI models.
+Every bet below stands alone. None is edited after it is posted. Changes are added underneath in later files, each with its own date, and misses stay.
+Where a loose bet was made checkable, the line "Sharpened by" says who did it; the words in "First said" are Dds's own.
+
+== BET 1 ==
+Title: Checking becomes cheap
+Posted: 2026-12-03
+Made by: Dds (zibbitz.co)
+First said: 3 December 2026, on zibbitz.co/answers.html: "If checking stays expensive while AI grows, the review's ruler wins and these answers were wrong."
+Bet: As AI grows, checking work (reviewing it, rerunning its analysis, reading its proofs) becomes cheap and fast, so work left unchecked today can be checked later by anyone at little cost.
+The view of the day: Checking stays the slow, costly step, and cheaper checking is not better checking. Two of three AI reviews of this site on 3 December 2026 said so in their own words: "cheaper checking doesn't automatically mean better checking" (review 3) and "the new ruler depends on the old one" (review 2).
+Why Dds thinks otherwise: Checking is the part AI is making cheap fastest, and reviewers are already buried under more AI-made work than people can read.
+Wrong if: By the end of 2028, an independent check of one result like those on zibbitz.co (a strong AI model from a different family rerunning a project's analysis from its records, or reading a proof library line by line and listing its faults) still costs more than one month of a consumer AI subscription, or still needs a week of a human specialist's time.
+Judge on: 31 December 2028
+Sharpened by: the AI that keeps this record (Claude Opus 5.5) wrote the test, the price line and the date.
+
+== BET 2 ==
+Title: AI does most of the reviewing, and one person runs the whole circle
+Posted: 2026-12-03
+Made by: Dds (zibbitz.co)
+First said: 3 December 2026, on zibbitz.co/answers.html: "Reviewers are already buried under more AI-made work than people can read, so AI will end up doing most of the reviewing. After that, one person runs the whole circle: idea, build, review, landing."
+Bet: Review moves to AI because people can no longer keep up with AI-made work, and one person with AI carries work from idea through review to landing.
+The view of the day: Real review needs other people; one person with AI is a closed loop. Review 3 (3 December 2026): "The author needs people who can genuinely disagree with the work." Review 2: "One model family grades its own work ... Admitting this doesn't fix it."
+Why Dds thinks otherwise: People can't read everything AI now makes, so the reviewing has to move to AI; working alone will grow its own rules for staying honest.
+Wrong if: By the end of 2030 there is no major field of research in which most first-round reviews of submitted work are written by AI, with people at most signing them off.
+Judge on: 31 December 2030
+Sharpened by: the AI that keeps this record (Claude Opus 5.5) wrote the test and the date.
+
+== BET 3 ==
+Title: Scientists gradually stop publishing papers
+Posted: 2026-12-03
+Made by: Dds (zibbitz.co)
+First said: January 2023, by Dds's own account, with five years given. No copy from 2023 is on this site; the earliest dated copy is zibbitz.co/answers.html of 3 December 2026: "Scientists gradually stop publishing papers. I wrote that one in January 2023 and gave it five years."
+Bet: Within five years of January 2023, scientists gradually stop publishing papers.
+The view of the day: Papers stay the currency of science; with AI, more papers than ever are being written.
+Why Dds thinks otherwise: Not written down beyond the bet itself.
+Wrong if: In January 2028, papers are still the main way scientists claim a result and the main thing they are hired and funded on.
+Judge on: 31 January 2028
+Sharpened by: the AI that keeps this record (Claude Opus 5.5) wrote the test. The five years are Dds's.
+
+== BET 4 ==
+Title: The useful human work moves to finding questions nobody has asked
+Posted: 2026-12-03
+Made by: Dds (zibbitz.co)
+First said: 28 November 2026 on zibbitz.co, the home page: "My answer: go where nobody has the answers yet." And 3 December 2026, on zibbitz.co/answers.html: "As a tool, nobody beats AI. Ask the right question and AI finds the answer, so the useful work moves to finding questions nobody has asked yet."
+Bet: Once AI answers well whatever it is asked, what a person adds is finding the questions nobody has asked yet.
+The view of the day: Exploring is not discovering, and the human part is still proving the answer. Review 3 (3 December 2026): "the real test isn't how far you can explore. It's whether you can establish that you've actually moved the boundary."
+Why Dds thinks otherwise: Ask the right question and AI finds the answer; most of the time now goes on finding a question and learning it's already answered.
+Wrong if: By 2030, people who use AI at work are still valued mainly for carrying out tasks whose questions were set for them, not for choosing what to ask.
+Judge on: 31 December 2030
+Sharpened by: the AI that keeps this record (Claude Opus 5.5) wrote the test and the date.
+
+== BET 5 ==
+Title: The job coming for all of us is being a wisher
+Posted: 2026-12-03
+Made by: Dds (zibbitz.co)
+First said: 28 November 2026, at the foot of every project page on zibbitz.co: "My hunch is that this is the job coming for all of us: being a wisher. You describe what you want, a machine builds it, and the hard part becomes knowing what's worth wishing for."
+Bet: Work becomes describing what you want and judging what machines make of it; the scarce part is knowing what is worth wanting.
+The view of the day: Wanting is not the bottleneck. Review 3 (3 December 2026): "The wisher is a compelling philosophical role, but not yet an economic or organisational model", with energy, materials, infrastructure, ownership, attention, trust and power still scarce.
+Why Dds thinks otherwise: On this site a playable handheld game was built only by describing it to an AI (41 days), and a library of machine-checked proofs was written by AI in three days.
+Wrong if: By 2035, most paid work is still doing the task by hand rather than describing what is wanted and judging what a machine made.
+Judge on: 31 December 2035
+Sharpened by: the AI that keeps this record (Claude Opus 5.5) wrote the test and the date.
+
+== BET 6 ==
+Title: Memorised skills and knowledge stop being what counts
+Posted: 2026-12-03
+Made by: Dds (zibbitz.co)
+First said: 3 December 2026, on zibbitz.co/answers.html: "Memorised skills and knowledge stop being what counts. A mind that keeps updating does."
+Bet: What a person has memorised stops being what they are judged on; how well their mind keeps updating takes its place.
+The view of the day: As Dds saw it, schools and hiring still mostly test what you already know.
+Why Dds thinks otherwise: AI holds the knowledge; the person's part is to keep changing their mind as the edge moves.
+Wrong if: By 2030, recall-based exams still decide most school-leaving grades and most entry into professions.
+Judge on: 31 December 2030
+Sharpened by: the AI that keeps this record (Claude Opus 5.5) wrote the test and the date.
+
+== BET 7 ==
+Title: Opus 5.5 and Fable 5.2 are early AGI
+Posted: 2026-12-03
+Made by: Dds (zibbitz.co)
+First said: 3 December 2026, on zibbitz.co/answers.html: "Everything here was done in two months, on one Claude subscription, with Opus 5.5 and Fable 5.2. I count those as early AGI. Very early."
+Bet: The AI models of late 2026 (Claude Opus 5.5 and Fable 5.2) are the first general AI, very early.
+The view of the day: Whether models of late 2026 counted as general AI was disputed.
+Why Dds thinks otherwise: One person with these two models ran ten projects across unrelated fields in two months.
+Wrong if: Histories of AI written in 2036 place the start of general AI after 2027.
+Judge on: 31 December 2036
+Sharpened by: the AI that keeps this record (Claude Opus 5.5) wrote the test and the date.
+
+== SAID, NOT CHECKABLE AS SAID ==
+These were said too. They carry no test and no date, and are here so the record holds everything Dds bet, not only what can be scored.
+- 3 December 2026, zibbitz.co/answers.html: "More compute isn't the edge. A kid from 2100 would probably create more value with a plain Opus 5.5."
+- 3 December 2026, zibbitz.co/answers.html: "Touch the edge of a goal and AI finishes it before your second step."
+- 3 December 2026, zibbitz.co/answers.html: "Teamwork changes shape rather than disappearing, and the new shape suits people who weren't team players before."
+- 3 December 2026, zibbitz.co/answers.html: "The old beliefs (school, job, retire) are wearing out."
+- 28 November 2026, zibbitz.co home page, the centre: after blood, belief, money and AI, the next thing at the centre of human life is the wish ("Want it, say it, get it"), and after it a far-off guess: "somewhere none of us has been, together."

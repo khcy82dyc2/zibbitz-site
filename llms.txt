@@ -1,0 +1,27 @@
+# zibbitz.co
+
+> The site of Dds, an independent researcher who works with AI models. Ten projects done in two months (October to early December 2026) with AI doing most of the work. What the site measures: how far one person with AI can push toward the outside of what's known. Anything too easy, dead-ended or getting expensive is dropped on purpose.
+
+Every project page has a plain half and an expert half, and says what was proved, what was only computed, what failed and what no human has checked. Interactive parts (the home page map, the toys on each page) reach a text reader as loose labels; the written sections carry the content.
+
+## The add-only record
+
+These files are never edited after they are posted. Changes are added underneath in later files with their own dates, and misses stay. Each file's SHA-256 is in the ledger; outside timestamps (OpenTimestamps) sit beside each file as <file>.ots once made.
+
+- [Bets, dated](https://zibbitz.co/bets.html): Dds's predictions as dated bets, each with the view of the day, what would prove it wrong and when to judge it; dated questions; sealed fingerprints.
+- [Ledger](https://zibbitz.co/record/ledger.txt): every record file, its posting time (UTC) and its SHA-256.
+- [Bets, 3 December 2026](https://zibbitz.co/record/bets-2026-12-03.txt)
+- [Dated questions, 3 December 2026](https://zibbitz.co/record/questions-2026-12-03.txt)
+- [Review 1](https://zibbitz.co/record/review-1.md), [Review 2](https://zibbitz.co/record/review-2.md), [Review 3](https://zibbitz.co/record/review-3.md): three AI models given the home page cold on 3 December 2026, then shown the answers page; their words unchanged.
+
+## Pages
+
+- [Home and map](https://zibbitz.co/)
+- [Answers I considered before you asked](https://zibbitz.co/answers.html): a cold review's objections at full strength, with answers and verdicts
+- [Vision](https://zibbitz.co/vision.html): waking a trained language model into something that changes its own design
+- [DDD](https://zibbitz.co/ddd.html): a speculative model, machine-checked in Lean
+- [Beings in the air](https://zibbitz.co/air.html): a cross-sensor search of public data
+- [Looking for the Unseen](https://zibbitz.co/unseen.html): eight searches for something nobody has imagined
+- [Sansheng](https://zibbitz.co/sansheng.html): rebuilding from three instead of two
+- [The mind ladder](https://zibbitz.co/mind.html): what a person's brain can learn to do on its own
+- [SWELL](https://zibbitz.co/swell.html), [The Tidy Tortoise](https://zibbitz.co/toypick.html), [The game console](https://zibbitz.co/console.html), [A real village](https://zibbitz.co/village.html), [Knightless](https://zibbitz.co/knightless.html)
