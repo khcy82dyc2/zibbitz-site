@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sansheng · what if we rebuilt from three instead of two?</title>
+<meta name="description" content="We describe almost everything with two-way lines. Sansheng rebuilt from three to see what they paint over. It found no unseen, and three turned out to be a way of looking. What it left: Touchstone, a check that tells a real pattern from one the lens painted, a proof, a triangle for 'it's complicated', a pair of glasses and a sharper board.">
+<link rel="stylesheet" href="site.css">
+<style>
+.herotext h1{font-size:clamp(38px,4.6vw,62px)}
+#ring{width:100%;aspect-ratio:4/3;display:block}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.tally b{display:block;font:700 24px/1 var(--mono)}
+.tally span{font-size:12.5px;color:var(--faint)}
+.stamp{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#ffd666;border:1.5px solid #ffd666;border-radius:6px;padding:5px 8px;transform:rotate(-2deg)}
+.stamp.cut{color:#ff7a9c;border-color:#ff7a9c}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cutlist{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.cutlist li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2);font-size:15px}
+.cutlist s{color:var(--faint);font:600 15px var(--mono);text-decoration-color:#ff7a9c}
+.cutlist b{font:700 15px var(--mono);color:#ffd666;min-width:5ch;text-align:right}
+@media (max-width:600px){.cutlist li{grid-template-columns:1fr auto auto;font-size:14px}}
+.tool{border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:18px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pills button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--dim);font:inherit;font-size:13.5px;padding:6px 12px;cursor:pointer}
+.pills button.on{color:var(--ink);border-color:rgba(255,214,102,.6);background:rgba(255,214,102,.1)}
+.pills button:hover{color:var(--ink)}
+.vbadge{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:8px;border:1.5px solid currentColor}
+.v-real{color:#4fe0a0}.v-cant{color:#ffbe55}.v-not{color:#9aa1b5}.v-paint{color:#ff7a9c}
+/* touchstone toy */
+.raters{display:grid;gap:6px;margin:8px 0 12px}
+.raters .rw{display:grid;grid-template-columns:76px repeat(3,1fr);gap:6px;align-items:center;font-size:13.5px;color:var(--dim)}
+.raters button{border:1px solid var(--line);border-radius:9px;padding:8px 4px;font:600 13px var(--mono);cursor:pointer;color:#0b0d16}
+.raters button.x{background:#7cd4ff}.raters button.y{background:#a98bff}
+.tsout{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.tsout .pv{font:600 13px var(--mono);color:var(--faint)}
+#tswhy{font-size:14.5px;color:var(--dim);margin:10px 0 0;min-height:3em}
+/* ladder */
+#lad{width:100%;aspect-ratio:16/8;display:block;border-radius:14px;background:radial-gradient(60% 70% at 50% 50%,rgba(169,139,255,.08),transparent 70%),#080a10;border:1px solid var(--line)}
+@media (max-width:700px){#lad{aspect-ratio:4/3}}
+.ladbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 0}
+.ladbar .stepn{display:flex;gap:4px;flex-wrap:wrap}
+.ladbar .stepn button{min-width:44px}
+.ladbar button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--dim);font:inherit;font-size:13.5px;padding:6px 12px;cursor:pointer}
+.ladbar button.on{color:var(--ink);border-color:rgba(169,139,255,.7);background:rgba(169,139,255,.14)}
+.ladbar button.go{color:var(--ink);border-color:rgba(255,214,102,.6)}
+.ladbar button:disabled{opacity:.35;cursor:default}
+.ladbar .sp{flex:1}
+#ladcap{margin:12px 0 0;font-size:15.5px;color:var(--dim);min-height:4.5em}
+#ladcap b{color:var(--ink)}
+.lbl{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.08em;padding:4px 7px;border-radius:6px;margin-right:6px;vertical-align:2px}
+.lbl.th{background:rgba(79,224,160,.12);color:#4fe0a0}.lbl.cp{background:rgba(106,168,255,.14);color:#6aa8ff}.lbl.gv{background:rgba(255,122,156,.14);color:#ff7a9c}.lbl.wl{background:rgba(255,190,85,.12);color:#ffbe55}
+/* triangle */
+#tri{width:100%;display:block}
+#tri .dot{cursor:pointer}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.sl label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--dim);margin:6px 0 2px}
+.sl label b{font-family:var(--mono);color:var(--ink)}
+.sl input{width:100%;accent-color:#ffd666}
+.shares{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:12px 0 6px}
+.shares i{display:block;height:100%;transition:width .2s}
+.skey{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.skey span{display:inline-flex;gap:6px;align-items:center}.skey i{width:9px;height:9px;border-radius:50%}
+#trisay,#triinfo{font-size:14.5px;color:var(--dim);margin:10px 0 0}
+#triinfo b{color:var(--ink)}
+/* glasses */
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts button{background:none;border:1px solid var(--line);border-radius:10px;color:var(--dim);font:inherit;font-size:13.5px;padding:7px 11px;cursor:pointer;text-align:left}
+.facts button.on{color:var(--ink);border-color:rgba(124,212,255,.6);background:rgba(124,212,255,.08)}
+.facts button i{font-style:normal;font:600 10px var(--mono);margin-left:6px;opacity:.8}
+#lens{margin-top:16px}
+#lens h4{margin:0 0 6px;font-size:18px}
+#lens .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+#lens p{font-size:15px;color:var(--dim);margin:0 0 10px}
+#lens p b{color:var(--ink)}
+.v-ring{color:#7cd4ff}.v-pair{color:#9aa1b5}.v-forced{color:#ffd666}.v-chosen{color:#a98bff}
+/* board */
+.board{display:grid;grid-template-columns:92px repeat(5,1fr);gap:5px;font-size:13px}
+.board .h{color:var(--faint);font:600 11.5px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:flex-end;padding:4px 2px}
+.board .rh{color:var(--dim);font-size:13.5px;display:flex;align-items:center}
+.board .c{border-radius:9px;padding:12px 4px;text-align:center;font:700 15px var(--mono);border:1px solid var(--line)}
+.board .c small{display:block;font:400 10.5px system-ui;color:var(--faint);margin-top:2px}
+@media (max-width:560px){.board{grid-template-columns:62px repeat(5,1fr);font-size:12px}.board .c{font-size:12.5px;padding:9px 2px}.board .h{font-size:9.5px}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="./"><i></i>Dds</a><span class="crumb">/ Sansheng</span>
+  <a class="l" href="#idea">The idea</a>
+  <a class="l" href="#cut">What fell</a>
+  <a class="l" href="#touchstone">Touchstone</a>
+  <a class="l" href="#ladder">The ladder</a>
+  <span class="sp"></span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Expert</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" data-mode="drift" data-hue="169,139,255" aria-hidden="true"></canvas>
+  <div class="wrap herogrid">
+  <div class="herotext">
+    <div class="where q"><i></i>Past the question edge</div>
+    <div class="kicker">Sansheng · 三生</div>
+    <h1>What if seeing in <em>pairs</em> hides the rest?</h1>
+    <p class="lede">Plus and minus, hot and cold, good and bad: we draw almost everything on two-way lines. Maybe a two-way line paints over whatever doesn't fit on it. So I tried rebuilding from three.</p>
+    <div class="cta">
+      <a class="btn p" href="#idea">What happened <small>for everyone</small></a>
+      <a class="btn" href="#touchstone">The main treasure <small>a check you can try</small></a>
+    </div>
+  </div>
+  <div class="toy">
+    <canvas id="ring" role="img" aria-label="Three dots turn on a ring. Below, their shadows on a straight line always add up to zero; when one shadow sits on zero, the other two are a plus and a minus."></canvas>
+    <div class="tally"><div><b>0</b><span>unseen found</span></div><div><b>4</b><span>announced findings cut</span></div><div><b>5</b><span>tools kept</span></div></div>
+    <div class="tcap">Three places on a ring, and their shadows on a line. Seen edge-on, one lands on zero and the other two on plus and minus: a pair is a three seen from the side.</div>
+  </div>
+  </div>
+</header>
+<div class="tldr"><div class="wrap"><div class="box">
+  <div class="wow"><span>Rebuilding from three didn't find the unseen, and "three is the root" turned out to be a way of looking, not something the world forces. What it left behind is better: a check that tells a real pattern from one the lens painted. It knocked down most of our own findings, including four we had already announced.</span><small>2 days · closed</small></div>
+  <div class="tiles"><details class="tile"><summary><b>4</b><span>announced findings cut</span></summary><p>Counts of stories that "break" a map, and a border that "gets swapped", all shrank or vanished once the check got stricter. <a href="#cut">See them fall</a>.</p></details><details class="tile"><summary><b>1</b><span>proof, machine-checked</span></summary><p>The plus-and-minus number line is one setting of a three-way rule. Two making a third can be built; one becoming two can't, and has to be given.</p></details><details class="tile"><summary><b>2 of 15</b><span>facts really need three</span></summary><p>Through the three-lens glasses, only two everyday facts need exactly three (how water boils, and rock-paper-scissors). In the others, two or four would do about as well.</p></details><details class="tile"><summary><b>73%</b><span>land on the board's box</span></summary><p>Five AI raters, three runs each, placed 297 single abilities on the mind-ladder board. Most land where the board put them; the "create" row blurs.</p></details></div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>AI-generated: the raters, the glasses' readings and the write-up are AI models'</span><span><i style="background:var(--computed)"></i>computed: the theorems are checked by script and one by a proof checker; the judging data are public sets</span><span><i style="background:var(--open)"></i>no human expert has checked it, and every main rater is a Claude model</span></div>
+</div></div></div>
+
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The search, in plain words</h2>
+  <p>Why three, what fell down, and the five things worth keeping. Each one you can try on this page.</p>
+</div></div>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">01 · THE IDEA</span>
+    <h2>A pair of glasses with three lenses</h2>
+    <p>I was mapping everything people have imagined, hunting for the unseen, and <a href="unseen.html">getting nowhere</a>. I began to suspect the trouble was underneath the maps. Almost every map draws its world on two-way lines: plus and minus, hot and cold, good and bad. A two-way line might quietly paint over whatever doesn't fit on it.</p>
+    <p>So I asked what happens if you rebuild from three, following an old line from the Daodejing: <i>the Way gives birth to one, one gives birth to two, two give birth to three, and three give birth to everything</i> (道生一，一生二，二生三，三生万物). The picture I wanted was a pair of glasses with three lenses: the same world, seen differently.</p>
+    <p class="note">Sansheng (三生) means "three gives birth". It grew out of one of the Unseen searches, the one that looked for where yes-or-no thinking breaks.</p>
+  </div>
+  <div class="card">
+    <svg class="fig" viewBox="0 0 420 250" role="img" aria-label="Left: a line with two ends, minus and plus, and a zero between. Right: a ring of three places, none of them the opposite of another, with an arrow turning one way.">
+      <g font-size="12.5" fill="#9aa1b5">
+        <text x="105" y="26" text-anchor="middle" fill="#e9ecf4" font-weight="600">two: a line</text>
+        <path d="M20 120 H190" stroke="#5d6479" stroke-width="2"/>
+        <circle cx="30" cy="120" r="8" fill="#ff7a9c"/><circle cx="105" cy="120" r="5" fill="#5d6479"/><circle cx="180" cy="120" r="8" fill="#7cd4ff"/>
+        <text x="30" y="148" text-anchor="middle">minus</text><text x="105" y="148" text-anchor="middle">zero</text><text x="180" y="148" text-anchor="middle">plus</text>
+        <text x="105" y="196" text-anchor="middle">opposite ends, a middle,</text><text x="105" y="212" text-anchor="middle">run backwards it looks the same</text>
+        <text x="315" y="26" text-anchor="middle" fill="#e9ecf4" font-weight="600">three: a ring</text>
+        <circle cx="315" cy="112" r="52" fill="none" stroke="#2a3350" stroke-width="2"/>
+        <path d="M352 75 A52 52 0 0 1 366 120" fill="none" stroke="#ffd666" stroke-width="2"/><path d="M366 120 l-6 -9 l10 1z" fill="#ffd666"/>
+        <circle cx="315" cy="60" r="8" fill="#7cd4ff"/><circle cx="270" cy="138" r="8" fill="#a98bff"/><circle cx="360" cy="138" r="8" fill="#ffd666"/>
+        <text x="315" y="196" text-anchor="middle">no opposite, no zero, a direction;</text><text x="315" y="212" text-anchor="middle">three steps bring you home</text>
+      </g>
+    </svg>
+    <p class="tcap">A line has two ends and a middle. A ring of three has none of those, but it can turn one way and not the other, and its three places always balance.</p>
+  </div>
+</div></section>
+
+<section class="plain-only" id="cut"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">02 · WHAT HAPPENED</span>
+    <h2>It didn't find the unseen, and the exciting findings fell</h2>
+    <p>The short answer first: no hidden thing showed up, and "three is the root" turned out to be a way of looking, not something the world forces. You can read the same mathematics from the other end and get the ordinary number line back.</p>
+    <p>On the way, several early findings looked exciting. We announced some of them. Then the checks got stricter, and most of them fell. That is the most interesting part of the story, because the thing that knocked them down is what this project is really worth.</p>
+    <p class="note r">The pages that carried the first numbers now show the corrected ones and say so. One improvement to the board held up (fewer raters waver on inventing tools); the other fixes showed nothing, and one made a border softer.</p>
+  </div>
+  <div class="card">
+    <ul class="cutlist" style="margin:0">
+      <li><span>Stories the first board couldn't hold</span><s>25</s><b>13</b></li>
+      <li><span>Works the imagination cube couldn't hold</span><s>6</s><b>2</b></li>
+      <li><span>Works that broke both maps at once</span><s>4</s><b>0</b></li>
+      <li><span>"Our world" and "reality's rules" swapped more than chance</span><s>yes</s><b>no</b></li>
+      <li><span>The famous 1976 wine tasting's hidden pattern</span><s>real</s><b>scale</b></li>
+      <li><span>Three as the root of everything</span><s>root</s><b>a lens</b></li>
+    </ul>
+    <p class="tcap" style="margin-top:12px"><span class="stamp cut">struck out</span> &nbsp;What we first said, and what the stricter check left.</p>
+  </div>
+</div></section>
+
+<section class="plain-only" id="touchstone"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">03 · TREASURE ONE · TOUCHSTONE</span>
+    <h2>Is the pattern really there, or did the lens paint it?</h2>
+    <p>Give Touchstone any map of ideas and a pile of things to place on it. Ask several raters to place each thing, each more than once. It then shows where the map is solid, where raters truly disagree, which borders blur, and where almost nothing lives.</p>
+    <p>Its trick is simple: <b>every rater wobbles</b>. Ask the same rater twice and it sometimes changes its mind. A disagreement only counts if it is bigger than that wobble, survives the fact that hundreds of things were tested at once, and has at least two raters on each side. Anything else is "can't tell", which never means "no".</p>
+    <p>It threw out most of our own findings, including ones we had already announced.</p>
+    <p class="note">This toy is the heart of one of its checks, for a single thing. The real tool also corrects for testing many things at once, which is why the line here sits at p ≤ 0.008, about where it fell in the board run.</p>
+  </div>
+  <div class="card tool">
+    <p class="tcap" style="margin:0 0 4px">Try it on one thing: five raters, three tries each. Pick a case or tap any box to change a rater's pick.</p>
+    <div class="pills" id="tspre"></div>
+    <div class="raters" id="tsgrid"></div>
+    <div class="skey"><span><i style="background:#7cd4ff"></i>Rewrite</span><span><i style="background:#a98bff"></i>Create</span><span>which row each rater put one ability in, on each of three runs</span></div>
+    <div class="tsout"><span id="tsv" class="vbadge v-not">—</span><span class="pv" id="tsp"></span></div>
+    <p id="tswhy" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="plain-only" id="ladder"><div class="wrap reveal">
+  <span class="num">04 · TREASURE TWO · A PROOF, AS A LADDER</span>
+  <h2>Two can make three, and threes make everything. One can't make two.</h2>
+  <p>Take one rule: "these three close". Give it any two things and it hands back the one third that closes them. It turns out the rule can be set in exactly three ways. One setting is the ordinary number line with plus, minus and zero. The other two are triangles that turn left or right. Climb it step by step.</p>
+  <div class="card tool" style="margin-top:18px">
+    <canvas id="lad" aria-label="The ladder from the rule to everything, drawn step by step."></canvas>
+    <div class="ladbar">
+      <div class="stepn" id="ladsteps"></div>
+      <span class="sp"></span>
+      <button type="button" id="ladturn" hidden>Turn the other way</button>
+      <button type="button" id="ladrow" hidden>Show the number line</button>
+      <button type="button" id="ladgo" class="go" hidden>One more round</button>
+    </div>
+    <p id="ladcap" aria-live="polite"></p>
+  </div>
+  <p class="note">What's proved: plus and minus come out of the flat setting with nothing put in (checked by a proof checker), two given things make the rest, and no setting makes a second independent thing from one. Calling the steps 道, 一, 二, 三 is a way of looking.</p>
+</div></section>
+
+<section class="plain-only" id="triangle"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">05 · TREASURE THREE · THE TRIANGLE</span>
+    <h2>Every score has three sources</h2>
+    <p>When someone scores something, part of the score follows <b>the thing</b> (this cup is better, whoever tastes it), part follows <b>the judge</b> (this judge marks everything high), and part exists only when <b>this judge meets this thing</b>. Any table of scores splits exactly into those three shares, so it lands on one point of a triangle.</p>
+    <p>The old two-way line is the bottom edge, where the meeting is zero. "It's complicated" usually means the point sits high.</p>
+    <p>On real judging data the meeting share is real in a few places and small in most. Judged sports sit near the thing corner. Only two TV picture qualities and the jokes show a meeting that passes every test; wine and chocolate liking sit high, but there the height also holds all the noise. And the famous 1976 Paris wine tasting turned out to owe its pattern to the scoring scale: score the same table another fair way and it goes.</p>
+  </div>
+  <div class="card tool">
+    <svg id="tri" viewBox="0 0 400 330" role="img" aria-label="A triangle with corners thing, judge and meeting. Real judging sets sit on it: skating and diving near the thing corner, TV and chocolate panels in the middle, wine, jokes and chocolate liking high toward meeting. A gold star shows your own scores."></svg>
+    <p class="tcap" style="margin:4px 0 0"><b style="color:var(--ink)">Score your own day.</b> Two parts of today, two judges: you and a friend, or you again tomorrow. Your point is the gold star.</p>
+    <div class="sl" id="trisl"></div>
+    <div class="pills" id="tripre"></div>
+    <div class="shares" id="trishare"><i style="background:#7cd4ff"></i><i style="background:#a98bff"></i><i style="background:#ffd666"></i></div>
+    <div class="skey"><span><i style="background:#7cd4ff"></i>thing</span><span><i style="background:#a98bff"></i>judge</span><span><i style="background:#ffd666"></i>meeting</span></div>
+    <p id="trisay" aria-live="polite"></p>
+    <p id="triinfo">Tap a dot to see a real set.</p>
+  </div>
+</div></section>
+
+<section class="plain-only" id="glasses"><div class="wrap reveal">
+  <span class="num">06 · TREASURE FOUR · THE GLASSES</span>
+  <h2>Does this fact hide a third part, or is it just a pair?</h2>
+  <p>The glasses read one fact at a time. They look for a third that turns (after P, then Q, what comes next and leads back to P?) or a third that balances (what whole is this one leg of?), and every candidate must be a real, ordinary thing, never "in between" or "it depends". When nothing passes they say so: "just a pair" counts as a full answer, not a failure. Then a swap test asks whether the three is <b>forced</b> by the fact or only <b>chosen</b> by the lens.</p>
+  <div class="card tool" style="margin-top:18px">
+    <div class="facts" id="facts"></div>
+    <div id="lens" aria-live="polite"></div>
+  </div>
+  <p class="note">Of 15 everyday facts, 9 showed something and 6 were honestly "just a pair" or "nothing new". Only 2 needed exactly three. These are the stored readings; the live tool asks an AI model to apply the same written rule to any fact you type.</p>
+</div></section>
+
+<section class="plain-only" id="board"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">07 · TREASURE FIVE · A SHARPER BOARD</span>
+    <h2>The mind ladder, tested with Touchstone</h2>
+    <p>The <a href="mind.html">mind ladder</a> sorts what a person's brain can learn to do into 20 boxes: read, ride, rewrite or create, aimed at yourself, made things, beings, our world or reality's rules. Five AI raters placed 297 single abilities on it, three times each, without being told where the board put them.</p>
+    <p><b>On single abilities it is reliable.</b> All five raters gave the same box for 200 of the 297, and 73% of all placements landed on the board's own box. A rater changed its own mind between runs only 6 to 22% of the time. <b>On whole stories it blurs</b>: there the main box changed 23 to 40% of the time.</p>
+    <p>The blur sits in one row and one column. The "create" row keeps under half its abilities; most slide to "rewrite", because inventing a game, a code, a writing system or money is remaking made things. The "reality's rules" column leaks to yourself, made things and our world: lucid dreaming and leaving the body read as riding yourself, not reality.</p>
+    <p class="note">39 abilities landed somewhere other than the board's box, the same new box in nearly every run. That says where these raters put them, not where they belong.</p>
+  </div>
+  <div class="card tool">
+    <div class="board" id="bgrid" role="img" aria-label="The 20-box board with the share of placements that landed on each box's own home."></div>
+    <p class="tcap" style="margin-top:12px">Share of placements landing on the board's own box, by box. Each box holds 10 to 21 abilities.</p>
+  </div>
+</div></section>
+
+<section class="plain-only"><div class="wrap grid2 reveal">
+  <div>
+    <span class="num">08 · THE CATCH</span>
+    <h2>Five raters, one family</h2>
+    <p>Every main rater was a Claude model: five standpoints, two languages, one family. Habits they share look like agreement, and a blind spot they share is invisible. "Sharp" here means "five Claude raters apply it alike", not "the board is right".</p>
+    <p>One outsider, a small open model run on this PC, couldn't settle it either way: it disagreed with the others beyond its own noise, but not clearly more than the weakest Claude rater disagreed with the rest.</p>
+  </div>
+  <div class="card">
+    <div class="tally" style="grid-template-columns:repeat(2,1fr);gap:16px;margin:0">
+      <div><b>297</b><span>abilities placed</span></div>
+      <div><b>15</b><span>placements each (5 raters × 3 runs)</span></div>
+      <div><b>39</b><span>land on another box, run after run</span></div>
+      <div><b>0</b><span>human raters so far</span></div>
+    </div>
+    <p class="tcap" style="margin-top:14px">Going further needs raters who aren't Claude: a few people, ideally some who never saw the board being made, and a strong model from another family.</p>
+  </div>
+</div></section>
+
+<!-- ============================ PART TWO ============================ -->
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>The work, for experts</h2>
+  <p>The closing rule and what it proves, the triangle on real data, Touchstone's tests, the board run and the glasses. Recorded up to 2026-12-03. Labels: THEOREM, COMPUTED, WAY OF LOOKING.</p>
+</div></div>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">A · THE CLOSING RULE</span>
+    <ul class="tight">
+      <li>A three-place relation [a b c], "these three close", with three laws. R1: no place is first ([a b c] ⇒ [b c a]). R2: any two fix the third, written c = a∘b. R3: gluing agrees, (a∘b)∘(c∘d) = (a∘c)∘(b∘d). Swapping two places is not assumed.</li>
+      <li><b>THEOREM A.</b> By Toyoda (1941) and Bruck (1944), such a system is a∘b = φ(a) + ψ(b) + k in a commutative group; R1 forces ψ³ = −1 and φ = −ψ². Over ℂ with φ, ψ multiplications: a + λb + λ²c = const, λ³ = 1. Three settings: λ = 1 (flat: a + b + c = k), λ = ω and ω² (anticlockwise and clockwise equilateral triangles; no swap).</li>
+      <li><b>THEOREM C</b> (Lean 4, no Mathlib, no axioms): from swap, R2 and R3 alone, for any p, a +ₚ b := p∘(a∘b) is a commutative group with zero p, minus (p∘p)∘a, and [a b c] closes iff a + b + c = p∘p. Conversely every commutative group gives a closing. Closing and plus/minus are one structure read from two ends.</li>
+      <li>COMPUTED: 1,494 systems obeying R1–R3 on up to 7 elements; 1,252 allow the swap, and in the other 242 every element is idempotent. On 8 elements a non-swap system exists where one seed makes a second element (Theorem B still covers it).</li>
+    </ul>
+  </div>
+  <div>
+    <ul class="tight">
+      <li><b>THEOREM B</b> (derived from Toyoda–Bruck; COMPUTED on all 1,494; not in Lean): everything one seed makes lies on one flat line. With d = a∘a − a, (a + md)∘(a + nd) = a + (1 − m − n)d. An inside always needs a second independent element, handed in. This is the formal "一生二 is given".</li>
+      <li>Growth, COMPUTED: flat from one seed, 1, 2, 3, 5, 9, 17, 33; turning from two points, 2, 4, 10, 30, 102, every point of the triangular lattice. Across each seam a∘b + b∘a = a + b; the flip is three turns about a held corner, a∘(a∘(a∘b)) = 2a − b.</li>
+      <li>Two cannot combine, four is never needed: a chain of one-input steps depends on one input (8 of 256 three-input Boolean functions); n legs closing is n − 2 threes on n − 3 seams. The same seams are the hidden helpers that let pairs imitate threes, so three is the floor only when the helper must be the same kind of thing.</li>
+      <li>A lossless closing never makes AND: on two values the closings are XOR and its mirror (Post's affine class). The lossy rule a∘b = 1 + ab, from 0, makes one (0∘0 = 1), counts, builds every function on prime-sized clocks and loses information only at zero; on bits it is NAND, Toffoli with the kept inputs forgotten. It is not a closing rule and sits beside it.</li>
+      <li>WAY OF LOOKING: matching rounds to 道, 一, 二, 三; calling a completion 生; which end is the root; the evenness of drawn triangles (painted by the rule). Given, not made: the second element, lengths, the turn ω, finiteness.</li>
+    </ul>
+    <p class="note r">The mathematics is old (medial quasigroups, the equilateral criterion, Heron, variance); new is the single ladder and the three-setting dial. The classical references were cited from memory and are not yet checked against sources.</p>
+  </div>
+</div></section>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">B · THE THING / RULER / MEETING TRIANGLE</span>
+    <ul class="tight">
+      <li>Rows are things, columns are rulers (judges, standpoints, yardsticks), cells are answers. Grand mean, row effects, column effects and the residual; V_T, V_R, V_M their mean squares; the point is (V_T, V_R, V_M)/V. For a 2 × 2 table a b / c d: T : R : M = (a+b−c−d)² : (a−b+c−d)² : (a−b−c+d)². This is two-way ANOVA; new are the single map, open cells as a region, and the crossing check.</li>
+      <li>Crossing C: the share of (two things, two rulers) picks where the rulers rank the things oppositely, ties excluded. C = 0 means M may be painted by the scale; C &gt; 0 means no monotone re-scaling removes it. K = 9TRM/(TR + RM + MT) reads how nearly fewer than three sources would do.</li>
+      <li>Picked among three candidate rules: two cold appliers placed five facts 0.003 apart on average (rivals 0.04 and 0.06). The coin sits at T, the traffic light at M (C = 1), prices on the base with M exactly 0 in logs, "how is your tea?" covers the whole triangle until four answers arrive.</li>
+      <li>"It's complicated" becomes three numbers: a wide region (nobody has answered yet), high M (it depends), high K (a real three-way mix).</li>
+    </ul>
+  </div>
+  <div class="tw">
+    <table><thead><tr><th>set (pre-registered tests)</th><th class="n">T</th><th class="n">R</th><th class="n">M</th><th>verdict on M</th></tr></thead><tbody>
+      <tr><td>Figure skating, ISU 2016–17 (152 tables)</td><td class="n">0.84</td><td class="n">0.04</td><td class="n">0.11</td><td>can't tell</td></tr>
+      <tr><td>Diving, Sydney 2000 (20 tables)</td><td class="n">0.91</td><td class="n">0.01</td><td class="n">0.08</td><td>not shown</td></tr>
+      <tr><td>TV pictures, 13 of 15 attributes</td><td class="n">0.41</td><td class="n">0.26</td><td class="n">0.33</td><td>not shown</td></tr>
+      <tr><td>TV colour balance</td><td class="n">0.31</td><td class="n">0.22</td><td class="n">0.47</td><td>real</td></tr>
+      <tr><td>TV contrast</td><td class="n">0.44</td><td class="n">0.19</td><td class="n">0.37</td><td>real</td></tr>
+      <tr><td>Chocolate, trained panel</td><td class="n">0.23</td><td class="n">0.40</td><td class="n">0.32</td><td>not shown</td></tr>
+      <tr><td>Jester jokes, 100 × 7,200</td><td class="n">0.08</td><td class="n">0.23</td><td class="n">0.69</td><td>real as structure</td></tr>
+      <tr><td>Paris 1976, reds</td><td class="n">0.26</td><td class="n">0.12</td><td class="n">0.62</td><td>painted</td></tr>
+      <tr><td>Paris 1976, whites</td><td class="n">0.38</td><td class="n">0.18</td><td class="n">0.44</td><td>not testable</td></tr>
+      <tr><td>Chocolate liking, consumers</td><td class="n">0.01</td><td class="n">0.32</td><td class="n">0.68</td><td>no power</td></tr>
+    </tbody></table>
+    <ul class="tight" style="font-size:15px">
+      <li>With measured noise removed, TV moves to (0.54, 0.29, 0.18) and chocolate to (0.35, 0.54, 0.08). One-score-per-cell sets (wine, jokes, liking) carry all their noise in M.</li>
+      <li>Jokes: one product term cuts held-out error 4.6% (null 95th percentile −1.4%) under all six re-scalings; users split 51 to 49 on its sign, a taste direction, not a stretch. Paris reds: test (b) passes raw (+0.108) and fails under ranks, normal scores and squares; a third of the meeting sum of squares sits in 8 of 110 cells.</li>
+      <li>EXPLORATORY, not pre-registered: a skating judge's lean toward a skater in the short programme returns in the free (r = +0.43, all 76 events positive); same-nation judging adds +0.22 points. Four claims of the first write-up are not repeated, among them skating's "real meeting share 0.10", which is only an upper bound.</li>
+    </ul>
+    <p class="note r">Sources: BuzzFeed News skating scores (CC BY 4.0), Emerson and Seltzer's diving sheets, TVbo (lmerTest), sensochoc and hedochoc (SensoMineR), Jester dataset 1 (Goldberg et al. 2001), Lindley (1993) for Paris 1976.</p>
+  </div>
+</div></section>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">C · TOUCHSTONE (THE CODE: MAPCHECK)</span>
+    <ul class="tight">
+      <li>Inputs: a map (boxes with optional rows and columns, or score axes), items, runs (each rater, each run, its ratings), optionally the author's placement. Output: a plain report and every number in JSON; per item REAL, CAN'T TELL or NOT SHOWN.</li>
+      <li>A: repeatability, each rater's main-box change between its own runs. B: crossings, the exact regrouping test per item (all regroupings of runs into raters, Monte Carlo over 20,000 when 5 × 3 gives 1,401,400), Benjamini–Hochberg at 10% over items, a floor of two raters always and two never, and volume confounds sent to CAN'T TELL. C: swap mass per pair of boxes, rows and columns, between raters against shuffled labels and within raters against random pairing. D: thin boxes. E: before and after a rewording, read against the boxes no fix touched. F: an outsider family. G: against the author's box, with an exact-binomial fence test.</li>
+      <li>Every test is audited before it runs for whether it could pass at all, so silence is never read as absence. All p-values are mid-p (ties half), and the report says how many REAL survive counting ties in full.</li>
+    </ul>
+  </div>
+  <div>
+    <ul class="tight">
+      <li>Validation: on synthetic boards and cubes with nothing built in, 0 to 2 false REAL per set. On a synthetic one-box board (5 raters × 3 runs), G finds 14 to 16 of 16 moved items and calls 0 of 156 to 188 home or 50/50 items REAL.</li>
+      <li>Reach: a clean one-box dispute (two raters always, three never) has best p 0.024 with 2 runs, so about 54 must pass together; with 3 runs it is 0.001, so 2 or 3 together. Use 3 runs.</li>
+      <li>Dropped design: using each rater's own run-to-run rate as the null for "lands elsewhere" gave false REALs on 50/50 items.</li>
+      <li>Known limits: it measures agreement, not truth; one model family's shared habits look like agreement; a weak outsider looks like a different family; the prompt is part of the map; G treats each run as its own coin flip, so about 4% of fixed-view 50/50 items read REAL.</li>
+    </ul>
+    <p class="note r">On the first board, no REAL survives counting ties in full. Under the reviewed check: board v1 13 REAL works (first said 25), the cube 2 (first said 6), our-world ↔ reality's-rules not swapped above chance, 0 works breaking both maps (first said 4). About 1 of the cube's 2 is what concentrated noise alone gives.</p>
+  </div>
+</div></section>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">D · THE BOARD RUN (3 DEC 2026)</span>
+    <ul class="tight">
+      <li>297 single abilities taken from the board's own pyramids, shuffled, origin hidden, one box each, on the reworded board; five Claude raters (Fable, two Opus, Sonnet, Haiku; English and Chinese; five standpoints), 3 runs each. Qwen3 8B, run locally, as the outsider.</li>
+      <li>A: main-box change 0.058 (Fable), 0.089 and 0.104 (Opus), 0.128 (Sonnet), 0.215 (Haiku). On stories, earlier: 23–40%. Different items and test, so not a paired comparison.</li>
+      <li>B: REAL 14, CAN'T TELL 13, NOT SHOWN 270; 5 of the 14 pass only because ties count half.</li>
+      <li>G: 73.4% on the home box [69.3, 77.3]; by rater 84.7% (Fable) to 67.9% (Haiku); Qwen 60.8%. Rows: read 89.7%, ride 74.0%, rewrite 79.2%, create 46.0% (251 create ratings fall to rewrite). Columns: beings 82.7%, yourself 76.0%, made things 75.6%, our world 70.5%, reality's rules 61.8%. Most-swapped border: ride ↔ rewrite, then rewrite ↔ create.</li>
+    </ul>
+  </div>
+  <div>
+    <ul class="tight">
+      <li>Lands elsewhere, REAL 39: inventions filed under create-made-things go to rewrite-made-things; spirits in objects, golems and consecration go to create-beings; lucid dreaming and leaving the body go from ride-reality to ride-yourself; imagined worlds go to rewrite-made-things or ride-yourself; renaming yourself goes to rewrite-yourself; herb and tide knowledge go from ride-world to read-world, navigation and dowsing the other way; parenting and love spells go from ride-beings to rewrite-beings. Reading these as "the pyramids lag the reworded tests" is a WAY OF LOOKING.</li>
+      <li>F: Qwen is CAN'T TELL in both rounds. On the 39 moved abilities it agrees with the new box 18 times, keeps the board's box 6 times and picks a third box 15 times.</li>
+      <li>v2 before/after: fewer raters waver on create-made-things (REAL); repeatability and the yourself/world fixes NOT SHOWN; a softer rewrite-made-things border is a REAL cost.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">E · THE GLASSES (THE THIRD-TURN LENS)</span>
+    <ul class="tight">
+      <li>Root: Z3 = {1, ω, ω²}, 1 + ω + ω² = 0. A state is a triple with a + b + c = 0 (or abc = 1 for rates): two free numbers where a sign has one. T(a, b, c) = (c, a, b) has T³ = id and T⁻¹ = T² ≠ T. The pair is c ≡ 0, forcing b = −a.</li>
+      <li>Six steps: PAIR (name the two and the kind), TURN, BALANCE (only for amounts, signs, directions or sides), TEST (real, not a midpoint or absence, closed), VERDICT (RING, BALANCE, or PAIR, LINE, ARROW, NO FIT with "nothing new"), SHOW (one checkable consequence), then the swap test: FORCED if both two and four break, CHOSEN if either works about as well.</li>
+      <li>Chosen over three rivals by two blind judges (84 and 84). Its weak spots: the balance half does most of the work, three is often the smallest count that works rather than the true one, and on true flips it can only say "nothing new".</li>
+    </ul>
+  </div>
+  <div>
+    <ul class="tight">
+      <li>15 facts by hand: 9 show something (6 strong: prices, water, numbers, profit, with-us, win/lose; 3 weak: the dog, ice cream, rock-paper-scissors); 6 "nothing new". FORCED only for water (the triple point) and rock-paper-scissors.</li>
+      <li>How the pieces fit: the glasses read the closing rule's settings in a fact (balance is the flat setting, turn a turning one: the same mathematics, not an analogy). The triangle measures how far real answers are from closing flatly on the line; the meeting share is that misclosure, and the crossing check asks whether re-scaling removes it. Pure meeting (XOR, the traffic light) does close flatly, but on a clock of two. The ladder generates what the other two read and measure.</li>
+      <li>What doesn't fit: the lossy rule is not a closing rule; the triangle has no arrow, so direction stays with the glasses; the glasses apply a rule through a model, while the triangle and the ladder are computed.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="wish"><div class="wrap reveal">
+  <div class="wishbox">
+    <span class="num">YOUR TURN</span>
+    <h2>Be a rater who isn't Claude</h2>
+    <p>Every judge so far has been one family of AI models. The real test of the board, and of anything Touchstone calls sharp, is a few people placing the same 297 abilities three times each, ideally people who never saw the board being made. If you've ever sorted ideas into boxes and argued about the borders, that's this.</p>
+    <p><a href="unseen.html">Where this grew from: Looking for the Unseen →</a> &nbsp; <a href="mind.html">The board it sharpened: the mind ladder →</a></p>
+  </div>
+</div></section>
+<section><div class="wrap reveal">
+  <span class="num">MORE</span>
+  <h2>The other paths</h2>
+  <div class="next">
+    <a href="./">The map <small>why, and where each project sits</small></a>
+    <a href="unseen.html">Looking for the Unseen <small>where this grew from</small></a>
+    <a href="mind.html">The mind ladder <small>a new direction</small></a>
+    <a href="vision.html">Vision <small>the question edge</small></a>
+    <a href="ddd.html">DDD <small>the question edge</small></a>
+    <a href="air.html">Beings in the air <small>the question edge</small></a>
+    <a href="swell.html">SWELL <small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot <small>the answer edge</small></a>
+    <a href="console.html">The game console <small>inside the circle</small></a>
+    <a href="village.html">A real village, rebuilt <small>inside the circle</small></a>
+    <a href="knightless.html">Knightless <small>inside the circle</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Sansheng · an independent search · page built with AI from the project's records of 2026-12-03 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script>
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+(function(){ /* hero: a ring of three and its shadow on a line */
+  var c=document.getElementById('ring'),x=c.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W,H,on=true;
+  var col=['#7cd4ff','#a98bff','#ffd666'];
+  function size(){var b=c.getBoundingClientRect();W=b.width;H=b.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  function draw(t){if(!W)return;x.clearRect(0,0,W,H);
+    var cx=W/2,cy=H*.36,r=Math.min(W*.34,H*.3),ly=H*.8,th=reduce?Math.PI/2:t*.00035+Math.PI/2,P=[];
+    x.strokeStyle='rgba(154,161,181,.3)';x.lineWidth=1.2;x.beginPath();x.ellipse(cx,cy,r,r*.42,0,0,7);x.stroke();
+    for(var k=0;k<3;k++){var a=th+k*2.0944;P.push({x:cx+r*Math.cos(a),y:cy+r*.42*Math.sin(a),d:Math.sin(a),v:Math.cos(a),k:k})}
+    x.fillStyle='rgba(169,139,255,.08)';x.beginPath();x.moveTo(P[0].x,P[0].y);x.lineTo(P[1].x,P[1].y);x.lineTo(P[2].x,P[2].y);x.closePath();x.fill();
+    x.strokeStyle='rgba(169,139,255,.35)';x.stroke();
+    x.setLineDash([3,4]);x.strokeStyle='rgba(154,161,181,.25)';P.forEach(function(p){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x,ly);x.stroke()});x.setLineDash([]);
+    x.strokeStyle='#5d6479';x.lineWidth=2;x.beginPath();x.moveTo(cx-r-18,ly);x.lineTo(cx+r+18,ly);x.stroke();
+    x.beginPath();x.moveTo(cx,ly-7);x.lineTo(cx,ly+7);x.stroke();
+    x.font='12px system-ui,sans-serif';x.textAlign='center';x.fillStyle='#9aa1b5';
+    x.fillText('−',cx-r-26,ly+4);x.fillText('+',cx+r+26,ly+4);x.fillText('0',cx,ly+22);
+    P.slice().sort(function(a,b){return a.d-b.d}).forEach(function(p){x.fillStyle=col[p.k];x.globalAlpha=.55+.45*(p.d+1)/2;x.beginPath();x.arc(p.x,p.y,6+2.5*(p.d+1)/2,0,7);x.fill();x.globalAlpha=1});
+    P.forEach(function(p){x.fillStyle=col[p.k];x.beginPath();x.arc(p.x,ly,5.5,0,7);x.fill()});
+    var z=P.filter(function(p){return Math.abs(p.v)<.06}).length;
+    x.fillStyle=z?'#ffd666':'#8e96ab';x.font='600 12px ui-monospace,Consolas,monospace';
+    x.fillText(z?'edge-on: zero, plus and minus':'the three shadows add to 0',cx,H-8);
+  }
+  function tick(t){if(on)draw(t);if(!reduce)requestAnimationFrame(tick)}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(c);
+  size();window.addEventListener('resize',function(){size();draw(performance.now())});draw(0);requestAnimationFrame(tick);
+})();
+
+(function(){ /* Touchstone toy: the regrouping test for one item, exact */
+  var g=document.getElementById('tsgrid'),pre=document.getElementById('tspre'),vb=document.getElementById('tsv'),pv=document.getElementById('tsp'),why=document.getElementById('tswhy');
+  var NAMES=['Rater A','Rater B','Rater C','Rater D','Rater E'],LINE=.008;
+  var PRE=[['Two camps',[[1,1,1],[1,1,1],[0,0,0],[0,0,0],[0,0,0]]],['Two camps, one wobble',[[1,1,1],[1,1,0],[0,0,0],[0,0,0],[0,0,0]]],['One stubborn rater',[[1,1,1],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]],['Everyone wobbles',[[1,0,0],[0,1,0],[1,0,1],[0,0,1],[0,1,1]]],['All agree',[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]]];
+  var S=PRE[0][1].map(function(r){return r.slice()});
+  function C(n,k){return k<0||k>n?0:[[1],[1,1],[1,2,1],[1,3,3,1]][n][k]}
+  function mixed(v){return v.filter(function(c){return c===1||c===2}).length}
+  function test(){ /* counts of 'Create' per rater; null: the 15 picks regrouped into raters at random */
+    var cnt=S.map(function(r){return r[0]+r[1]+r[2]}),k=cnt.reduce(function(a,b){return a+b},0),obs=mixed(cnt);
+    if(k===0||k===15)return{k:k,p:1,obs:obs};
+    var lt=0,eq=0,tot=0;
+    for(var i=0;i<1024;i++){var v=[i&3,(i>>2)&3,(i>>4)&3,(i>>6)&3,(i>>8)&3];if(v[0]+v[1]+v[2]+v[3]+v[4]!==k)continue;
+      var w=C(3,v[0])*C(3,v[1])*C(3,v[2])*C(3,v[3])*C(3,v[4]),m=mixed(v);tot+=w;if(m<obs)lt+=w;else if(m===obs)eq+=w}
+    return{k:k,p:(lt+.5*eq)/tot,obs:obs,cnt:cnt}}
+  function render(){g.innerHTML='';S.forEach(function(r,i){var row=document.createElement('div');row.className='rw';row.innerHTML='<span>'+NAMES[i]+'</span>';
+      r.forEach(function(v,j){var b=document.createElement('button');b.type='button';b.className=v?'y':'x';b.textContent=v?'Create':'Rewrite';b.setAttribute('aria-label',NAMES[i]+', run '+(j+1)+': '+(v?'Create':'Rewrite'));
+        b.onclick=function(){S[i][j]=1-S[i][j];[].forEach.call(pre.children,function(e){e.classList.remove('on')});render()};row.appendChild(b)});g.appendChild(row)});
+    var t=test(),cnt=t.cnt||S.map(function(r){return r[0]+r[1]+r[2]}),allY=cnt.filter(function(c){return c===3}).length,allX=cnt.filter(function(c){return c===0}).length,floor=allY>=2&&allX>=2,cls,lab,txt;
+    if(t.k===0||t.k===15){cls='v-not';lab='NOT SHOWN';txt='Every pick is the same box: there is nothing to disagree about.'}
+    else if(t.p<=LINE&&floor){cls='v-real';lab='REAL';txt='The raters split into camps that each stay put run after run. A split this clean comes from random regrouping of the same 15 picks only rarely, and there are at least two raters on each side.'}
+    else if(t.p<=LINE){cls='v-cant';lab="CAN'T TELL";txt='Beyond the wobble, but one side has fewer than two raters who always pick it. One stubborn rater is not a dispute between raters.'}
+    else if(t.p<=.05){cls='v-cant';lab="CAN'T TELL";txt='Something is there, but not enough to survive testing hundreds of things at once. Unknown, not no.'}
+    else{cls='v-not';lab='NOT SHOWN';txt='The disagreement is no bigger than the raters’ own wobble: shuffle the same picks among them and it looks the same. Not proof of absence.'}
+    vb.className='vbadge '+cls;vb.textContent=lab;pv.textContent=(t.k===0||t.k===15)?'':'p = '+t.p.toFixed(4)+' · line '+LINE;why.textContent=txt}
+  PRE.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent=p[0];if(!i)b.className='on';b.onclick=function(){S=p[1].map(function(r){return r.slice()});[].forEach.call(pre.children,function(e,j){e.classList.toggle('on',j===i)});render()};pre.appendChild(b)});
+  render();
+})();
+
+(function(){ /* the ladder: the closing rule, step by step */
+  var c=document.getElementById('lad'),x=c.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W,H;
+  var sb=document.getElementById('ladsteps'),cap=document.getElementById('ladcap'),go=document.getElementById('ladgo'),tb=document.getElementById('ladturn'),rb=document.getElementById('ladrow');
+  var ST=[
+   {n:'道',t:'The rule',c:'<span class="lbl th">THEOREM</span><b>The whole rule: three places that close.</b> Give it any two things and it hands back the one third that closes them; no place is first, and gluing agrees. That fixes exactly three settings, the three arms of the Y: flat, turning left, turning right. Nothing else obeys it.'},
+   {n:'一',t:'One thing',c:'<span class="lbl cp">COMPUTED</span><b>One thing, u.</b> The only move is u with itself. In a turning setting, u with u gives u back: nothing happens. One alone makes nothing.'},
+   {n:'二',t:'The other',c:'<span class="lbl gv">GIVEN</span><b>The second thing has to be given.</b> In the flat setting we can say u is "not at rest", so u with u is something else, v. But saying that already says where u’s other is. No setting makes a second independent thing from one: this is the step that can’t be built.'},
+   {n:'line',t:'The line',c:'<span class="lbl th">THEOREM</span><b>Keep completing in the flat setting.</b> Here a and b make 1 − a − b. Minus one arrives first, then the whole number line: 2, 3, 5, 9, 17, 33 things. Adding is two threes glued on one seam, and any point can be zero. Plus, minus and zero come out; none was put in. A proof checker confirms it.'},
+   {n:'三',t:'Three',c:'<span class="lbl cp">COMPUTED</span><b>Turn the dial.</b> The same two points now make a third corner off the line, and the first inside and the first direction appear together. Turning left and turning right give mirror worlds; the inside never has zero area.'},
+   {n:'万物',t:'Everything',c:'<span class="lbl cp">COMPUTED</span><b>Keep completing.</b> 2, 4, 10, 30, 102 points: every point of the triangular grid, threes glued along shared sides. The number line is one row of it. <span class="lbl wl">WAY OF LOOKING</span>Calling these steps 道, 一, 二, 三 and 万物.'}];
+  var s=0,round=0,left=true,row=false,flash=0;
+  var w=[-.5,Math.sqrt(3)/2];
+  function mul(a,b){return[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]]}
+  function op(a,b){var u=left?w:[w[0],-w[1]],u2=mul(u,u),p=mul(u,a),q=mul(u2,b);return[-p[0]-q[0],-p[1]-q[1]]}
+  function key(z){return Math.round(z[0]*1e4)+','+Math.round(z[1]*1e4)}
+  function grow(set,n,f){var m={},A=[];set.forEach(function(z){m[key(z)]=1;A.push(z)});
+    for(var r=0;r<n;r++){var B=A.slice();for(var i=0;i<B.length;i++)for(var j=0;j<B.length;j++){var z=f(B[i],B[j]),kk=key(z);if(!m[kk]){m[kk]=1;A.push(z)}}}return A}
+  function lineSet(n){var L=[0,1];for(var r=0;r<n;r++){var m={};L.forEach(function(a){m[a]=1});var B=L.slice();B.forEach(function(a){B.forEach(function(b){m[1-a-b]=1})});L=Object.keys(m).map(Number)}return L.sort(function(a,b){return a-b})}
+  function size(){var b=c.getBoundingClientRect();W=b.width;H=b.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);draw()}
+  function dot(px,py,r,f,a){x.globalAlpha=a==null?1:a;x.fillStyle=f;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.globalAlpha=1}
+  function txt(t,px,py,f,al){x.fillStyle=f||'#9aa1b5';x.textAlign=al||'center';x.fillText(t,px,py)}
+  function draw(){if(!W)return;x.clearRect(0,0,W,H);x.font='13px system-ui,sans-serif';x.lineWidth=1.5;var cx=W/2,cy=H/2,u=Math.min(W,H);
+    if(s===0){var R=u*.28;['flat','turning left','turning right'].forEach(function(t,k){var a=-Math.PI/2+k*2.0944,px=cx+R*Math.cos(a),py=cy+R*Math.sin(a)*.95;x.strokeStyle='rgba(169,139,255,.55)';x.beginPath();x.moveTo(cx,cy);x.lineTo(px,py);x.stroke();dot(px,py,9,['#7cd4ff','#a98bff','#ffd666'][k]);txt(t,px,py+(k?26:-16),'#e9ecf4')});
+      dot(cx,cy,4,'#5d6479');txt('any two fix the third',cx,H-16,'#8e96ab');return}
+    if(s===1){dot(cx,cy,12,'#7cd4ff');txt('u',cx,cy-22,'#e9ecf4');txt(flash?'u with u = u: nothing new':'one thing, alone',cx,H-16,flash?'#ffd666':'#8e96ab');return}
+    if(s===2){var g2=u*.22;dot(cx-g2,cy,12,'#7cd4ff');txt('u',cx-g2,cy-22,'#e9ecf4');x.setLineDash([5,4]);x.strokeStyle='#ff7a9c';x.beginPath();x.arc(cx+g2,cy,18,0,7);x.stroke();x.setLineDash([]);dot(cx+g2,cy,12,'#a98bff');txt('v',cx+g2,cy-28,'#e9ecf4');txt('given, not made',cx+g2,cy+40,'#ff7a9c');
+      x.strokeStyle='rgba(154,161,181,.4)';x.beginPath();x.moveTo(cx-g2+18,cy);x.lineTo(cx+g2-24,cy);x.stroke();txt('u with u = v',cx,cy-10,'#8e96ab');return}
+    if(s===3){var L=lineSet(round),lo=Math.min.apply(null,L),hi=Math.max.apply(null,L),span=Math.max(6,hi-lo+2),sc=(W-60)/span,mid=(lo+hi)/2,old=round?lineSet(round-1):[0,1];
+      x.strokeStyle='#2a3350';x.beginPath();x.moveTo(20,cy);x.lineTo(W-20,cy);x.stroke();
+      L.forEach(function(a){var px=cx+(a-mid)*sc,nw=old.indexOf(a)<0;dot(px,cy,Math.max(3,Math.min(8,sc*.3)),nw?'#ffd666':a===0?'#e9ecf4':'#7cd4ff');if(sc>18||a===0||a===1||a===lo||a===hi)txt(String(a).replace('-','−'),px,cy+26)});
+      txt(L.length+' things after '+round+' round'+(round===1?'':'s'),cx,H-16,'#8e96ab');txt('new this round',W-20,22,'#ffd666','right');return}
+    /* steps 4 and 5: the turning setting from two points */
+    var n=s===4?1:round+1,A=grow([[0,0],[1,0]],s===4?0:round,op);if(s===4)A=[[0,0],[1,0],op([0,0],[1,0])];
+    var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;A.forEach(function(z){mnx=Math.min(mnx,z[0]);mxx=Math.max(mxx,z[0]);mny=Math.min(mny,z[1]);mxy=Math.max(mxy,z[1])});
+    var sc2=Math.min((W-80)/Math.max(1,mxx-mnx),(H-80)/Math.max(1,mxy-mny),u*.55),ox=cx-(mnx+mxx)/2*sc2,oy=cy+(mny+mxy)/2*sc2;
+    function P(z){return[ox+z[0]*sc2,oy-z[1]*sc2]}
+    var have={};A.forEach(function(z){have[key(z)]=1});
+    for(var i=0;i<A.length;i++)for(var j=0;j<A.length;j++){var a=A[i],b=A[j],dx=a[0]-b[0],dy=a[1]-b[1];if(Math.abs(dx*dx+dy*dy-1)>1e-6)continue;var cc=op(a,b);if(!have[key(cc)])continue;
+      var p1=P(a),p2=P(b),p3=P(cc);x.fillStyle=s===4?'rgba(169,139,255,.22)':'rgba(169,139,255,.07)';x.strokeStyle='rgba(169,139,255,.35)';x.lineWidth=1;x.beginPath();x.moveTo(p1[0],p1[1]);x.lineTo(p2[0],p2[1]);x.lineTo(p3[0],p3[1]);x.closePath();x.fill();x.stroke()}
+    if(s===4){var q0=P([0,0]),q1=P([1,0]),q2=P(A[2]),mx=(q0[0]+q1[0]+q2[0])/3,my=(q0[1]+q1[1]+q2[1])/3,rr=sc2*.18,dir=left?1:-1;
+      x.strokeStyle='#ffd666';x.lineWidth=2;x.beginPath();x.arc(mx,my,rr,0,dir>0?-4.5:4.5,dir>0);x.stroke();
+      var ea=dir>0?-4.5:4.5,ex=mx+rr*Math.cos(ea),ey=my+rr*Math.sin(ea);x.fillStyle='#ffd666';x.beginPath();x.arc(ex,ey,3.5,0,7);x.fill();
+      txt(left?'turning left':'turning right',mx,(left?q2[1]-18:q2[1]+30),'#ffd666')}
+    var row0=row&&s===5;
+    A.forEach(function(z,k){var p=P(z),onrow=Math.abs(z[1])<1e-6,seed=k<2;dot(p[0],p[1],Math.max(2.5,Math.min(7,sc2*.09)),seed?'#7cd4ff':row0&&onrow?'#ffd666':'#a98bff',row0&&!onrow?.35:1)});
+    if(row0){x.strokeStyle='rgba(255,214,102,.5)';x.beginPath();x.moveTo(20,P([0,0])[1]);x.lineTo(W-20,P([0,0])[1]);x.stroke()}
+    txt(s===4?'two given points (blue) make the third corner':A.length+' points after '+round+' round'+(round===1?'':'s'),cx,H-12,'#8e96ab')}
+  function setStep(k){s=k;round=s===3||s===5?1:0;flash=0;row=false;
+    [].forEach.call(sb.children,function(b,i){b.classList.toggle('on',i===s)});
+    cap.innerHTML=ST[s].c;go.hidden=!(s===1||s===3||s===5);go.textContent=s===1?'Complete u with itself':'One more round';go.disabled=false;
+    tb.hidden=!(s===4||s===5);rb.hidden=s!==5;rb.textContent='Show the number line';draw()}
+  ST.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.n;b.title=t.t;b.setAttribute('aria-label','Step '+(i+1)+': '+t.t);b.onclick=function(){setStep(i)};sb.appendChild(b)});
+  go.onclick=function(){if(s===1){flash=1;draw();return}var mx=s===3?5:4;if(round<mx)round++;go.disabled=round>=mx;draw()};
+  tb.onclick=function(){left=!left;draw()};
+  rb.onclick=function(){row=!row;rb.textContent=row?'Hide the number line':'Show the number line';draw()};
+  window.addEventListener('resize',size);size();setStep(0);
+})();
+
+(function(){ /* the triangle: real sets and your own day */
+  var svg=document.getElementById('tri'),info=document.getElementById('triinfo'),say=document.getElementById('trisay'),sl=document.getElementById('trisl'),pre=document.getElementById('tripre'),sh=document.getElementById('trishare').children;
+  var A={T:[40,290],R:[360,290],M:[200,40]};
+  function xy(p){var s=p[0]+p[1]+p[2];return[(p[0]*A.T[0]+p[1]*A.R[0]+p[2]*A.M[0])/s,(p[0]*A.T[1]+p[1]*A.R[1]+p[2]*A.M[1])/s]}
+  var VC={real:'#4fe0a0',cant:'#ffbe55',not:'#9aa1b5',paint:'#ff7a9c'};
+  var D=[
+   ['Figure skating','cant',[.8403,.0433,.1117],'152 tables of ISU component scores. Mostly the skater. Whether the small meeting share is real could not be decided by the tests fixed in advance; an extra check found a judge’s lean toward a skater returns from one programme to the next.'],
+   ['Diving','not',[.912,.0135,.0802],'Sydney 2000. Almost all the diver. A tiny recurring diver-by-judge part may exist, but the pre-set tests don’t show it.'],
+   ['TV pictures','not',[.4059,.2562,.3315],'Trained assessors scoring 13 picture qualities. The meeting could still be the scoring scale.'],
+   ['TV colour balance','real',[.3133,.2159,.4708],'Here judges really do rank the pictures in opposite orders, more than noise allows under every fair re-scaling. Real.'],
+   ['TV contrast','real',[.4439,.1861,.37],'Also real: judges cross beyond noise under every re-scaling.'],
+   ['Chocolate panel','not',[.2284,.4027,.325],'A trained tasting panel. Most of the meeting is session-to-session noise; the judges’ own habits are the biggest share once noise is removed.'],
+   ['Jokes','real',[.084,.2302,.6857],'100 jokes, 7,200 people. A taste direction (some people like one kind of joke) predicts scores it never saw. Real, though most of the height is still untested noise.'],
+   ['Paris 1976, reds','paint',[.2624,.1194,.6182],'The famous tasting. Its meeting pattern shows up on the raw scores and vanishes when the same scores are re-expressed another fair way: painted by the scale.'],
+   ['Paris 1976, whites','not',[.384,.1798,.4362],'The test couldn’t be read on this table: not testable, rather than absent.'],
+   ['Chocolate liking','not',[.006,.3177,.6764],'Consumers on six chocolates: too few things for the test to have any power.']];
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  el('path',{d:'M'+A.T+' L'+A.R+' L'+A.M+' Z',fill:'rgba(169,139,255,.05)',stroke:'#2a3350','stroke-width':1.5});
+  for(var q=1;q<4;q++){var f=q/4;var a1=xy([1-f,0,f]),b1=xy([0,1-f,f]);el('path',{d:'M'+a1+' L'+b1,stroke:'#1d2438','stroke-dasharray':'3 3'})}
+  el('path',{d:'M'+A.T+' L'+A.R,stroke:'#7cd4ff','stroke-width':2.5,opacity:.6});
+  var lab=[['thing',A.T[0],A.T[1]+22,'#7cd4ff','start'],['judge',A.R[0],A.R[1]+22,'#a98bff','end'],['meeting',A.M[0],A.M[1]-12,'#ffd666','middle'],['the old two-way line',200,A.T[1]-8,'#5d6479','middle']];
+  lab.forEach(function(l){var t=el('text',{x:l[1],y:l[2],fill:l[3],'font-size':13,'text-anchor':l[4],'font-weight':600});t.textContent=l[0]});
+  var dots=[];
+  D.forEach(function(d,i){var p=xy(d[2]),g=el('g',{class:'dot',tabindex:0,role:'button','aria-label':d[0]});el('circle',{cx:p[0],cy:p[1],r:14,fill:'transparent'},g);var c=el('circle',{cx:p[0],cy:p[1],r:6.5,fill:VC[d[1]],stroke:'#06070b','stroke-width':1.5},g);
+    var tt=el('title',{},g);tt.textContent=d[0];dots.push(c);
+    function pick(){dots.forEach(function(e,j){e.setAttribute('r',j===i?9:6.5)});var vl={real:'real',cant:"can't tell",not:'not shown',paint:'painted by the scale'}[d[1]];
+      info.innerHTML='<b>'+esc(d[0])+'</b> · thing '+d[2][0].toFixed(2)+', judge '+d[2][1].toFixed(2)+', meeting '+d[2][2].toFixed(2)+' · <span style="color:'+VC[d[1]]+'">'+vl+'</span><br>'+esc(d[3])}
+    g.addEventListener('click',pick);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
+  var key=el('g',{});[['real','real'],["can't tell",'cant'],['not shown','not'],['painted','paint']].forEach(function(k,i){el('circle',{cx:300,cy:70+i*18,r:5,fill:VC[k[1]]},key);var t=el('text',{x:312,y:74+i*18,fill:'#9aa1b5','font-size':12},key);t.textContent=k[0]});
+  var star=el('path',{d:'',fill:'#ffd666',stroke:'#06070b','stroke-width':1.2});
+  var V=[7,5,4,6],LB=['Morning, by you','Morning, by a friend','Evening, by you','Evening, by a friend'],IN=[];
+  LB.forEach(function(l,i){var d=document.createElement('div');d.innerHTML='<label>'+l+' <b>'+V[i]+'</b></label>';var r=document.createElement('input');r.type='range';r.min=0;r.max=10;r.step=1;r.value=V[i];r.setAttribute('aria-label',l);
+    r.oninput=function(){V[i]=+r.value;d.querySelector('b').textContent=r.value;[].forEach.call(pre.children,function(e){e.classList.remove('on')});upd()};d.appendChild(r);sl.appendChild(d);IN.push(r)});
+  var PR=[['A coin',[10,10,0,0]],['A traffic light',[10,0,0,10]],['A harsh friend',[8,4,6,2]],['Different tastes',[9,5,2,6]]];
+  PR.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent=p[0];b.onclick=function(){V=p[1].slice();IN.forEach(function(r,j){r.value=V[j];r.previousSibling.querySelector('b').textContent=V[j]});[].forEach.call(pre.children,function(e,j){e.classList.toggle('on',j===i)});upd()};pre.appendChild(b)});
+  function starPath(cx,cy){var d='';for(var k=0;k<10;k++){var r=k%2?4.5:11,a=-Math.PI/2+k*Math.PI/5;d+=(k?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}return d+'Z'}
+  function upd(){var a=V[0],b=V[1],c=V[2],d=V[3],T=Math.pow(a+b-c-d,2),R=Math.pow(a-b+c-d,2),M=Math.pow(a-b-c+d,2),S=T+R+M;
+    if(!S){star.setAttribute('d','');sh[0].style.width=sh[1].style.width=sh[2].style.width='0';say.textContent='Nothing moves: every score is the same, so there is no position.';return}
+    var p=[T/S,R/S,M/S],q=xy(p);star.setAttribute('d',starPath(q[0],q[1]));sh[0].style.width=p[0]*100+'%';sh[1].style.width=p[1]*100+'%';sh[2].style.width=p[2]*100+'%';
+    var top=p[2]>=p[0]&&p[2]>=p[1]?2:p[0]>=p[1]?0:1,cr=(a-c)*(b-d);
+    var w=['Mostly the thing: you two agree which part of the day was better.','Mostly the judge: one of you simply scores higher.','Mostly the meeting: you disagree about which part of the day was better.'][top];
+    var cs=p[2]<.05?'':cr<0?' You rank the two parts in opposite orders, so no fair re-scaling can flatten this onto the line.':cr>0?' You rank them the same way, so part of the meeting could be the scale.':'';
+    say.textContent='Your day: thing '+Math.round(p[0]*100)+'%, judge '+Math.round(p[1]*100)+'%, meeting '+Math.round(p[2]*100)+'%. '+w+cs}
+  upd();
+})();
+
+(function(){ /* the glasses: the stored readings */
+  var G=[{"f": "Profit is good, loss is bad.", "v": "BALANCE", "p": "Opposites on a line: the sign of one number (money left over), with good and bad attached to the two ends.", "t": "Money passing through a firm in a period has three legs: in from customers, out to staff, suppliers and tax, and what is left for the owners. The three close exactly, so any two fix the third and profit alone fixes neither. Profit is one leg, and \"good\" is the view from that leg.", "s": "A profit of +10 does not say who is -10. It can rise because customers paid more or because staff and suppliers got less, and a loss can be someone else's gain (customers who got goods below cost). The same +10 is 1000 - 990, one bad month from a loss, or 20 - 10. Limits: an accountant already knows this; three is the smallest split that shows it, not the only one; money balances but value need not, since a trade can leave every side better off.", "ok": true, "ts": {"label": "CHOSEN", "why": "The out leg splits as easily into staff, suppliers and tax (five legs) or merges with the in leg into one net figure, and the point that profit alone does not say who paid for it holds at any count."}, "h": null}, {"f": "He's either with us or against us.", "v": "BALANCE", "p": "A forced choice of two on a single us-them line.", "t": "There are three parties, not two: us, them and him. Support is one whole split three ways (to us, to them, elsewhere), and there are three ties, so his tie to us does not fix his tie to them. The sentence claims the third share is zero.", "s": "Leaving us and joining them are different moves. In a three-way vote, a supporter who goes to the third candidate cuts our lead over them by one vote; one who goes to them cuts it by two. The ultimatum borrows its force from the us-them tie (with no enemy it means nothing) and rules out two people who exist: the friend of both (mediator, trader) and the stranger to both. Limits: the turning direction means nothing here, and where there truly are only two sides and no abstaining it is a pair.", "ok": true, "ts": {"label": "CHOSEN", "why": "Two sides cannot hold him apart from us and them, but \"elsewhere\" could be split into several other sides and the reading works the same, so three is the smallest count that breaks the ultimatum, not one the setting fixes."}, "h": null}, {"f": "The light is on or off.", "v": "PAIR", "p": "A flip: one lamp, two states; press the switch twice and you are home.", "t": "Turn: after on and off, nothing comes next but on. \"Dim\" is a midpoint and \"broken\" is outside the system. Balance: on/off is a state, not an amount, so the fact has nothing of its own to split three ways.", "s": "Nothing new: this really is a pair. A switch is the textbook flip; its own move undoes it. Hand-off (a different circuit, not a three-way reading of this fact): a staircase light with a switch at each end is a real three. The lamp changes whenever either switch changes, neither switch has an \"on\" position, and knowing one switch alone tells you nothing about the lamp.", "ok": false, "ts": null, "h": null}, {"f": "Water boils at 100°C.", "v": "RING and BALANCE", "p": "A threshold on a line: liquid below, gas above, one number.", "t": "Ring: liquid and vapour are two of three, and ice is the third. On a map of pressure against temperature, three boundary lines meet at one point (0.01°C, about 612 Pa, 0.6% of normal air pressure), and you can walk round it: ice, water, vapour, ice. Balance: heat going in = heat that raises the temperature + heat that makes steam; at the boil the temperature leg stops and everything goes to steam.", "s": "100°C is where one of three lines crosses sea-level pressure, not a property of water alone: about 71°C on top of Everest, about 120°C in a pressure cooker. Below the meeting point's pressure liquid water cannot exist; ice goes straight to vapour, which is freeze-drying. From the balance: a bigger flame does not make boiling water hotter, and boiling a kettle dry takes nearly seven times the energy it took to heat it from room temperature. Limit: the loop can be walked either way and the three states are not interchangeable.", "ok": true, "ts": {"label": "FORCED", "why": "The phase rule fixes it: with two phases there is only a boundary line and nothing to walk round, and four phases of one substance never meet at a point. This is about the ring; the heat split is the lens's."}, "h": null}, {"f": "The dog waits by the door at 5pm.", "v": "RING (weak)", "p": "A correlation: a clock time paired with a behaviour.", "t": "The event repeats, so ask what cycle it is on: waiting, owner home, owner away, waiting again. The three stages can be told apart by what the dog does, and waiting comes just before the return, not after it.", "s": "The waiting points forward at something that is not in the sentence: the return. With two stages (home, away) the day reads the same backwards; with three it has a direction. \"5pm\" is our label for a phase of the household's day. A test the pair reading does not suggest: shift the owner's routine, or only the clocks (daylight saving), and see which the dog follows. I do not claim the result. Limit: cutting the day into three is my choice, and \"waiting\" could be called part of \"away\".", "ok": true, "ts": {"label": "CHOSEN", "why": "Two stages (away, home) lose the order but still carry the finding, and four (leaving, away, waiting, home) work as well, so cutting the day into three is the lens's choice."}, "h": null}, {"f": "Prices went up this year.", "v": "BALANCE", "p": "Up or down on a line: the sign of one change, measured in money.", "t": "Three things are exchanged for each other: goods, money and hours of work. The three exchange rates round the ring (money per good, hours per unit of money, goods per hour) multiply to exactly one, so their changes cancel. None of the three is the fixed ruler: \"prices rose\" and \"money shrank\" are the same sentence.", "s": "\"Prices up\" is one leg of three and does not settle whether anyone is poorer. With prices up 5% and pay up 7%, an hour of work buys about 2% more; with prices up 2% and flat pay it buys about 2% less. The pair reading freezes the wage leg without saying so. This is the cleanest case of \"no plus wire\".", "ok": true, "ts": {"label": "CHOSEN", "why": "Capital could stand beside goods, money and work as a fourth thing traded, and the rates round a ring of four also multiply to one, so the three is the lens's; the finding that prices alone do not settle who is poorer holds either way."}, "h": null}, {"f": "A coin lands heads or tails.", "v": "PAIR", "p": "A choice of two symmetric outcomes; turning the coin over is a flip.", "t": "Turn: the only candidate third is the edge. It is real but very rare, it sits between the faces and not apart from them, and nothing runs heads, tails, edge, heads. Balance: all tosses = heads + tails + other, and the third share is practically zero and nobody can move it.", "s": "Nothing new: this really is a pair. A coin is built to have no third, which is why we flip coins. Dds's suspicion holds. (A bet on the toss does make a three: the call, the landing and the win, where any two fix the third. That is a fact about a wager, not about the coin.)", "ok": false, "ts": null, "h": null}, {"f": "The weather is either hot or cold.", "v": "LINE", "p": "Opposites on a line: one number on a thermometer.", "t": "Any third on the thermometer is a midpoint (\"mild\"), which the rule rejects. The weather's temperature is not one leg of any three-way balance, so the balance step does not apply without changing the subject.", "s": "Nothing new: this is a line, and the joke's third temperature does not exist. Hand-off (a different subject, your body and not the weather): what you feel as hot or cold tracks your own heat balance (heat made, heat lost, heat kept), which is why 20°C air feels fine and 20°C water feels cold, and why wind changes the feeling at the same thermometer reading.", "ok": false, "ts": null, "h": null}, {"f": "A number is either positive or negative.", "v": "RING", "p": "A flip: multiply by -1, and doing it twice brings you home.", "t": "On the number line this is a pair, and the only third is zero, a midpoint. But the flip is the two-step member of a family. Replace -1 (home in two steps) with w (home in three: w^3 = 1) and you get three \"signs\" 1, w, w^2 that cancel: 1 + w + w^2 = 0. This is ordinary mathematics (cube roots of one, Eisenstein integers) and the same shape as three-phase power.", "s": "The joke's third kind of number exists. The price is that such numbers live in a plane and cannot be put in order: there is no \"bigger than\" that respects arithmetic. Sign is the two-step case, and what two-ness buys you is order. Also: look at the three signs edge-on, along one of them, and that one lands on zero while the other two land as plus and minus. Positive, negative and zero are the shadow of three.", "ok": true, "ts": {"label": "CHOSEN", "why": "Any count works: the fourth roots of one (1, i, -1, -i) give four \"signs\" that also cancel, so three is picked, though the price, losing order, is real for every count above two."}, "h": null}, {"f": "An incoming phone call has two buttons: accept or decline.", "v": "PAIR", "p": "A choice of two answers to a request.", "t": "Turn: nothing follows decline and leads back to ringing. Asking what happens if neither is pressed gives \"it rings out and usually goes to voicemail\", but not choosing is an absence, not a third pole, and there is no third party here, only the caller and you.", "s": "Nothing new from the lens. Hand-off (a list of three options, not a ring or a balance): the joke's third button is real and phones already have it: silence it, let it ring, reply with a message. It differs from decline in one checkable way: declining cuts the ringing short, which the caller can notice, while letting it ring tells them nothing. This is the borderline refusal in the set.", "ok": false, "ts": null, "h": null}, {"f": "Smoking causes lung cancer.", "v": "ARROW", "p": "Cause to effect: a one-way arrow.", "t": "Turn needs a way home: smoking, cancer, then what, then smoking? There is none. (Smoking, dependence, craving is a real ring, but cancer is not on it.) Balance: the fact states no amount to split.", "s": "Nothing new: a one-way arrow gives the ring nothing to grip. Hand-off (hidden third, not a three-way reading): in the classic study of insulation workers, asbestos alone meant about 5 times the lung-cancer deaths, smoking alone about 10 times, both together about 50 times, so the risks roughly multiply and the size of the arrow depends on a third thing. The famous rival third, a gene behind both smoking and cancer, was looked for and did not hold up. The arrow stands.", "ok": false, "ts": null, "h": null}, {"f": "Ice-cream sales and drownings rise and fall together.", "v": "RING, but not a ring of three", "p": "A correlation: a symmetric pair that moves together.", "t": "Both repeat every year, so place them on the year's cycle: they peak at nearly the same point, summer. Their going together is a statement about the gap between their positions on the ring. The thing that turns the ring, hot weather, is the textbook hidden third.", "s": "Mostly the known answer: heat drives both, and banning ice cream would not cut drownings. The ring adds one thing. For two things on the same cycle, correlation measures only the gap between them: at the same point it is near +1, half a year apart near -1, and a quarter of a year apart near zero even though the season fully drives both. So \"no correlation\" does not mean \"unrelated\". Limit: this comes from the cycle, not from the number three; the year has no natural three.", "ok": true, "ts": {"label": "CHOSEN", "why": "No three is used here: the finding comes from the yearly cycle and holds with two, four or any number of points marked on the year."}, "h": null}, {"f": "A statement is either true or false.", "v": "PAIR", "p": "A flip: negation, and double negation brings you home.", "t": "A three-step negation exists on paper (Post's cyclic logics, 1921), but the usual third values, \"unknown\" and \"undecided\", are midpoints or facts about what we know, not a third pole. There is no amount here to balance.", "s": "Nothing new: this is a pair, which matches the original brief's point that three truth values is only a relabelling. Hand-off: the real three-way split nearby is proved, refuted, undecidable. It is about proof and not truth, and it is not a ring.", "ok": false, "ts": null, "h": null}, {"f": "You either win or lose the game.", "v": "BALANCE, if a third account exists", "p": "Opposites on a line: one side's gain is the other's loss.", "t": "A draw is a midpoint and is rejected. Write the stakes as three legs: my gain + your gain + anyone else's gain = 0. Win/lose is exactly the case where the third leg is empty.", "s": "A test for when \"your loss is my gain\" is true: is there a third account? In a tennis match there is none, so that is a real pair. In casino poker the house takes a cut and in a lawsuit both sides pay lawyers, so both can lose. Add a third player and the kingmaker appears: someone who cannot win but decides who does. Limit: deals where both sides gain do not close to zero, and the lens does not cover them.", "ok": true, "ts": {"label": "CHOSEN", "why": "\"Anyone else\" is a catch-all that splits as easily into the house, the lawyers and the tax office, so a four-way version works as well; only the step from two to more than two matters."}, "h": null}, {"f": "Rock beats scissors, scissors beat paper, paper beats rock.", "v": "RING", "p": "Three separate pair facts of the form \"X beats Y\".", "t": "One fact instead of three: a ring with a direction, where \"beats\" means \"one step round\". Shift all three by a step and nothing changes; reverse the direction and you get the mirror game.", "s": "The answer to \"is it three-way?\" is yes as a ring and no as a lock: the three pair facts rebuild the game exactly, and you can learn it by watching two at a time. So it holds nothing the pair table lacks, but the ring makes two things obvious: \"which is strongest?\" is as empty as \"which power wire is plus?\", and the only play that cannot be exploited is a third each. A real case: three male types of side-blotched lizard beat each other in this kind of ring, and their numbers cycle and no type wins for good.", "ok": true, "ts": {"label": "FORCED", "why": "The game's own rules fix three throws: two cannot beat each other in a ring, and four cannot be fair when every two different throws must have a winner. Three is the smallest count that works; five also works."}, "h": null}];
+  var box=document.getElementById('facts'),out=document.getElementById('lens');
+  function vcls(v){return/^(RING|BALANCE)/.test(v)?'v-ring':'v-pair'}
+  function show(i){var e=G[i];[].forEach.call(box.children,function(b,j){b.classList.toggle('on',j===i)});
+    var h='<h4>'+esc(e.f)+'</h4><div class="row"><span class="vbadge '+vcls(e.v)+'">'+esc(e.v)+'</span>'+(e.ok?'':'<span class="vbadge v-pair">nothing new</span>')+(e.ts?'<span class="vbadge '+(e.ts.label==='FORCED'?'v-forced':'v-chosen')+'">three is '+esc(e.ts.label.toLowerCase())+'</span>':'')+'</div>';
+    h+='<p><b>Read as a pair:</b> '+esc(e.p)+'</p><p><b>Through the lens:</b> '+esc(e.t)+'</p><p><b>What it shows:</b> '+esc(e.s)+'</p>';
+    if(e.ts)h+='<p><b>Swap test:</b> '+esc(e.ts.why)+'</p>';out.innerHTML=h}
+  G.forEach(function(e,i){var b=document.createElement('button');b.type='button';b.innerHTML=esc(e.f)+'<i class="'+vcls(e.v)+'">'+esc(e.v.split(/[ ,(]/)[0])+'</i>';b.onclick=function(){show(i)};box.appendChild(b)});
+  if(G.length)show(3);
+})();
+
+(function(){ /* the board: share on the home box */
+  var g=document.getElementById('bgrid');
+  var COLS=['yourself','made things','beings','our world',"reality's rules"],ROWS=['Read','Ride','Rewrite','Create'];
+  var P=[[100,99.3,94.1,74.2,86.3],[74.6,95.8,79.3,72.4,53.8],[84.2,82.9,82.2,81.7,62.4],[40.0,37.3,72.8,47.8,32.7]];
+  var N=[[12,10,17,15,18],[16,11,20,21,16],[16,16,18,16,14],[11,15,12,12,11]];
+  var h='<div></div>'+COLS.map(function(c){return'<div class="h">'+c+'</div>'}).join('');
+  ROWS.forEach(function(r,i){h+='<div class="rh">'+r+'</div>';P[i].forEach(function(v,j){var t=(v-30)/70,bg='rgba(79,224,160,'+(0.06+0.5*t*t).toFixed(3)+')',bd=v<60?'rgba(255,122,156,.55)':'var(--line)';
+    h+='<div class="c" style="background:'+bg+';border-color:'+bd+'" title="'+r+' '+COLS[j]+': '+v+'% of placements on this box, '+N[i][j]+' abilities">'+Math.round(v)+'%<small>'+N[i][j]+' abilities</small></div>'})});
+  g.innerHTML=h;
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>

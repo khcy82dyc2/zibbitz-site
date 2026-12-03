@@ -13,6 +13,7 @@
    {h:'vision.html',n:'Vision',z:'q',a:-1.75,took:'since 6 Nov · no living mind yet',w:'The mind reversed one of our own changes on its own trial, and the readings showed it was right.'},
    {h:'ddd.html',n:'DDD',z:'q',a:-0.75,took:'3 days · about a speculative model',w:'AI machine-checked 704 of 709 statements in three days and never found its own limit.'},
    {h:'air.html',n:'Beings in the air',z:'q',a:2.25,took:'3 days · nothing unexplained beyond chance',w:'The net heard a Starship launch 2,041 km away and caught Tonga in airport barometers 9,000 km away.'},
+   {h:'sansheng.html',n:'Sansheng',z:'q',a:2.75,took:'2 days · no unseen found',w:'Rebuilt from three instead of two. Its check, Touchstone, threw out most of its own findings.'},
    {h:'swell.html',n:'SWELL',z:'a',a:0.45,took:'4 days · paper design',w:'Supermarket chicken as a nanoscale ruler: each fibre read to within 0.15 to 0.18 % on synthetic gels.'},
    {h:'toypick.html',n:'Tidy Tortoise',z:'a',a:1.55,took:'one night · simulation only',w:'Overnight, toy delivery went from 88 % to 93 % and spills from 9.2 % to 0.7 %, in simulation.'},
    {h:'console.html',n:'Game console',z:'c',a:-1.3,took:'41 days · one device',w:'A real action game on a cheap handheld, built only by describing it to an AI.'},
