@@ -10,7 +10,7 @@
   for(var p=0;p<7;p++)pins.push({a:Math.random()*6.28,w:.1+Math.random()*.3,ph:Math.random()*6.28});
   for(var d=0;d<140;d++)dots.push({a:Math.random()*6.28,u:Math.sqrt(Math.random())*.92,t:Math.random()*6.28});
   var P=[
-   {h:'vision.html',n:'Vision',z:'q',a:-1.75,took:'since 6 Nov · no living mind yet',w:'In one life, the mind's own trial threw out half of a fix we had shipped. One run, read once.'},
+   {h:'vision.html',n:'Vision',z:'q',a:-1.75,took:'since 6 Nov · no living mind yet',w:'In one life, the mind’s own trial threw out half of a fix we had shipped. One run, read once.'},
    {h:'ddd.html',n:'DDD',z:'q',a:-0.75,took:'3 days · about a speculative model',w:'In three days AI machine-checked 704 of the 709 statements it set itself. Nobody has read the proofs yet.'},
    {h:'air.html',n:'Beings in the air',z:'q',a:2.25,took:'3 days · nothing unexplained beyond chance',w:'The net heard a Starship launch 2,041 km away and caught Tonga in airport barometers 9,000 km away.'},
    {h:'sansheng.html',n:'Sansheng',z:'q',a:2.75,took:'2 days · no unseen found',w:'Rebuilt from three instead of two. Its check, Touchstone, threw out most of its own findings.'},
