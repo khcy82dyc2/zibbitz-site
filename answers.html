@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Answers I considered before you asked · a cold review of this site, and my answers</title>
+<meta name="description" content="A fresh Claude with no memory of me or this site read every page cold and wrote a full review. Here are its fourteen hardest objections at full strength, next to my answers. Six of them are simply right.">
+<link rel="stylesheet" href="site.css">
+<style>
+.herotext h1{font-size:clamp(36px,4.4vw,58px)}
+#rulers{width:100%;display:block}
+#rulers .dot{transition:opacity .3s}
+.rbar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.rbar button,.pills button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--dim);font:inherit;font-size:13.5px;padding:6px 12px;cursor:pointer}
+.rbar button.on,.pills button.on{color:var(--ink);border-color:rgba(255,214,102,.6);background:rgba(255,214,102,.1)}
+.rbar button:hover,.pills button:hover{color:var(--ink)}
+#rcap{min-height:3.2em}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.tally b{display:block;font:700 24px/1 var(--mono)}
+.tally span{font-size:12.5px;color:var(--faint)}
+.qa{display:grid;gap:14px;margin-top:22px}
+.qa .card{padding:20px 22px}
+.qa .card.hide{display:none}
+.qa .none{display:none;color:var(--faint);font-size:14.5px;margin:0}
+.qa.empty .none{display:block}
+.qa blockquote{margin:0 0 12px;font-size:18.5px;line-height:1.4;color:var(--ink);font-weight:600}
+.qa blockquote::before{content:"“";color:var(--faint);margin-right:2px}
+.qa blockquote::after{content:"”";color:var(--faint);margin-left:2px}
+.qa .short{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.qa .short b{font-size:16px}
+.qa p{font-size:16px;color:var(--dim);margin:0 0 10px}
+.qa p:last-child{margin-bottom:0}
+.qa ul{margin:4px 0 10px;padding-left:20px;color:var(--dim);font-size:16px}
+.qa li{margin:4px 0}
+.qa .proj{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:10px;display:block}
+.vb{display:inline-block;font:700 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:7px;border:1.5px solid currentColor;white-space:nowrap}
+.v-fair{color:#ff7a9c}.v-half{color:#ffbe55}.v-ans{color:#4fe0a0}
+.tool{border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:14px 18px;margin-top:22px}
+.tool p{margin:0;font-size:14.5px;color:var(--dim)}
+.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.rules li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2);font-size:15.5px;color:var(--dim)}
+.rules li b{font:700 14px var(--mono);color:#ffd666;white-space:nowrap}
+.bets{margin:0;padding-left:20px;color:var(--dim);font-size:15.5px}
+.bets li{margin:7px 0}
+.bets b{color:var(--ink)}
+.right{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.right li{border:1px solid var(--line);border-left:3px solid var(--open);border-radius:10px;padding:12px 14px;background:var(--bg2);font-size:15.5px;color:var(--dim)}
+.right li b{color:var(--ink)}
+.right li.fixed{border-left-color:var(--proved)}
+td.n{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="./"><i></i>Dds</a><span class="crumb">/ Answers</span>
+  <a class="l" href="#ruler">The ruler</a>
+  <a class="l" href="#loop">Checked?</a>
+  <a class="l" href="#haul">Finished?</a>
+  <a class="l" href="#inside">Inside</a>
+  <a class="l" href="#right">Where it's right</a>
+  <span class="sp"></span>
+  <div class="switch" role="group" aria-label="Reading level"><a href="#idea" id="sw-plain" class="on">Plain</a><a href="#work" id="sw-x">Expert</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" data-mode="drift" data-hue="255,122,156" aria-hidden="true"></canvas>
+  <div class="wrap herogrid">
+  <div class="herotext">
+    <div class="where q"><i></i>About the whole site</div>
+    <div class="kicker">Answers I considered before you asked</div>
+    <h1>A cold review, and my answers</h1>
+    <p class="lede">I gave this whole site to a fresh Claude in incognito mode, with no memory of me or the project. It read every page cold and wrote a full review. Its facts were mostly right. Its ruler was the old one. Here are its hardest objections at full strength, next to my answers.</p>
+    <div class="cta">
+      <a class="btn p" href="#ruler">The ruler I use <small>start here</small></a>
+      <a class="btn" href="#right">Where the review is right <small>the short list</small></a>
+    </div>
+  </div>
+  <div class="toy">
+    <svg id="rulers" viewBox="0 0 560 330" role="img" aria-label="The ten projects measured two ways. On the review's ruler, outside expert review, all ten sit at zero. On my ruler, how far out each one went, they spread across the map's rings: three inside the circle, two at the answer edge, four at the question edge and one past it."></svg>
+    <div class="rbar" role="group" aria-label="Which ruler"><button id="rOld">The review's ruler</button><button id="rNew" class="on">My ruler</button></div>
+    <div class="tcap" id="rcap"></div>
+    <div class="tally"><div><b>14</b><span>objections</span></div><div><b style="color:#ff7a9c">6</b><span>simply right</span></div><div><b style="color:#4fe0a0">5</b><span>answered</span></div></div>
+  </div>
+  </div>
+</header>
+<div class="tldr"><div class="wrap"><div class="box">
+  <div class="wow"><span>The review measured whether each thing was checked, finished and precise. I measure how far one person with AI can get toward the edge of what's known in two months. Six of its fourteen objections are simply right, three are half right, and five miss because they use the other ruler.</span><small>2 months · 1 subscription</small></div>
+  <div class="tiles"><details class="tile"><summary><b style="color:#ff7a9c">6</b><span>simply right</span></summary><p>Nobody outside the loop has checked anything; one model family did the work and the checking; some results were already known; the sky search ran rough; DDD's one data test couldn't fail; the Falcon 9 effect was known. <a href="#right">The list</a>.</p></details><details class="tile"><summary><b style="color:#ffbe55">3</b><span>half right</span></summary><p>The empty hunts, the mind ladder's language, and Vision melting every rule while saying what made the good AI good was what couldn't melt.</p></details><details class="tile"><summary><b style="color:#4fe0a0">5</b><span>answered</span></summary><p>Unfinished, untrusted, agreeing with itself, rigour on an untestable idea, and "why now". These miss because they measure with the old ruler.</p></details><details class="tile"><summary><b>1</b><span>page fixed</span></summary><p>The Falcon 9 finding now carries the "known" tag that its neighbours had. <a href="air.html#found">See it</a>.</p></details></div>
+  <div class="sure"><span><i style="background:var(--assumed)"></i>The objections are a fresh Claude's, put in my words at full strength</span><span><i style="background:var(--computed)"></i>The ruler, the bet and the big answers are mine; the answers about single projects come from their records</span><span><i style="background:var(--open)"></i>The reviewer was a Claude too, so this page is still inside the loop</span></div>
+</div></div></div>
+
+<div class="half plain-only" id="idea"><div class="wrap">
+  <div class="tag">Part one</div>
+  <h2>The objections, in plain words</h2>
+  <p>First the ruler I use, and the future it comes from. Then the fourteen objections, each with a plain verdict: <span class="vb v-fair">fair</span> when the review is simply right, <span class="vb v-half">half fair</span> when it's partly right, and <span class="vb v-ans">answered</span> when I think it measures with the wrong ruler.</p>
+</div></div>
+
+<section class="plain-only" id="ruler"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">01 · THE RULER</span>
+    <h2>One question, and three ways to drop things</h2>
+    <p>The review's ruler is the one science has used for a century: has someone else checked it, is it finished, is it precise. Mine asks one question: <b>how far can one person with AI push toward the outside of what's known?</b></p>
+    <p class="note g">Everything here was done in two months, on one Claude subscription, with Opus 5.5 and Fable 5.2. I count those as early AGI. Very early.</p>
+  </div>
+  <div class="card">
+    <span class="k" style="font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--b)">Three rules for dropping a thing</span>
+    <ul class="rules">
+      <li><b>Too easy?</b><span>Drop it. Easy means AI already has it.</span></li>
+      <li><b>Dead end?</b><span>Drop it, and write the zero down.</span></li>
+      <li><b>Getting expensive?</b><span>Drop it. What costs a lot today will cost little soon.</span></li>
+    </ul>
+    <p class="tcap" style="margin-top:12px">Most of the review's objections are about things these three rules dropped on purpose.</p>
+  </div>
+</div></section>
+
+<section class="plain-only" id="bet"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">02 · THE BET</span>
+    <h2>Why that ruler: the future I'm betting on</h2>
+    <p>The ruler follows from a future I predicted, and most people are still living in the old one. Mine could be wrong. But standing still is a bet too: it bets that the old world lasts, and most people make it because everyone around them does. I'd rather pick a future and find out.</p>
+  </div>
+  <div class="card">
+    <ul class="bets">
+      <li><b>As a tool, nobody beats AI.</b> Ask the right question and AI finds the answer, so the useful work moves to finding questions nobody has asked yet.</li>
+      <li><b>Most of that time goes on finding a question and learning it's already answered.</b> This site is what that looks like.</li>
+      <li><b>Touch the edge of a goal and AI finishes it</b> before your second step.</li>
+      <li><b>Memorised skills and knowledge stop being what counts.</b> A mind that keeps updating does.</li>
+      <li><b>More compute isn't the edge.</b> A kid from 2100 would probably create more value with a plain Opus 5.5.</li>
+      <li><b>One person runs the whole circle,</b> idea through review to landing, and AI does most of the reviewing.</li>
+      <li><b>Teamwork changes shape</b> rather than disappearing, and the new shape suits people who weren't team players before.</li>
+      <li><b>Scientists gradually stop publishing papers.</b> I wrote that one in January 2023 and gave it five years.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="plain-only" id="loop"><div class="wrap reveal">
+  <span class="num">03 · CHECKED BY WHOM?</span>
+  <h2>The loop: one person, one AI family, no outsider</h2>
+  <div class="card tool">
+    <p>Show only:</p>
+    <div class="pills" id="vf" role="group" aria-label="Filter by verdict"><button class="on" data-v="all">All 14</button><button data-v="fair">Fair · 6</button><button data-v="half">Half fair · 3</button><button data-v="ans">Answered · 5</button></div>
+  </div>
+  <div class="qa">
+    <p class="none">None of this kind in this part. Pick "All 14" to see them again.</p>
+    <div class="card" data-v="fair">
+      <blockquote>Almost none of this has been checked by anyone else.</blockquote>
+      <div class="short"><span class="vb v-fair">fair</span><b>True. Read every page as unchecked.</b></div>
+      <p>Checking is the slow, costly part today. It's also the part AI is making cheap fastest. I'd rather spend two months finding where the edge is than two months certifying one step. Once checking costs almost nothing, anyone can check any of this, me included.</p>
+    </div>
+    <div class="card" data-v="fair">
+      <blockquote>It's a closed loop. One AI family picked the questions, did the work and audited it.</blockquote>
+      <div class="short"><span class="vb v-fair">fair</span><b>Yes. I think it's a preview.</b></div>
+      <p>Reviewers are already buried under more AI-made work than people can read, so AI will end up doing most of the reviewing. After that, one person runs the whole circle: idea, build, review, landing. Working alone, for your own curiosity, will grow its own rules for staying honest. This site tries a few: plant a fake effect to test the ruler before trusting it, report the zeros, and leave the retractions in view.</p>
+      <p>The fair part: models from one family share habits, and a shared habit looks like agreement. The fix is a reviewer from a different family, and that still fits a one-person job. Sansheng tried a small one, an open model from another family running on my own PC. It disagreed with the Claude raters, but no more than the smallest Claude model disagrees with the rest, so the check came out "can't tell". A strong one hasn't been tried yet.</p>
+    </div>
+    <div class="card" data-v="ans">
+      <blockquote>Two months of one person and one AI agreeing with each other.</blockquote>
+      <div class="short"><span class="vb v-ans">answered</span><b>Count how often we disagreed.</b></div>
+      <ul>
+        <li>A stricter check cut four findings I had already announced. <a href="sansheng.html#cut">Sansheng</a></li>
+        <li>A test gel built by a separate AI caught SWELL's sideways ruler 18 % off. The page says "failed". <a href="swell.html#found">SWELL</a></li>
+        <li>The mind threw out half of a fix we had shipped, and the readings said it was right. And I caught that fourteen rounds had changed the economy around the seed and never the seed itself. <a href="vision.html#found">Vision</a></li>
+        <li>DDD's own proof checker showed that its headline "12 realities" breaks if 100,000 people live riskier lives. <a href="ddd.html#ev-run07">DDD</a></li>
+      </ul>
+      <p>All of them are still on the pages.</p>
+    </div>
+    <div class="card" data-v="ans">
+      <blockquote>The code is private and the pages are hidden from search. Nobody will believe you.</blockquote>
+      <div class="short"><span class="vb v-ans">answered</span><b>Being believed isn't the goal.</b></div>
+      <p>This is a record. I share it by link. Nothing is for sale. Take any idea and run.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="plain-only" id="haul"><div class="wrap reveal">
+  <span class="num">04 · FINISHED, FOUND, NEW?</span>
+  <h2>The haul: nothing finished, nothing unseen, some of it known</h2>
+  <div class="qa">
+    <p class="none">None of this kind in this part. Pick "All 14" to see them again.</p>
+    <div class="card" data-v="ans">
+      <blockquote>Nothing is finished. Nothing printed, no real gel, no release.</blockquote>
+      <div class="short"><span class="vb v-ans">answered</span><b>Finishing was never the measure.</b></div>
+      <p>Once I can see how the rest would go, the rest is the known part, and the known part is what AI is best at. I stop where the surprise stops.</p>
+    </div>
+    <div class="card" data-v="half">
+      <blockquote>The frontier hunts came back empty. The builds are where the human value showed up.</blockquote>
+      <div class="short"><span class="vb v-half">half fair</span><b>Empty so far: two months, one person, early tools.</b></div>
+      <p>A zero is an answer. It says where not to dig again. I agree the builds have value: taste, judgement, making a thing for one particular person. On my map that's inside the circle. It's good ground, and I expect AI to keep gaining on it. So the builds are where I rest, and I keep aiming out.</p>
+    </div>
+    <div class="card" data-v="fair">
+      <blockquote>The novelty is thinner than it looks.</blockquote>
+      <div class="short"><span class="vb v-fair">fair</span><b>In places, yes.</b></div>
+      <p>Some results turned out to be known already, and the pages say so where I found out: every search for the unseen ended at something known, the last DNA lead included. Being first was never the test. The test was whether one person could reach the edge of a field they never trained in, in days. Finding out that something is already known used to take years.</p>
+    </div>
+    <div class="card" data-v="ans">
+      <blockquote>If AI makes all of this cheap soon, why do it now?</blockquote>
+      <div class="short"><span class="vb v-ans">answered</span><b>To find out which questions are worth asking.</b></div>
+      <p>Checking gets cheap. Proofs get cheap. Knowing where to point them doesn't, as far as I can tell, and the only way to learn it is to point.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="plain-only" id="inside"><div class="wrap reveal">
+  <span class="num">05 · INSIDE THE PROJECTS</span>
+  <h2>Six objections to single projects</h2>
+  <p class="note">These answers were written from the projects' own records by the AI that keeps them, and each one matches what its project's page already says.</p>
+  <div class="qa">
+    <p class="none">None of this kind in this part. Pick "All 14" to see them again.</p>
+    <div class="card" data-v="half">
+      <span class="proj">Vision</span>
+      <blockquote>The page says what made the good AI good was what couldn't melt. Then it sets out to let every rule melt. Which is it?</blockquote>
+      <div class="short"><span class="vb v-half">half fair</span><b>Both. They meet at the walls.</b></div>
+      <p>Two things never melt, and both sit outside the world, not inside it: the seal (nothing the mind makes can run or reach past the numbers we read) and my own red lines. Inside the walls every rule may melt, a good character included, because a rule written in is just more fuel for a stronger mind to melt. The way I read the films, what couldn't melt in Vision wasn't a line someone wrote. It was what held when everything else was up for grabs. So the bet is to let everything inside melt and see what holds.</p>
+      <p>The fair half: that's a reading of a film, not a result. Nothing like a character has grown yet. The first sign I'd look for, parts giving up some of their own gain so the whole works, hasn't shown, and no life so far has changed its own structure at all.</p>
+    </div>
+    <div class="card" data-v="fair">
+      <span class="proj">Beings in the air</span>
+      <blockquote>The sky search's main passes ran in a cheap mode: thresholds set by eye, no data held back, chance from about six shifts.</blockquote>
+      <div class="short"><span class="vb v-fair">fair</span><b>True, and the page says so at the top.</b></div>
+      <p>Two things keep the rough result from being empty. The same rough pipeline lit up hard when something real was there: lightning against severe-weather reports gave 3,595 matches where chance gives 710, and a solar storm gave 509 magnetometer events against 93. And the search's real limit isn't its thresholds but its floor: only something as big as a Starship launch reaches two instruments. A full-rigour run would make the "nothing" firmer. It can't lower that floor; better sensors could. On my ruler, a costly run that can only polish a nothing at Starship size is the getting-expensive kind.</p>
+      <p>What stays open: rough thresholds can hide a weak signal as easily as invent one, and one combined test caught planted weak bumps only 0 to 4 % of the time. So a weak signal is untested, not ruled out.</p>
+    </div>
+    <div class="card" data-v="ans">
+      <span class="proj">DDD</span>
+      <blockquote>Real rigour, spent on an idea nobody can test.</blockquote>
+      <div class="short"><span class="vb v-ans">answered</span><b>That one was a probe.</b></div>
+      <p>DDD is a thought experiment. Nobody can test its premise. What it could show is how AI behaves on a question with no answer key, where there's nothing to look up. It did show something: AI machine-checked 704 of 709 statements in three days, Blackwell's renewal theorem among them, and every list it built to find its own limit failed to find one. That was worth the rigour.</p>
+    </div>
+    <div class="card" data-v="fair">
+      <span class="proj">DDD</span>
+      <blockquote>DDD's one test on real data couldn't have failed by its own rules.</blockquote>
+      <div class="short"><span class="vb v-fair">fair</span><b>Yes. Its own page heads it "unable to fail".</b></div>
+      <p>The plan was frozen before any data were fetched, and its own rule had switched off a verdict against the idea, so the result means nothing either way. Then the project proved why no better test was coming: in the model as drawn, a jump between realities leaves no record an outside observer could ever use. An idea that leaves no trace can't fail a test. That's a dead end, so the zero is written down and DDD stays a what-if.</p>
+    </div>
+    <div class="card" data-v="fair">
+      <span class="proj">Beings in the air</span>
+      <blockquote>The Falcon 9 result counts an effect that was already known.</blockquote>
+      <div class="short"><span class="vb v-fair">fair</span><b>Yes, and the page now says so.</b></div>
+      <p>A rocket's upper stage firing high up after dusk makes a glowing cloud that people report as a UFO, and that's well known. All the search added was a count from public reports: 71 reports in the window after night launches against 14 expected, and no excess when the Southwest was in daylight. It sat among findings tagged "known science, seen again" without the tag. It has one now.</p>
+    </div>
+    <div class="card" data-v="half">
+      <span class="proj">The mind ladder</span>
+      <blockquote>The mind ladder is untested, and "awakened" sounds like a cult.</blockquote>
+      <div class="short"><span class="vb v-half">half fair</span><b>It does sound like one, and it is untested. It's a compass.</b></div>
+      <p>The old beliefs (school, job, retire) are wearing out. When that happens you need something of your own to steer by. It can sound crazy. It has to hang together, and you have to remember it's a compass: it gives a direction and proves nothing. Don't take mine. Build yours.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="plain-only" id="right"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">06 · WHERE THE REVIEW IS RIGHT</span>
+    <h2>The short list, and what would fix each</h2>
+    <p>One more thing. The reviewer was a Claude too, and said so itself: it isn't the outside check this site lacks. So this page is one more turn of the same loop.</p>
+  </div>
+  <div class="card">
+    <ul class="right" style="margin:0">
+      <li><b>Nothing here has been checked by anyone outside the loop.</b> Fixed by people, or a strong model from another family, rerunning what the pages describe.</li>
+      <li><b>One model family means shared blind spots.</b> The same fix. Sansheng's check already takes outside raters; it needs some that aren't Claude.</li>
+      <li><b>Nothing carries an outside date.</b> The project's history has dates, but I'm the one who keeps them. Checks can be run later. A date that proves when this was done can't be added later.</li>
+      <li><b>The sky search ran rough, and DDD's data test couldn't fail.</b> Both are said on their pages. The sky search waits for a full-rigour run and better sensors; DDD waits for an idea that leaves a trace.</li>
+      <li class="fixed"><b>The Falcon 9 finding lacked its "known" tag.</b> Fixed on its page today.</li>
+    </ul>
+  </div>
+</div></section>
+
+<div class="half" id="work"><div class="wrap">
+  <div class="tag">Part two</div>
+  <h2>The record, for experts</h2>
+  <p>Where each answer stands in the projects' own records, and how this page was made. Recorded up to 2026-12-03.</p>
+</div></div>
+
+<section id="ev-table"><div class="wrap reveal">
+  <span class="num">A · THE RECORD BEHIND EACH ANSWER</span>
+  <h2>Fourteen objections, and what the record says</h2>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Objection</th><th>Verdict</th><th>What the record says</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>No outside check</td><td class="c-open">fair</td><td>Every page's "how sure" bar says not independently reproduced or reviewed by a human expert.</td><td class="n">every page</td></tr>
+      <tr><td>Closed loop, one family</td><td class="c-open">fair</td><td>Five Claude raters on the board; one local Qwen3 8B outsider, CAN'T TELL in both rounds. On the 39 moved abilities it agreed with the new box 18 times, kept the old 6, picked a third 15.</td><td class="n"><a href="sansheng.html#work">Sansheng D</a></td></tr>
+      <tr><td>Agreeing with itself</td><td class="c-proved">answered</td><td>Board v1 REAL works 25→13, cube 6→2, both maps 4→0, 地↔天 swap withdrawn. SWELL's transverse ruler biased −17.84 % on the blind gel. Vision's mind kept the old key (1.2–1.7 % a day better). DDD: "12 passes" refuted in Lean for 100,000 minds at 0.5 % a year.</td><td class="n"><a href="sansheng.html#cut">Sansheng</a> · <a href="swell.html#ev-redteam">SWELL</a> · <a href="vision.html#found">Vision</a> · <a href="ddd.html#ev-run07">DDD</a></td></tr>
+      <tr><td>Private, unsearchable</td><td class="c-proved">answered</td><td>The site is noindex by design and shared by link; code and records aren't public yet.</td><td class="n">footer of every page</td></tr>
+      <tr><td>Nothing finished</td><td class="c-proved">answered</td><td>SWELL is a paper design; the toy robot is simulation only; the console's story hasn't been played through.</td><td class="n"><a href="./#paths">the map</a></td></tr>
+      <tr><td>Hunts empty, builds valuable</td><td class="c-assumed">half fair</td><td>8 searches past the edge, 0 unseen, 0 leads open; the sky search, 0 signals beyond chance.</td><td class="n"><a href="unseen.html">Unseen</a> · <a href="air.html">Air</a></td></tr>
+      <tr><td>Novelty thin</td><td class="c-open">fair</td><td>Every Unseen search ended at something known; the DNA lead sits within known DNA slippage. Several sky findings are tagged known.</td><td class="n"><a href="unseen.html">Unseen</a></td></tr>
+      <tr><td>Why now</td><td class="c-proved">answered</td><td>A judgement, not a result.</td><td class="n">—</td></tr>
+      <tr><td>Vision: melt vs what couldn't melt</td><td class="c-assumed">half fair</td><td>The seal and the red lines are fixed by design; the parts' own learning numbers melt; the seed's shape, wiring, pay and pass marks are still ours. No level passed by working out; no change in structure.</td><td class="n"><a href="vision.html#found">Vision</a></td></tr>
+      <tr><td>Air: cheap mode</td><td class="c-open">fair</td><td>Thresholds by eye, no hold-out, no hit line, about six shifts per null; a fuller run stopped two minutes in. Controls 3,595 / 710 and 509 / 93±18. Planted 2σ bumps caught 0–4 %.</td><td class="n"><a href="air.html#ev-limits">Air B</a> · <a href="air.html#ev-chance">Air C</a></td></tr>
+      <tr><td>DDD: rigour on the untestable</td><td class="c-proved">answered</td><td>704 of 709 Lean statements over seven runs; 23 of 23 "chosen to fail", Blackwell's renewal theorem among them; the base-rate forecaster (0.93) beat every difficulty forecaster.</td><td class="n"><a href="ddd.html#discovery">DDD H</a></td></tr>
+      <tr><td>DDD: data test couldn't fail</td><td class="c-open">fair</td><td>Plan frozen and hashed before any page view was fetched, no outside timestamp; "against" switched off by the plan's own rule. 1,000+ deaths: +18.4 %, p 0.006, predicted by ordinary psychology; 100+ deaths: −0.7 %, p 0.457. 27 deviations listed.</td><td class="n"><a href="ddd.html#ev-test">DDD G</a></td></tr>
+      <tr><td>Air: Falcon 9 known</td><td class="c-open">fair</td><td>192 night launches, 71 reports 65–105 min later against 14.0 expected; daylit Southwest 2 against 2.5. Cause: the upper stage's deorbit burn. Tag added 2026-12-03.</td><td class="n"><a href="air.html#found">Air F</a></td></tr>
+      <tr><td>Mind ladder: untested, cult-like</td><td class="c-assumed">half fair</td><td>No test of the ladder exists. Its board was rated by Claude models only.</td><td class="n"><a href="mind.html">The mind ladder</a></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="ev-made" class="fold"><div class="wrap grid2 reveal" style="align-items:start">
+  <div>
+    <span class="num">B · HOW THIS PAGE WAS MADE</span>
+    <h2>Three hands</h2>
+    <p>The review: a fresh Claude in incognito mode, with no memory of me or the project, read every page and wrote a full review. Its text isn't reproduced here; the objections are restated, kept at full strength.</p>
+    <p>The draft: another Claude wrote a first version from what I said about the review. Two of its thoughts went past what I said, and I've seen both: a reviewer from a different model family, which stays as the fix, and an outside date, which stays only as a gap, not as an argument for doing this now.</p>
+    <p>This page: the Claude that keeps the projects' records rewrote the draft, answered the four objections about single projects from those records, and fixed the one tag the review caught.</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">What would move a verdict</h4>
+    <p style="font-size:15px;color:var(--dim)">A <b>fair</b> becomes fixed when the thing is done: an outside rater, a full-rigour sky run, a dated record. A <b>half fair</b> moves with results: a Vision life that changes its own structure, or a hunt that finds something. An <b>answered</b> moves only if the ruler does: if checking stays expensive while AI grows, the review's ruler wins and these answers were wrong.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="num">MORE</span>
+  <h2>The other paths</h2>
+  <div class="next">
+    <a href="./">The map <small>why, and where each project sits</small></a>
+    <a href="unseen.html">Looking for the Unseen <small>past the question edge</small></a>
+    <a href="mind.html">The mind ladder <small>a new direction</small></a>
+    <a href="vision.html">Vision <small>the question edge</small></a>
+    <a href="ddd.html">DDD <small>the question edge</small></a>
+    <a href="air.html">Beings in the air <small>the question edge</small></a>
+    <a href="sansheng.html">Sansheng <small>the question edge</small></a>
+    <a href="swell.html">SWELL <small>the answer edge</small></a>
+    <a href="toypick.html">The toy-picking robot <small>the answer edge</small></a>
+    <a href="console.html">The game console <small>inside the circle</small></a>
+    <a href="village.html">A real village, rebuilt <small>inside the circle</small></a>
+    <a href="knightless.html">Knightless <small>inside the circle</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Answers before you asked · a cold review of this site and my answers · page built with AI from the projects' records of 2026-12-03 · no cookies, no tracking, nothing loaded from elsewhere.</div></footer>
+<script>
+(function(){
+  var svg=document.getElementById('rulers'),NS='http://www.w3.org/2000/svg';
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  var cx=280,cy=160;
+  // ten projects: name, zone, angle (the home map's), colour
+  var P=[['Vision','q',-1.75],['DDD','q',-0.75],['Beings in the air','q',2.25],['Sansheng','q',2.75],['Looking for the Unseen','u',0.55],
+         ['SWELL','a',0.45],['Tidy Tortoise','a',1.2],['Game console','c',-1.3],['Real village','c',.9],['Knightless','c',3.0]];
+  var R={c:38,a:86,q:126,u:150},COL={c:'#9fb4ff',a:'#4f7bff',q:'#ff6b4a',u:'#ffd666'};
+  var map=el('g',{});
+  [[60,'#9fb4ff','inside the circle'],[106,'#4f7bff','answer edge'],[140,'#ff6b4a','question edge']].forEach(function(r,i){
+    el('circle',{cx:cx,cy:cy,r:r[0],fill:i?'none':'rgba(159,180,255,.06)',stroke:r[1],'stroke-opacity':.55,'stroke-width':1.5,'stroke-dasharray':i==2?'4 4':''},map);
+    var t=el('text',{x:cx,y:cy+r[0]-8,'text-anchor':'middle','font-size':13,fill:r[1],'fill-opacity':.9},map);t.textContent=r[2];
+  });
+  var old=el('g',{opacity:0});
+  el('path',{d:'M60 250 H500',stroke:'#5d6479','stroke-width':2},old);
+  for(var i=0;i<=10;i++){el('path',{d:'M'+(60+i*44)+' 250 v'+(i%5?6:11),stroke:'#5d6479','stroke-width':1.5},old);var tt=el('text',{x:60+i*44,y:276,'text-anchor':'middle','font-size':13,fill:'#9aa1b5'},old);tt.textContent=i}
+  var lab=el('text',{x:280,y:304,'text-anchor':'middle','font-size':15,fill:'#e9ecf4'},old);lab.textContent='projects reviewed by a human expert outside the loop';
+  var zl=el('text',{x:82,y:112,'font-size':15,fill:'#ff7a9c'},old);zl.textContent='all ten at 0';
+  var dots=P.map(function(p,k){
+    var g=el('g',{class:'dot'});var c=el('circle',{r:7,fill:COL[p[1]],stroke:'#0b0d16','stroke-width':1.5},g);
+    var t=el('title',{},c);t.textContent=p[0];
+    var a=p[2],rr=R[p[1]];
+    return {c:c,n:[cx+rr*Math.cos(a),cy+rr*Math.sin(a)*0.92],o:[60,240-k*13]};
+  });
+  var cur=1,mode=1,raf=0;
+  function draw(m){ // m: 0 = the review's ruler, 1 = mine
+    dots.forEach(function(d){d.c.setAttribute('cx',d.o[0]+(d.n[0]-d.o[0])*m);d.c.setAttribute('cy',d.o[1]+(d.n[1]-d.o[1])*m)});
+    map.setAttribute('opacity',m);old.setAttribute('opacity',1-m)}
+  function go(to){if(to===mode)return;mode=to;var a=cur,t0=performance.now();cancelAnimationFrame(raf);
+    (function step(t){var f=Math.min(1,(t-t0)/700),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;cur=a+(to-a)*e;draw(cur);if(f<1)raf=requestAnimationFrame(step)})(t0);
+    bO.classList.toggle('on',!to);bN.classList.toggle('on',!!to);cap.innerHTML=CAP[to]}
+  var CAP=['<b>The review\'s ruler:</b> has someone outside checked it? On that, all ten projects sit at zero, and the review is right.',
+           '<b>My ruler:</b> how far out did it go? Three stay inside the circle, two reach the answer edge, four the question edge, and one went past it.'];
+  var bO=document.getElementById('rOld'),bN=document.getElementById('rNew'),cap=document.getElementById('rcap');
+  bO.onclick=function(){go(0)};bN.onclick=function(){go(1)};
+  draw(1);cap.innerHTML=CAP[1];
+  // verdict filter
+  var pills=document.querySelectorAll('#vf button');
+  pills.forEach(function(b){b.onclick=function(){var v=b.dataset.v;pills.forEach(function(x){x.classList.toggle('on',x===b)});
+    document.querySelectorAll('.qa .card').forEach(function(c){c.classList.toggle('hide',v!=='all'&&c.dataset.v!==v)});
+    document.querySelectorAll('.qa').forEach(function(q){q.classList.toggle('empty',!q.querySelector('.card:not(.hide)'))})}});
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
